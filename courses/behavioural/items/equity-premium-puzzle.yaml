@@ -1,0 +1,25 @@
+- id: bf:equity-premium-puzzle/01
+  type: exam_q
+  origin: "Mock exam (exams/mock_exam.pdf p1), Q1, 7 of 40 points"
+  minutes: 10
+  prompt: |
+    **Question 1. Myopic loss aversion.**
+    a) What is myopic loss aversion according to Benartzi and Thaler (1995)? (2 points)
+    b) How does it help us understand the equity premium? (3 points)
+    c) Does expected utility theory also provide a reliable explanation for the equity premium? Motivate your answer. (2 points)
+  answer: |
+    *Unofficial model answer (no official solutions were provided).*
+
+    **a)** Myopic loss aversion combines loss aversion (losses hurt roughly twice as much as equal gains please) with narrow framing, where each investment is judged on its own rather than as part of the whole portfolio, and frequent evaluation: investors check their portfolio at least yearly, so even long-term investors have a short evaluation horizon (slide 55).
+
+    **b)** The equity premium puzzle is that stocks have earned about 4-6% a year more than safe assets, too much to be compensation for risk under plausible risk aversion (slide 54). Over a one-year horizon stock returns are often negative (simulated range about -42% to +55%), while bonds are mostly positive (slide 56). An investor who evaluates yearly therefore sees frequent losses, which loss aversion weighs heavily, so they require a large premium to hold stocks. Over 30 years stocks almost never lose and beat bonds (slide 57), so with a long evaluation horizon the required premium would be much smaller: the premium is high because evaluation is myopic, not because stocks are so risky.
+
+    **c)** Not reliably. In expected utility the premium equals risk aversion times risk, and matching a 4-6% premium with the observed risk of stocks requires implausibly high risk aversion; that is exactly why it is called a puzzle (slide 54). Expected utility has no reference point, no loss aversion and no role for how often the portfolio is evaluated, so it cannot use the horizon evidence that myopic loss aversion explains.
+  rubric:
+    - "a) Loss aversion plus narrow framing plus frequent (yearly) evaluation"
+    - "b) Puzzle stated: 4-6% premium too large for plausible risk aversion"
+    - "b) Short horizon shows frequent stock losses, which loss-averse investors weigh heavily, so they demand a high premium"
+    - "b) Over long horizons stocks rarely lose, so the premium would be smaller"
+    - "c) No: EU needs implausibly high risk aversion and has no loss aversion or evaluation horizon"
+  sources: [{file: "exams/mock_exam.pdf", pages: [1]}, {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: [54, 55, 56, 57]}]
+  difficulty: 2

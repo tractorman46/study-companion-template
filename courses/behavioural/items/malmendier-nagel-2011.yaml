@@ -1,0 +1,16 @@
+- id: bf:malmendier-nagel-2011/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Depression babies. a) What is the research question of Malmendier and Nagel (2011) and what do they find about stock market participation? (3 points) b) Explain how they measure experienced returns, what the weighting parameter lambda captures, and what they estimate for it. (3 points) c) Why does the correlation of 0.60 between average experienced returns and aggregate P/E matter? (2 points)
+  answer: |
+    **a)** They ask whether people who lived through better macroeconomic histories show higher risk tolerance. Using Survey of Consumer Finances data (1960-2007) matched with US returns back to 1871, they find that a move from the 10th to the 90th percentile of experienced stock returns raises the probability of owning stocks by 10.2% and lowers the probability of being in the lowest risk-tolerance category by 10.3%. Experienced bond returns raise bond participation in the same way, and higher experienced returns go with more optimistic beliefs.
+    **b)** The experienced return is a weighted average of the market returns a household has lived through since birth. The weights depend on age and on lambda: lambda = 0 gives equal weights, and lambda above 1 gives weights concentrated on recent years. Lambda is estimated jointly with the effect beta, and the estimates are above 1 (for example 1.834 and 1.433): recent returns weigh more, but old returns still matter.
+    **c)** If experience matters, periods of high average experienced returns should coincide with high aggregate P/E. They do (correlation 0.60). This is not mechanical, since lambda is estimated from household data and not chosen to fit the P/E series, so it is external support for the micro estimates.
+  rubric:
+    - "States the question: do people with better lifetime experience of returns take more financial risk (against stable-preference models)"
+    - "Gives the main effect: 10th to 90th percentile experienced stock returns raises stock participation by 10.2% (and lowers lowest risk tolerance by 10.3%)"
+    - "Defines experienced return as an age-based weighted average of past returns since birth, with lambda controlling the weights"
+    - "Says lambda is estimated above 1: recent returns weigh more but old returns still matter"
+    - "Explains that the 0.60 P/E correlation is an out-of-sample check, not mechanical, supporting the household-level result"
+  sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: [60, 61, 62, 63, 64, 65, 67, 68, 69, 70, 71]}, {file: "readings/S1-3 Malmendier & Nagel (2011) - Depression babies.pdf", pages: [1, 7, 8, 19, 36, 38]}]
+  difficulty: 2

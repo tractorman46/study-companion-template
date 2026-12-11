@@ -1,0 +1,16 @@
+- id: bf:lamont-thaler-2003/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Negative stubs. a) What is a stub, and what did Lamont and Thaler (2003) find in the 3Com/Palm carve-out? (2 points) b) Why could arbitrageurs not exploit the mispricing? Give the evidence from short interest and from options. (4 points) c) Why is the case a good test of the "price equals value" claim, and what is its main limitation? (2 points)
+  answer: |
+    **a)** The stub is the implied value of the parent's other assets as a share of the parent price, s = (P_parent - x P_sub) / P_parent, with x subsidiary shares per parent share. It should lie between 0 and 1, since equity cannot be worth less than zero. In 3Com/Palm, 3Com holders were to receive 1.525 Palm shares, yet on day one Palm closed at USD 95.06 and 3Com at USD 81.81, so the stub was negative (minimum -0.77 of the parent price). All six carve-outs had negative stubs.
+    **b)** Short-sales constraints blocked the trade (buy the parent, short the subsidiary). Short interest was 3.7% for parents but 19.1% for subsidiaries in the first month, and lendable shares were scarce; the paper reports a borrowing cost of 35% a year for Palm. Options confirm this: puts cost about twice as much as calls, which violates put-call parity, and the synthetic short was worth 14% to 29% less than the actual share. Risk was not the issue: cash flows are identical and the distribution date fixes convergence, so fundamental and noise trader risk are small. Subsidiary shares were held by high-turnover, mostly individual investors.
+    **c)** Identical cash flows and a known convergence date make this the cleanest case of the law of one price failing, so it challenges "price equals intrinsic value" even though "no free lunch" survives (it is not an exploitable arbitrage). Limitation: only six cases with an unusual setup; the paper replies that if mispricing occurs where arbitrage is this easy, it is more likely elsewhere.
+  rubric:
+    - "Defines stub as the implied value of the parent's other assets (parent price minus x times subsidiary price) and says it should be positive"
+    - "States the finding: negative stubs in all six cases; 3Com/Palm minimum about -0.77 of parent price"
+    - "Names short-sales constraints (scarce lendable shares) as the reason arbitrage failed, with short interest 3.7% vs 19.1% or a 35% borrowing cost"
+    - "Uses options evidence: puts about twice as expensive as calls, synthetic short 14-29% cheaper than the real share"
+    - "Explains why it is a clean test (same cash flows, fixed convergence, little fundamental risk) and notes the limitation of six unusual cases"
+  sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: [15, 16, 17, 23, 24, 25, 26]}, {file: "readings/S1-2 Lamont & Thaler (2003) - Can the market add and subtract.pdf", pages: [1, 4, 5, 6, 36, 38, 39, 40]}]
+  difficulty: 2

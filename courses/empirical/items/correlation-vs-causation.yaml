@@ -1,0 +1,42 @@
+- id: emf:correlation-vs-causation/01
+  type: explain
+  prompt: |
+    Across countries, people with higher financial literacy scores are much more likely to own stocks. Give the two reasons why this correlation need not mean that financial literacy causes stock ownership, with a concrete example of each.
+  answer: |
+    1. **Omitted variable bias:** an unobserved factor drives both. Wealth, education or family background raise both financial literacy and stock ownership, so the correlation would appear even if literacy had no effect. We can only "control" for what we observe.
+    2. **Reverse causality:** stock ownership causes literacy. People who already own stocks learn about finance because they own them.
+  rubric:
+    - "Names omitted variable bias: a third factor drives both X and Y"
+    - "Gives a concrete omitted variable (wealth, education, family background)"
+    - "Names reverse causality: Y causes X"
+    - "Gives the example that owners learn about finance because they own stocks"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [20, 21, 22]}]
+  difficulty: 1
+
+- id: emf:correlation-vs-causation/02
+  type: perturb
+  prompt: |
+    A sailor crosses a lake in a straight line while the wind keeps changing. A data analyst records rudder angle and boat direction and finds zero correlation. She concludes the rudder does not affect direction. What is wrong, and what does this imply for reading a zero correlation in finance data?
+  answer: |
+    The sailor adjusts the rudder exactly to offset the wind, so direction stays constant while the rudder moves: the rudder causes direction, but the offsetting hidden force (wind) removes the correlation. "No correlation can mean causation." In finance, a zero correlation between a policy and an outcome does not prove the policy has no effect: it may be used precisely when an opposing force is at work.
+  rubric:
+    - "The rudder does cause direction"
+    - "The rudder is adjusted to offset a hidden force (the wind), hiding the effect"
+    - "Zero correlation does not rule out a causal effect"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [23, 24]}]
+  difficulty: 2
+
+- id: emf:correlation-vs-causation/03
+  type: novel_paper
+  fictional: true
+  prompt: |
+    *Fictional study.* A working paper reports that firms held by ESG funds cut their carbon emissions by more over the next three years than firms not held by ESG funds. The authors conclude that ESG investing makes firms greener. Assess the causal claim.
+  answer: |
+    The comparison is a correlation. Omitted variables: ESG funds may pick firms that were already planning to cut emissions (e.g. firms with green management or in sectors facing new regulation), which would cut emissions anyway. Reverse causality: firms that announce emission cuts attract ESG funds, so the cut causes the holding rather than the other way round. A causal answer needs variation in ESG ownership that is unrelated to firms' own plans (exogenous variation), which the comparison lacks.
+  rubric:
+    - "Identifies the result as a correlation, not necessarily causal"
+    - "Names a plausible omitted variable (firm plans, management, regulation, sector)"
+    - "Names the reverse-causality path (green firms attract ESG funds)"
+    - "States that exogenous variation in ESG ownership is needed"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [19, 22]}]
+  difficulty: 2

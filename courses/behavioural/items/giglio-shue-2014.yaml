@@ -1,0 +1,16 @@
+- id: bf:giglio-shue-2014/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** No news is news. a) What is the hazard rate of completion in a merger, and what shape does Giglio and Shue (2014) find? (2 points) b) Describe the investment strategy and the evidence that returns follow the hazard rate. Which explanations do the authors reject, and how? (4 points) c) Why does the market get this wrong, and why does the mispricing persist? (2 points)
+  answer: |
+    **a)** The completion hazard in week t is the probability that the deal completes in week t, given that it has neither completed nor been withdrawn before. It is hump-shaped: close to zero at first, peaking around week 25 and falling towards zero at one year. The withdrawal hazard is roughly flat, so the passage of time carries information.
+    **b)** Buy targets only in high-hazard weeks (weeks 12 to 38) and not in low-hazard weeks (1-10 and 40-45). Average returns rise and fall with the hazard (just above 20 bp per week early, above 40 bp per week in weeks 20 to 30). The Fama-French alpha is 105 bp per month for high hazard against 33 bp on average for low hazard, a difference of about 72 bp per month. Risk is rejected because the betas, downside risk and idiosyncratic risk do not vary significantly over the event life. Frictions are rejected because liquidity and asymmetric information vary mainly in the first two weeks, while returns vary over months.
+    **c)** Investors underreact to the passage of time: they act as if the completion hazard were flatter than it is (estimated beliefs vary about 40% less than the true hazard), because time is less salient than explicit news. Limits to arbitrage keep it alive: alphas are larger for small, illiquid, wide-spread targets, and after transaction costs and position limits they shrink, though the high-low difference stays significant.
+  rubric:
+    - "Defines the completion hazard as the conditional probability of completing in week t, and says it is hump-shaped (peak around week 25) with a flat withdrawal hazard"
+    - "Describes the strategy of buying in high-hazard weeks and reports alphas: 105 bp vs 33 bp per month, a difference of about 72 bp"
+    - "Rejects risk by showing betas and other risk measures do not vary with event time"
+    - "Rejects frictions because liquidity and information effects are concentrated in the first two weeks while returns vary over months"
+    - "Explains underreaction to the passage of time (less salient than news) and limits to arbitrage (costs, small illiquid targets) as the reason it persists"
+  sources: [{file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: [51, 52, 53, 54, 55, 57, 58, 59, 60, 61, 62, 63]}, {file: "readings/S2-3 Giglio & Shue (2014) - No news is news.pdf", pages: [1, 2, 3, 4, 5, 6, 27, 28, 37]}]
+  difficulty: 2

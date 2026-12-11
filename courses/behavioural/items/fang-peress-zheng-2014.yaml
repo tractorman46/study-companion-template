@@ -1,0 +1,25 @@
+- id: bf:fang-peress-zheng-2014/01
+  type: exam_q
+  origin: "Mock exam (exams/mock_exam.pdf p1), Q5, 8 of 40 points"
+  minutes: 12
+  prompt: |
+    **Question 5. Media coverage.**
+    a) How does media coverage affect institutional trading according to Fang et al. (2014)? (2 points)
+    b) Explain their two hypotheses and the empirical evidence they provide. (4 points)
+    c) Are their results symmetric across buys and sells? Why? (2 points)
+  answer: |
+    *Unofficial model answer (no official solutions were provided).*
+
+    **a)** Mutual funds buy more of stocks with heavy media coverage, relative to fund size, even after controlling for size, turnover, book-to-market and past returns; light coverage alone does not raise buys (the relation is nonmonotonic). Funds differ persistently in this propensity, and the funds most prone to it perform worse.
+
+    **b)** The sophistication (null) hypothesis: institutions have the resources to process information, and in an efficient market news in a newspaper is already in prices, so media coverage should not affect their trading or performance. The unsophistication (limited attention) hypothesis: coverage lowers search costs and draws managers with limited attention to covered stocks, so their trades reflect scarce cognitive resources, not information, and performance suffers. Evidence for limited attention: buys rise with heavy coverage; funds in the top propensity-to-buy-media decile underperform the bottom decile by 1.1% to 2.8% a year in CAPM, 3- and 4-factor alpha; flow catering is rejected (funds buying covered stocks do not get more inflows), the sign of coverage does not matter, and the propensity changes when the manager changes, so it is a manager trait.
+
+    **c)** No. Coverage does not affect sells, and the sell propensity is unrelated to performance. Mutual funds usually cannot short, so they can buy any stock in the market but sell only what they hold: the search problem, and hence the role of attention, is much bigger for buys.
+  rubric:
+    - "a) Heavy coverage raises funds' buys; persistent fund differences; high-propensity funds underperform"
+    - "b) Sophistication/null hypothesis vs limited attention hypothesis, with the performance prediction of each"
+    - "b) Top vs bottom propensity decile: 1.1-2.8% a year lower alpha"
+    - "b) Alternatives ruled out: flow catering, sign of coverage; propensity follows the manager"
+    - "c) Asymmetric: no effect on sells, because short-sale constraints mean funds sell only holdings"
+  sources: [{file: "exams/mock_exam.pdf", pages: [1]}, {file: "slides/ABF 6 - Institutional Investors.pdf", pages: [32, 35, 36, 39, 40, 41, 42, 43]}, {file: "readings/S6-2 Fang, Peress & Zheng (2014) - Does media coverage of stocks affect mutual funds.pdf", pages: [1, 2]}]
+  difficulty: 2

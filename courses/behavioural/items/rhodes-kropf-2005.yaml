@@ -1,0 +1,25 @@
+- id: bf:rhodes-kropf-2005/01
+  type: exam_q
+  origin: "Mock exam (exams/mock_exam.pdf p1), Q2, 9 of 40 points"
+  minutes: 13
+  prompt: |
+    **Question 2. Merger waves.**
+    a) What is the effect of misvaluation on merger waves according to Rhodes-Kropf et al. (2005)? (2 points)
+    b) Describe the three theories they consider and which one(s) they find evidence for. (4 points)
+    c) Describe how their market-to-book decomposition helps identify company misvaluation. (3 points)
+  answer: |
+    *Unofficial model answer (no official solutions were provided).*
+
+    **a)** Misvaluation drives merger activity: overvalued firms (high firm-specific error) are more likely to merge, to be the acquirer rather than the target, and to pay in stock, and merger waves occur in overvalued sectors and periods. Acquirers buy relatively less overvalued targets, which often have higher long-run growth.
+
+    **b)** (1) Rational Q theory: no mispricing; high-Q firms with good opportunities buy low-Q firms to redeploy assets. (2) Information frictions (Rhodes-Kropf and Viswanathan): all are rational, but targets cannot tell true synergies from bidder overvaluation, so in an overvalued market they overestimate synergies and accept stock. (3) Agency/market timing (Shleifer and Vishny): investors are irrational and short-term target managers sell for overvalued stock. The evidence supports the misvaluation stories (2 and 3), which make the same prediction; it contradicts plain Q theory, because acquirers' higher market-to-book comes from mispricing, not from long-run growth (their long-run value-to-book is lower than targets'). Misvaluation explains only about 15% of sector merger activity, so real shocks also matter.
+
+    **c)** Log market-to-book is split into three parts: $m-b = (m - v(\theta|\alpha_{jt})) + (v(\theta|\alpha_{jt}) - v(\theta|\bar\alpha_j)) + (v(\theta|\bar\alpha_j) - b)$. The firm-specific error measures how the firm is priced relative to sector peers at that time; the time-series sector error measures how hot the whole sector is compared with its long-run multiples; the long-run value-to-book captures genuine growth opportunities. Only the last part is "real" Q, so a high market-to-book can be classified as mispricing or growth. Example: acquirers' firm-specific error is 0.50 against 0.01 for targets, while their long-run value-to-book is 0.16 against 0.54.
+  rubric:
+    - "a) Overvalued firms are more likely to merge, be acquirers and pay in stock; waves in overvalued sectors/periods"
+    - "b) Names Q theory, information frictions (RKV) and agency/market timing (Shleifer-Vishny) with one-line logic each"
+    - "b) Evidence supports the misvaluation stories, not plain Q theory"
+    - "c) Three components: firm-specific error, time-series sector error, long-run value-to-book"
+    - "c) First two = misvaluation, third = growth; acquirers high on firm-specific error, low on long-run value-to-book"
+  sources: [{file: "exams/mock_exam.pdf", pages: [1]}, {file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: [18, 21, 22, 23, 24, 25, 26, 31]}, {file: "readings/S2-1 Rhodes-Kropf, Robinson & Viswanathan (2005) - Valuation waves and merger activity [accepted manuscript].pdf", pages: [3, 4, 5, 8]}]
+  difficulty: 3

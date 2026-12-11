@@ -1,0 +1,80 @@
+# Symbols as the lecture slides use them (LaTeX, no dollar signs).
+- symbol: '\mu'
+  meaning: population mean (unobserved; the object of a hypothesis test)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 16}
+- symbol: '\mu_0'
+  meaning: hypothesised value of the population mean under the null (benchmark)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 17}
+- symbol: '\bar{x}'
+  meaning: sample mean
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 14}
+  note: "Capital \\bar{X} (p19) denotes the sample mean as a random variable (its sampling distribution)."
+- symbol: 'x_i'
+  meaning: observation i of variable x
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 14}
+- symbol: 'n'
+  meaning: number of observations (in the variance formula)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 14}
+  note: "The hypothesis-testing slides write the sample size as N (p17); same meaning."
+- symbol: 'N'
+  meaning: sample size
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 17}
+- symbol: 's^2'
+  meaning: sample variance, s^2 = \frac{n}{n-1}\cdot\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 14}
+- symbol: 's'
+  meaning: sample standard deviation (SD)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 17}
+- symbol: '\sigma'
+  meaning: population standard deviation (unknown; replaced by s)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 19}
+- symbol: 'H_0'
+  meaning: null hypothesis
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 18}
+- symbol: 'H_1'
+  meaning: alternative hypothesis
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 18}
+- symbol: 'z'
+  meaning: z test statistic, z = (\bar{x}-\mu_0)/(s/\sqrt{N}); for a coefficient z = \hat\beta_1 / SE(\hat\beta_1)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 20}
+  note: "Regression tables print it in parentheses and call it a t statistic (p43); with large N they coincide."
+- symbol: 'Z'
+  meaning: standard normal random variable (in the p-value P(Z \ge |z|))
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 22}
+- symbol: 's/\sqrt{N}'
+  meaning: standard error (SE) of the mean
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 20}
+- symbol: 'p'
+  meaning: p-value, probability of data at least this extreme if the null is true
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 16}
+- symbol: '\alpha'
+  meaning: significance level = Type I error rate (0.05 in the course)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 22}
+- symbol: '\beta'
+  meaning: Type II error probability (fail to reject a false null)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 25}
+  note: "Clash: the same deck uses \\beta_0, \\beta_1, ... for regression coefficients (p40). Read from context."
+- symbol: 'E[Y \mid X]'
+  meaning: conditional mean, e.g. E[Points | Age], average outcome at a given value of X
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 33}
+- symbol: '\beta_0'
+  meaning: regression intercept (constant)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 40}
+- symbol: '\beta_1, \beta_2'
+  meaning: regression slope coefficients
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 40}
+- symbol: '\hat\beta_1'
+  meaning: OLS estimate of \beta_1
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 43}
+- symbol: 'SE(\hat\beta_1)'
+  meaning: (robust) standard error of the coefficient estimate
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 43}
+- symbol: '\epsilon_i'
+  meaning: error term for unit i
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 40}
+- symbol: 'i'
+  meaning: unit index (student, firm)
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 31}
+- symbol: 't'
+  meaning: time-period index in panel data
+  first: {file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf, page: 31}

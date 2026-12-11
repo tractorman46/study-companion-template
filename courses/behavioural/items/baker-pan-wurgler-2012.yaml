@@ -1,0 +1,16 @@
+- id: bf:baker-pan-wurgler-2012/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Anchoring in mergers. a) What are the main findings of Baker, Pan and Wurgler (2012) about the target's 52-week high? (3 points) b) The authors reject the explanation that the 52-week high proxies for synergies. What is their evidence, and what is the effect on bidder shareholders? (3 points) c) Why do both targets and bidders use the 52-week high as a reference point? (2 points)
+  answer: |
+    **a)** Offers cluster at the 52-week high: the density of (offer minus high) has a spike exactly at zero, with often no adjustment away from the anchor. A 10% higher 52-week high goes with a 3.3% higher offer premium (slope 0.329 for typical highs). The probability of deal success rises discontinuously by 4.4 to 6.4 percentage points when the offer just passes the high (69.9% below, 78.3% above).
+    **b)** If the high proxied for synergies ("the target could return to its peak with better management"), the market index's high should not matter, since a market peak cannot be recovered by changing management. But the index's 52-week high also raises offers, which counts against the synergy story. A falsification test shows the high matters beyond the 90th-percentile price. Bidder shareholders see the overpayment: the announcement return is 2.45% lower for each 10% increase in the anchor-driven part of the premium. The paper estimates a transfer of USD 24.0 million per deal, with a higher estimate of USD 140.9 million, and notes both are noisy.
+    **c)** Targets: boards and investors use the recent peak as a mental shortcut, managers use it to improve their negotiating position and to protect against lawsuits for accepting too little. Bidders: it is a valuation input and justifies the price to their own shareholders and raises the chance of acceptance. The peak is common knowledge, so everyone can coordinate on it.
+  rubric:
+    - "Reports offer clustering at the 52-week high and the 0.329 slope (10% higher high gives 3.3% higher premium)"
+    - "Reports the jump in deal success of 4.4 to 6.4 percentage points when the offer exceeds the high"
+    - "Rejects the synergy explanation with the market index's 52-week high also raising offers"
+    - "States the bidder cost: announcement return 2.45% lower per 10% anchor-driven premium (or the USD 24.0 million per deal transfer)"
+    - "Explains why both sides use the high: shortcut, negotiating position and lawsuit protection for targets; valuation input and acceptance for bidders; common reference to coordinate on"
+  sources: [{file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: [40, 41, 42, 43, 44, 45, 46, 47, 48, 49]}, {file: "readings/S2-2 Baker, Pan & Wurgler (2012) - Reference point prices and M&A.pdf", pages: [2, 3, 14, 16, 17, 19]}]
+  difficulty: 2

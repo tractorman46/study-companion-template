@@ -1,0 +1,410 @@
+- file: admin/FEM11076_syllabus.pdf
+  type: admin
+  title: "Syllabus 2026/2027"
+  sha256: 53af3fa16d9dca61f928b8741a550b6cfa19755e38804a462e229542049bd062
+  page_count: 4
+  pages:
+    "1": Title, coordinator and lecturer (Maurizio Montone)
+    "2": Attendance (on campus, not recorded); course overview (rational expectations vs behavioral); content - limits to arbitrage, investor psychology, behavioral corporate finance (two paradigms)
+    "3": Content - bubbles, individual and institutional investors, financial literacy; organization (articles, 7 lectures, closed-book written exam, resit); required background readings; session 1 papers
+    "4": Session 2-7 reading lists
+
+- file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf"
+  type: slides
+  title: "Lecture 1: Introduction - limits to arbitrage and behavioral finance"
+  lecture: 1
+  sha256: 05cf3669c8c986a56e992ddd594a04c217f8a63af6c124f37ef434f908f386af
+  page_count: 73
+  pages:
+    1-6: Title; traditional vs behavioral finance; research areas; course structure and organization (exam = short open questions); outline
+    7-9: Principles of rational choice; market efficiency (weak, semi-strong, strong); market inefficiency (biases + limits to arbitrage)
+    10-11: Limits to arbitrage - fundamental risk, noise trader risk, implementation costs; joint hypothesis problem
+    12-14: Twin shares (Royal Dutch/Shell deviation from parity); index inclusions, closed-end funds, bubbles, carve-outs
+    15-26: Lamont & Thaler (2003) - carve-outs vs spin-offs, 3Com/Palm, stub value, negative stubs table, stub time series, stub returns, short-sales constraints, short interest, synthetic shorts and put-call parity, Palm options, investor characteristics, conclusion
+    27-35: Behavioral biases - representativeness and law of small numbers, P/E ratio fluctuations and present-value decomposition, overconfidence, belief perseverance, anchoring, availability
+    36-40: Expected utility vs prospect theory; EU axioms; risk aversion and concave utility figure
+    41-44: Violations of EU - certainty effect, reflection effect (four-fold pattern), framing effect
+    45-50: Prospect theory - framing and evaluation, value function (alpha, beta, lambda), decision weighting function (gamma), summary
+    51-52: Ambiguity aversion - Ellsberg paradox; applications
+    53-58: Equity premium puzzle; Benartzi & Thaler (1995) myopic loss aversion; return distributions over 1 and 30 years; probability weighting explanation
+    59-61: Personal experience - standard models vs psychology; reinforcement learning literature
+    62-71: Malmendier & Nagel (2011) - RQ, risk-taking measures, experienced returns weighting, variation, results (risk tolerance, participation, stock share), P/E aggregate, summary
+    72-73: Conclusion
+
+- file: "slides/ABF 2 - Corporate Finance - M&A.pdf"
+  type: slides
+  title: "Lecture 2: Behavioral corporate finance - M&A"
+  lecture: 2
+  sha256: bd06ab9f973b34df28eace1fa84623c41a94f771e17ddb896f963af53b411764
+  page_count: 65
+  pages:
+    1-3: Title; review of lecture 1; outline
+    4-8: Behavioral corporate finance - approach 1 (rational managers, irrational investors) vs approach 2 (rational investors, biased managers); conflicting implications; applications
+    9-15: Roll (1986) hubris hypothesis - acquirer CARs (Schneider & Spalt 2015), winner's curse, hubris explanation, Buffett quote, Malmendier & Tate (2008)
+    16-38: Rhodes-Kropf, Robinson & Viswanathan (2005) - M&A vs S&P500, RQs, three stories (Q theory, information frictions, agency/Shleifer-Vishny), M/B decomposition, results tables (relative value, sectors, transaction type, long-run), merger probability regressions, sector merger waves, AOL/Time Warner, summary
+    39-49: Baker, Pan & Wurgler (2012) - anchoring on 52-week high, offer price density and discontinuity, offer premium regressions, deal success probit, bidder announcement returns, summary
+    50-63: Giglio & Shue (2014) - interim merger period, example, findings, explanations, hazard rates, returns vs hazards, underreaction model, FF alphas and betas, rational alternatives, limits to arbitrage, summary
+    64-65: Conclusion
+
+- file: "slides/ABF 3 - CEO Overconfidence.pdf"
+  type: slides
+  title: "Lecture 3: CEO overconfidence"
+  lecture: 3
+  sha256: 0f1d938b5e93a2827e5886d280785a3c194d1f55925d97416550101c4d4240f7
+  page_count: 67
+  pages:
+    1-2: Title; outline
+    3-6: Motivation - startup failure rates, Shell geologists (primary knowledge vs metaknowledge)
+    7-13: Definition - miscalibration vs optimism (better-than-average); managerial overconfidence (self-selection, job characteristics); investment distortions
+    15: Three explanations for investment distortions (agency, asymmetric information, overconfidence)
+    17-28: Ben-David, Graham & Harvey (2013) - CFO survey, 36% hit rate, high-VIX quarters, realized vs imputed volatility, horizon, own-firm IRR, investment and leverage, new-CFO test, summary
+    30-31: Graham (1999) CFO survey - two-thirds say stock undervalued
+    32-43: Malmendier & Tate (2005) - motivation, predictions, compensation background, Hall-Murphy exercise benchmark, Holder 67 / Longholder / Net buyer, investment-cash flow regressions, KZ quintiles, alternative interpretations, summary
+    44-47: Malmendier & Tate (2008) M&A; dark side; governance and teams (Charness & Sutter 2012)
+    49-58: Hirshleifer, Low & Teoh (2012) - puzzle, bright side hypothesis, options and press measures, innovation measures, summary statistics, R&D, citations, causality, firm value (industry P/E instrument), summary
+    60-63: Overconfidence and trading - French (2008) turnover, Barber & Odean (2000, 2002), Grinblatt & Keloharju (2009)
+    64-65: Experience effects - self-attribution, hindsight, availability; Malmendier & Nagel, Malmendier, Tate & Yan (2011)
+    67: Conclusion
+
+- file: "slides/ABF 4 - Financial Bubbles.pdf"
+  type: slides
+  title: "Lecture 4: Financial bubbles"
+  lecture: 4
+  sha256: fbfbb1463d03763ad78673fe4235d8be5c07e4e5f173504c5def7e1de5359f2c
+  page_count: 73
+  pages:
+    1-2: Title; definition of a bubble (overpricing, underpricing)
+    3-9: Famous bubbles - tulip mania, South Sea, Japanese real estate, dot-com (VA Linux); fundamentals of goods vs financial assets
+    10-18: Experimental asset markets - why experiments, Smith-Suchanek-Williams setup, price vs fundamental value figures, robustness
+    19-25: Moderating factors (liquidity, revealed beliefs); why traders speculate (greater fool, confusion, 1st/2nd order beliefs); momentum model; experience
+    26-29: Hussam, Porter & Smith (2008) - rekindle design, results, amplitude/duration/turnover, summary
+    31-36: Dot-com bubble - indices, dotcom name changes, limits to arbitrage, Ofek & Richardson lockups
+    37-50: Griffin, Harris, Shu & Topaloglu (2011) - questions, portfolio weights, demand and supply, pre/post peak, stock peaks, returns, news, culprits, summary
+    52-64: Housing bubble - US prices, Cheng, Raina & Xiong (2014) design, full awareness hypothesis, divestitures, second homes, robustness, performance, consumption, summary
+    66-73: Current bubbles (S&P 500, P/E, meme stocks, crypto, Shiller quote); conclusion
+
+- file: "slides/ABF 5 - Individual Investors.pdf"
+  type: slides
+  title: "Lecture 5: Individual investors"
+  lecture: 5
+  sha256: 74cba01c89dc2f6832bf27ca4772d622fabc5ec40cfdcc0792270fc8794e5dce
+  page_count: 68
+  pages:
+    1-5: Title; why study individuals; outline; preview of results
+    6-11: Insufficient diversification (home bias, own-company stock, Brown-Liang-Weisbenner); naive 1/n diversification (Benartzi & Thaler)
+    12-19: Risk-seeking underdiversification - Polkovnichenko (2005) rank-dependent preferences; Dimmock et al. (2021) inverse-S probability weighting
+    20-30: Rational trading motives; excess turnover; Barber & Odean; overconfidence and online trading; attention effect (Engelberg & Parsons)
+    31-34: Disposition effect and explanations (prospect theory, narrow framing); sensation seeking
+    36-42: Shift to mutual funds; return-chasing flows; smart vs dumb money; manager incentives
+    44-49: Chang, Solomon & Westerfield (2016) - cognitive dissonance, trading data, index funds, experiment, summary
+    51-64: Sensoy (2009) - principal-agent, bounded rationality, SEC benchmark rule, SMB/HML, mismatched benchmarks, flows, strategic mismatch, summary
+    66-68: Conclusion; retail investors quote; next lecture
+
+- file: "slides/ABF 6 - Institutional Investors.pdf"
+  type: slides
+  title: "Lecture 6: Institutional investors"
+  lecture: 6
+  sha256: 67179a9c4d0bc514f4fa6ad73a3de5f3fd79d736daec69cc036db1f85fce3ad1
+  page_count: 64
+  pages:
+    1-6: Title; asset management process; types of professional managers (pooled vehicles, liability-driven institutions, perpetual funds); mutual vs hedge funds; banks, insurers, pensions; SWFs and endowments
+    7-12: Generating investment ideas - fundamental analysis, technical analysis, algorithmic trading, herding (career concerns, information cascades), media and social interactions
+    13-18: Professional = sophisticated?; chain of delegation (beneficiaries, plan sponsor, consultants, management firms, managers); plan sponsors; pension funds; Lakonishok, Shleifer & Vishny (1992)
+    19-29: Goyal & Wahal (2008) - RQs, headline risk and consultants table, hiring reasons, pre vs post-hiring returns, post-hiring regression, firing reasons, pre-firing returns, round trips, costs, three explanations, summary
+    30-31: Outline; attention and media for individual investors (Barber & Odean 2008, Engelberg & Parsons 2011, Da, Engelberg & Gao 2011)
+    32-44: Fang, Peress & Zheng (2014) - two hypotheses, RQs, media measures, buys and sells tables, additional tests, propensity measure, propensity and performance, flow catering, signed coverage, managerial turnover, summary
+    45-50: Outline; social networks; education networks (Cohen, Frazzini & Malloy 2008); city networks (Hong, Kubik & Stein 2005); family networks (Cao et al. 2026)
+    51-62: Pool, Stoffman & Yonker (2015) - RQs, three hypotheses, neighbors measure, holdings and trades overlap, manager characteristics, neighbor tenure figure, performance hypotheses, long-short returns, further findings, summary
+    63-64: Outline; conclusion (overconfidence, limited attention; past performance, media, social interactions)
+
+- file: "slides/ABF 7 - Genetics vs. Financial Literacy.pdf"
+  type: slides
+  title: "Lecture 7: Genetics vs. financial literacy"
+  lecture: 7
+  sha256: 1ecd90d52a56f50d1f4c743a5967faaaf051a529fa6c1bc6d43dd7c5bb7c9204
+  page_count: 63
+  pages:
+    1-3: Title; nature vs nurture questions; outline
+    4-19: Biological basis of biases (evolution, loss aversion, overconfidence); brain regions (brainstem, amygdala, neocortex); LeDoux fast and slow pathways; System 1 and System 2; emotional hijacking and memory; amygdala and real choices; drawbacks
+    20-32: Social predisposition - Cialdini's six principles (consistency, reciprocation, social proof, authority, liking, scarcity); choice architecture and defaults; Madrian & Shea (2001)
+    33-43: Barnea, Cronqvist & Siegel (2010) - nature vs nurture, Swedish twins design, twin correlations, ACE model, heritability table, controls, age effects, summary
+    44-48: Calvet, Campbell & Sodini (2009) - investment mistakes, three measures, mistakes vs household characteristics, sophistication index, summary
+    49-53: Frydman et al. (2014) - fMRI and neuroeconomics, experimental market with persistent states, disposition effect, ventral striatum and realization utility
+    54-59: AI vs humans - labor markets, entry-level jobs, skill compression and calibration, speed and quality gains, jagged technological frontier
+    60-63: Conclusion - nature and nurture, can AI replace humans, better decision making (defaults, financial literacy)
+
+- file: "readings/S1-2 Lamont & Thaler (2003) - Can the market add and subtract.pdf"
+  type: reading
+  title: "Lamont & Thaler (2003), Can the Market Add and Subtract? Mispricing in Tech Stock Carve-outs (JPE 111(2))"
+  lecture: 1
+  sha256: 52977b972895eb0c5374826ecbccd86be1969937cae67794153d573f8ee64167
+  page_count: 42
+  pages:
+    "1": "Abstract: negative stubs, short-sale constraints"
+    "1-5": "I. Introduction: law of one price, joint-hypothesis problem, fundamental and noise trader risk, 3Com/Palm example, why shorting costs plus irrational investors are needed"
+    "6-16": "II. Carve-outs and spin-offs: sample construction, Tables 1-2 (six negative-stub cases), Figures 1-4 (stub time series)"
+    "16-21": "III. Risk and return on stubs: Tables 3-4 (strategy returns, CAPM alpha), risks of the stub strategy"
+    "21-34": "IV. Short-sale constraints and persistence of mispricing: short interest (Table 5, Figures 5-6), put-call parity violations and synthetic shorts (Tables 6-7)"
+    "34-38": "V. What causes mispricing: who owns the subsidiary (turnover, institutional ownership, Table 8), IPO-day returns and segmentation (Table 9)"
+    "38-40": "VI. Conclusion"
+    "40-42": "References"
+
+- file: "readings/S1-3 Malmendier & Nagel (2011) - Depression babies.pdf"
+  type: reading
+  title: "Malmendier & Nagel (2011): Depression babies: do macroeconomic experiences affect risk taking?"
+  lecture: 1
+  sha256: 75b4af708f454021aaa5b093acd0b62cbe5448d7fb9fc001780761e759c5442b
+  page_count: 44
+  pages:
+    1-7: "Abstract, introduction, related literature"
+    7-10: "II. Data (SCF 1960-2007, return series, risk measures)"
+    11-15: "II.B-II.C Experienced returns, weighting parameter, summary statistics"
+    16-19: "III.A Elicited risk tolerance"
+    19-23: "III.B Stock market participation"
+    23-26: "III.C-III.D Bond market participation"
+    27-30: "III.E Stock share of liquid assets"
+    31-32: "III.F Alternative explanations"
+    33-34: "III.G Stock return expectations"
+    35-38: "IV. Aggregate perspective (P/E) and V. Conclusion"
+    38-44: "Appendix: data details"
+
+- file: "readings/S2-1 Rhodes-Kropf, Robinson & Viswanathan (2005) - Valuation waves and merger activity [accepted manuscript].pdf"
+  type: reading
+  title: "Rhodes-Kropf, Robinson & Viswanathan (2005): Valuation waves and merger activity - the empirical evidence"
+  lecture: 2
+  sha256: 392a617379da9e1d0ad799cd1c826a484948355f6b6c8b56ce613c74293f6936
+  page_count: 61
+  pages:
+    "1": Title and abstract
+    2-6: Introduction - misvaluation vs neoclassical view, RKV and Shleifer-Vishny theories, M/B decomposition, summary of findings
+    7-10: Section 2 - theories and empirical predictions (relative value, merger intensity)
+    11-13: Section 3 - data and summary statistics
+    14-23: Sections 4-5 - decomposing M/B, valuation models (sector-year regressions), firm-specific error, sector error, long-run value-to-book
+    24-31: Section 6.1 - relative value tests (Table 6), cash vs stock, acquirers vs targets, robustness
+    32-37: Section 6.2 - merger intensity probit regressions and sector-level merger counts, year and sector fixed effects
+    38-43: Section 7 - horse races against Q theory and economic shocks, failed vs successful deals
+    44-45: Section 8 - summary and conclusions
+    46-48: References
+    49-61: Tables 1-13 and figures
+
+- file: "readings/S2-2 Baker, Pan & Wurgler (2012) - Reference point prices and M&A.pdf"
+  type: reading
+  title: "Baker, Pan & Wurgler (2012): The effect of reference point prices on mergers and acquisitions"
+  lecture: 2
+  sha256: c0f0a733f9c39cc3a2241feb398cc442dc08d126923e7758d5e26284643e91aa
+  page_count: 23
+  pages:
+    1-3: Abstract and introduction - 52-week high as reference point, offer price, deal success, bidder returns, merger waves
+    3-6: Section 2 - psychology of reference points, loss aversion and anchoring
+    6-7: Section 3 - data
+    7-15: Section 4 - offer prices (density, piecewise regressions, value transfer USD 24.0 million per deal, robustness and subsamples)
+    15-17: Section 5 - deal success (probit with discontinuity, 4.4-6.4 percentage points)
+    18-19: Section 6 - bidder announcement returns (2.45% per 10%; USD 140.9 million per deal)
+    20-22: Section 7 - merger waves (market 52-week high and aggregate merger activity)
+    "22": Section 8 - conclusions
+    "23": References
+
+- file: "readings/S2-3 Giglio & Shue (2014) - No news is news.pdf"
+  type: reading
+  title: "Giglio & Shue (2014): No news is news - do markets underreact to nothing?"
+  lecture: 2
+  sha256: f03b0b2a5bb610bfa2d4c4f926ec92262e41c1e5663e544f142befd45a480c2a
+  page_count: 52
+  pages:
+    1-6: Abstract and introduction - passage of time, hazard rates, underreaction model, alphas (105 vs 33 bp per month), risk and frictions rejected, limits to arbitrage
+    7-9: Section 1 - data and summary statistics
+    9-12: Section 2 - empirical hazard rates and heterogeneity
+    12-16: Section 3 - returns and hazard rates (Table 2)
+    16-25: Section 4 - simple behavioral model of underreaction, implied beliefs, no news vs explicit news, other information in the passage of time
+    25-34: Section 5 - risk and other rational explanations (portfolio strategies, Fama-French alphas and betas, downside and idiosyncratic risk)
+    34-36: Section 5.5 - event-time variation in frictions
+    37-40: Sections 6-7 - limits to arbitrage, transaction costs, conclusion
+    41-50: Appendix - proofs, heterogeneity, robustness, transaction costs
+    51-52: References
+
+
+- file: "readings/B1 Barberis & Thaler (2003) - A survey of behavioral finance [NBER WP 2002].pdf"
+  type: reading
+  title: "Barberis & Thaler (2003) - A survey of behavioral finance [NBER WP 2002]"
+  sha256: 11c169c20d9705855e6c13add4dd11fdeda838fe4f7a71eb8a56f17ed7757544
+  page_count: 78
+  pages:
+    1-78: Full paper (page map pending; built with its lecture)
+
+- file: "readings/B2 Baker & Wurgler (2013) - Behavioral corporate finance, an updated survey [author proof].pdf"
+  type: reading
+  title: "Baker & Wurgler (2013) - Behavioral corporate finance, an updated survey [author proof]"
+  sha256: 502de22d65fa4c46d81253bc930bcf04f587872f8406f65f04626fe7d5c13218
+  page_count: 70
+  pages:
+    1-70: Full paper (page map pending; built with its lecture)
+
+- file: "readings/S3-1 Ben-David, Graham & Harvey (2013) - Managerial miscalibration.pdf"
+  type: reading
+  title: "Ben-David, Graham & Harvey (2013) - Managerial miscalibration"
+  lecture: 3
+  sha256: 058823cab4aeec1850131d27015aad3a9e25c681cfdb9602bd9ccab644ed5ef4
+  page_count: 38
+  pages:
+    "1-5": "I. Introduction: 13,300 forecasts, 36% hit rate, miscalibration vs optimism, own-firm IRR, investment and leverage, new-CFO event study (causality caveat p5)"
+    "6-10": "II. Data: survey design, imputed volatility (Davidson-Cooper, Z = 2.65), miscalibration and optimism measures, persistence"
+    "10-18": "III. Evidence of miscalibration: hit rates over time, VIX, interval width vs historical spread"
+    "18-21": "IV. Understanding CFO forecasts: determinants, downside risk"
+    "21-25": "V. Short-term vs long-term forecasts"
+    "25-30": "VI. Miscalibration and corporate actions: own-firm IRR (Table VI), investment and leverage (Table VII), new CFOs (Table VIII)"
+    "30-35": "VII. Conclusion; appendix"
+
+- file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf"
+  type: reading
+  title: "Malmendier & Tate (2005) - CEO overconfidence and corporate investment"
+  lecture: 3
+  sha256: 29afec82accb921173594135292deeb82e67c31d4fcd6bad92eea9c74dda0ddb
+  page_count: 40
+  pages:
+    "1-4": "Introduction: overconfidence vs agency and asymmetric information explanations, measures, results, policy implications"
+    "4-6": "I. Model: Lemma 1, Proposition 1, Predictions 1-2"
+    "7-8": "II. Data: Forbes 500 CEOs, 1980-1994"
+    "8-19": "III. Overconfidence measures: Holder 67, Longholder, Net Buyer; discussion; alternative explanations (information, signaling, risk tolerance, taxes, procrastination)"
+    "19-27": "IV. Test 1: investment-cash flow sensitivity, equation (5), Tables V-VII"
+    "28-34": "V. Test 2: equity dependence, Kaplan-Zingales quintiles (Tables VIII-IX)"
+    "35-37": "VI. Other personal characteristics; VII. Conclusion"
+
+- file: "readings/S3-3 Hirshleifer, Low & Teoh (2012) - Are overconfident CEOs better innovators.pdf"
+  type: reading
+  title: "Hirshleifer, Low & Teoh (2012) - Are overconfident CEOs better innovators"
+  lecture: 3
+  sha256: 6b66e2590182b14c235b5455948f38dc25f3096b45a027d2d643743ac029c339
+  page_count: 42
+  pages:
+    "1-5": "Introduction: overconfident-manager puzzle, hypotheses, measures, findings"
+    "5-9": "I.A Data: patents and citations, options-based and press-based confidence measures"
+    "9-17": "I.B Descriptive statistics; volatility and R&D results"
+    "17-25": "Patents, citations, industry innovativeness (Table VII), robustness"
+    "25-35": "IV. Extensions and alternative hypotheses (private information, risk tolerance, tenure)"
+    "35-38": "V.B Firm value with industry P/E instrument (Table XII); VI. Concluding remarks"
+
+- file: "readings/S4-1 Hussam, Porter & Smith (2008) - Thar she blows.pdf"
+  type: reading
+  title: "Hussam, Porter & Smith (2008) - Thar she blows"
+  lecture: 4
+  sha256: ad98511b4e0228de026b781db0e5a644f065c2abb0fb01bb5f3b3e95cc3c77c9
+  page_count: 14
+  pages:
+    "1-4": "Introduction: SSW bubbles, robustness, experience as the only reliable cure, Lei-Noussair-Plott confusion"
+    "5-6": "I. Experimental design: baseline {0,8,28,60}, rekindle (mixed groups, variance 715 to 1966, double cash, half shares), new replications"
+    "7-12": "Results 1-4: amplitude, duration, turnover with rekindle; Wilcoxon tests (Table 5)"
+    "13-14": "Results 5-8 (new replication); III. Conclusion"
+
+- file: "readings/S4-2 Griffin, Harris, Shu & Topaloglu (2011) - Who drove and burst the tech bubble.pdf"
+  type: reading
+  title: "Griffin, Harris, Shu & Topaloglu (2011) - Who drove and burst the tech bubble"
+  lecture: 4
+  sha256: c802c14f7bd2c173f287b8715c4a9099e47afae8265b6198ee932b79466d94a5
+  page_count: 40
+  pages:
+    "1-4": "Introduction: institutions vs individuals, Abreu-Brunnermeier, main findings, lockups, carve-outs"
+    "4-8": "I. Data: Nasdaq tech firms (SIC 737), 13f holdings, Nasdaq trading data, news, SDC events"
+    "9-17": "II. Technology weights, active vs flow-induced holdings, supply of shares, tech vs non-tech"
+    "17-25": "III. Trading around the market peak and individual stock peaks"
+    "25-33": "IV. Prepeak trading and postpeak returns; news vs no-news days"
+    "33-35": "V. Conclusion"
+
+- file: "readings/S4-3 Cheng, Raina & Xiong (2014) - Wall Street and the housing bubble.pdf"
+  type: reading
+  title: "Cheng, Raina & Xiong (2014) - Wall Street and the housing bubble"
+  lecture: 4
+  sha256: ef1e5b2f1a5e2e515c99bc1ffcb554a515e2146371dc51b3e39917e1e0687ebc
+  page_count: 33
+  pages:
+    "1-5": "Introduction: full awareness hypothesis, design, controls, findings, caveats; Case-Shiller indices"
+    "5-9": "I. Empirical hypothesis: market timing, cautious, performance, consumption tests"
+    "9-14": "II. Data collection, classifying purchases and sales, transaction intensities, income data"
+    "14-26": "III. Results: divestitures, second home and swap-up purchases, robustness"
+    "26-31": "Net trading performance; consumption and income shocks"
+    "31-33": "Conclusion"
+
+- file: "readings/S5-1 Chang, Solomon & Westerfield (2016) - Looking for someone to blame.pdf"
+  type: reading
+  title: "Chang, Solomon & Westerfield (2016) - Looking for someone to blame"
+  lecture: 5
+  sha256: c266eb3254f7a5de77c1e7d9aea1339208b176b48334ac26f46337e7fd9b1747
+  page_count: 36
+  pages:
+    "1-4": "Introduction: disposition vs reverse-disposition effect, cognitive dissonance theory, delegation, experiment overview"
+    "5-8": "I. Intuition behind cognitive dissonance"
+    "8-18": "II. Individual trading data: disposition and reverse-disposition effects, asset classes, index funds, robustness"
+    "18-29": "III. Experiment: Story and Fire treatments, results, learning alternative"
+    "29-32": "IV. Discussion: dissonance, private information, rebalancing, mean reversion, return-based preferences"
+    "32-36": "V. Conclusion; references"
+
+- file: "readings/S6-1 Goyal & Wahal (2008) - Selection and termination of investment management firms.pdf"
+  type: reading
+  title: "Goyal & Wahal (2008) - Selection and termination of investment management firms"
+  lecture: 6
+  sha256: 34eedc2aaeb6084ad03342d0b13678689cc16719b8bed8c8216508304d0d2e08
+  page_count: 43
+  pages:
+    1-5: Abstract and introduction - return chasing in hiring, termination reasons, round trips, headline risk, consultants, plan size, funding, transition costs, three explanations
+    6-8: I. Institutional details - plan sponsors, consultants, searches, terminations
+    9-13: II. Data sources and sample construction
+    14-26: III. Selection of investment managers - pre and post-hiring excess returns, cross-section (size, headline risk, consultants)
+    27-33: IV. Termination - reasons, pre and post-firing returns
+    34-38: V. Round-trip termination and selection; retention vs hiring thresholds
+    38-43: VI. Conclusions; appendix (standard errors); references
+
+- file: "readings/S6-2 Fang, Peress & Zheng (2014) - Does media coverage of stocks affect mutual funds.pdf"
+  type: reading
+  title: "Fang, Peress & Zheng (2014) - Does media coverage of stocks affect mutual funds"
+  lecture: 6
+  sha256: b229a7e38a3ddb2cb98b6492cb0c509a45ee52fc0ef49c0be8850b273500f1e8
+  page_count: 26
+  pages:
+    1-3: Abstract and introduction - null vs limited attention hypothesis, buy/sell asymmetry from short-sale constraints, flow catering, tone
+    4-6: 1. Data - media coverage (4 national dailies, 1993-2002), fund holdings, descriptive statistics
+    7-10: 2. Aggregate pattern - media coverage and fund buys and sells
+    11-15: 3. Media-driven trades and fund performance - PROPENSITY measures, persistence, performance
+    16-23: 4. Additional analysis - performance magnitudes, high-frequency trades, flow catering, positive vs negative coverage, managerial turnover
+    24-26: 5. Conclusions; references
+
+- file: "readings/S6-3 Pool, Stoffman & Yonker (2015) - The people in your neighborhood.pdf"
+  type: reading
+  title: "Pool, Stoffman & Yonker (2015) - The people in your neighborhood"
+  lecture: 6
+  sha256: 4878a87cd89803faddf9391dc0474c4873cd7cdcde54301dad5b3d027d69c2ae
+  page_count: 54
+  pages:
+    1-5: Abstract and introduction - social vs community effects, neighbors identification, preferences alternative, performance, opaque stocks, why share
+    6-13: I. Data and sample - pairwise distances, neighbors (2.6 normalized miles), city clusters, overlap measures
+    14-35: II. Do social interactions influence holdings and trades? - summary statistics, holdings, trades, manager characteristics, social interactions vs preferences (tenure, controls, intransitive triads)
+    36-46: III. Are neighbor trades informed? - portfolio tests, stock characteristics, past performance
+    47-49: IV. Robustness; V. Conclusion
+    50-54: References, tables and figures
+
+- file: "readings/S7-2 Calvet, Campbell & Sodini (2009) - Measuring the financial sophistication of households.pdf"
+  type: reading
+  title: "Calvet, Campbell & Sodini (2009) - Measuring the financial sophistication of households"
+  lecture: 7
+  sha256: 596dc2b773892eccaeae21b72311848f981cd427f8a49e618d9703aa76c1338f
+  page_count: 6
+  pages:
+    "1": "Introduction: financial sophistication defined; Swedish population panel (4.8 million households, 1999-2002); three mistakes studied jointly; summary of findings"
+    "2": "I. Measuring mistakes: asset classes and risky share; underdiversification (relative Sharpe ratio loss vs MSCI World), inertia (absolute log risky-share change), disposition effect (PGR - PLR, winners vs world index)"
+    "3": "II.A Unrestricted regressions (financial wealth reduces all three mistakes; raw vs fitted mistake correlations); II.B Index of financial sophistication (restricted system, proportionality constants, correlation 0.35 with risky share)"
+    "4": "II.C Robustness (subsamples, inertia in levels, absolute winners, share of funds as diversification proxy); Table 1"
+    "5": "Table 2 (sophistication index, proportionality coefficients, adjusted R2); III. Summary and conclusions"
+    "6": "Conclusions continued: are these really mistakes?, financial literacy and trust as future directions; references"
+
+- file: exams/mock_exam.pdf
+  type: exam
+  title: "Mock exam (5 questions, 40 points)"
+  sha256: 6a2cb4bb48cfde616cbd65604a053719934a59a76c15b01b1c9aa3e08c36af11
+  page_count: 1
+  pages:
+    1: Q1 myopic loss aversion; Q2 merger waves (Rhodes-Kropf et al.); Q3 CFO overconfidence (Ben-David et al.); Q4 financial bubbles; Q5 media coverage (Fang et al.)
+  solutions_included: false
+  questions:
+    - {id: Q1, pages: [1], topic: "Myopic loss aversion and the equity premium (Benartzi & Thaler 1995), lecture 1"}
+    - {id: Q2, pages: [1], topic: "Merger waves and misvaluation (Rhodes-Kropf et al. 2005), lecture 2"}
+    - {id: Q3, pages: [1], topic: "CFO overconfidence (Ben-David et al. 2013), lecture 3"}
+    - {id: Q4, pages: [1], topic: "Financial bubbles: definition, price patterns, examples, uncertainty, lecture 4"}
+    - {id: Q5, pages: [1], topic: "Media coverage and mutual funds (Fang et al. 2014), lecture 6"}

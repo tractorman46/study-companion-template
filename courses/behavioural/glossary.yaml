@@ -1,0 +1,576 @@
+- id: fundamental-value
+  term: Fundamental value
+  short: "The discounted sum of an asset's expected future cash flows, with correctly estimated probabilities and a discount rate reflecting risk and patience."
+  introduced_in: bf:efficient-markets-rationality
+- id: efficient-market-hypothesis
+  term: Efficient market hypothesis
+  short: "Prices reflect available information (weak: past prices; semi-strong: all public; strong: all public and private), so price equals fundamental value."
+  introduced_in: bf:efficient-markets-rationality
+- id: mispricing
+  term: Mispricing
+  short: "A gap between price and fundamental value (P ≠ V)."
+  introduced_in: bf:efficient-markets-rationality
+- id: arbitrage
+  term: Arbitrage
+  short: "Trading to profit from a price gap between equivalent claims, which in theory pushes prices back to fundamental value."
+  introduced_in: bf:limits-to-arbitrage
+- id: noise-trader-risk
+  term: Noise trader risk
+  short: "The risk that less rational traders push mispricing further before it corrects, forcing arbitrageurs to close positions at a loss."
+  introduced_in: bf:limits-to-arbitrage
+- id: fundamental-risk
+  term: Fundamental risk
+  short: "The risk that the asset's fundamentals change while the arbitrage is open, because no perfect hedge exists."
+  introduced_in: bf:limits-to-arbitrage
+- id: short-sales-constraints
+  term: Short-sales constraints
+  short: "Costs and risks of short selling (borrowing fees, recall risk, limited supply of shares to borrow) that keep pessimists from correcting overpricing."
+  introduced_in: bf:limits-to-arbitrage
+- id: joint-hypothesis-problem
+  term: Joint-hypothesis problem
+  short: "Any test of mispricing also tests the asset-pricing model used to define normal returns, so 'alpha' may be an omitted risk factor."
+  introduced_in: bf:limits-to-arbitrage
+- id: twin-shares
+  term: Twin shares
+  short: "Two separately listed shares with claims on the same cash flows (e.g. Royal Dutch and Shell) whose price ratio should be fixed."
+  introduced_in: bf:limits-to-arbitrage
+- id: equity-carve-out
+  term: Equity carve-out
+  short: "A partial IPO of a subsidiary, usually a minority stake, with the parent keeping the rest."
+  introduced_in: bf:lamont-thaler-2003
+- id: spin-off
+  term: Spin-off
+  short: "The parent distributes its remaining subsidiary shares to its own shareholders as a stock dividend; no money changes hands."
+  introduced_in: bf:lamont-thaler-2003
+- id: stub-value
+  term: Stub value
+  short: "Implied value of the parent's other businesses: parent price minus the conversion ratio times the subsidiary price; should be positive."
+  introduced_in: bf:lamont-thaler-2003
+- id: put-call-parity
+  term: Put-call parity
+  short: "c + K e^{-rT} = p + S_0 in a frictionless market; lets options build a synthetic short or long stock position."
+  introduced_in: bf:lamont-thaler-2003
+- id: representativeness
+  term: Representativeness
+  short: "Judging likelihood by similarity to familiar examples, overestimating events that 'look like' a pattern."
+  introduced_in: bf:representativeness-extrapolation
+- id: law-of-small-numbers
+  term: Law of small numbers
+  short: "Expecting even small samples to reflect the true model, so people see trends too quickly in random data."
+  introduced_in: bf:representativeness-extrapolation
+- id: extrapolation
+  term: Extrapolation (trend chasing)
+  short: "Expecting recent good (bad) performance to continue."
+  introduced_in: bf:representativeness-extrapolation
+- id: overconfidence
+  term: Overconfidence
+  short: "Overestimating one's abilities (overoptimism) or the precision of one's beliefs (overprecision/miscalibration)."
+  introduced_in: bf:belief-biases
+- id: anchoring
+  term: Anchoring
+  short: "Using an arbitrary or irrelevant value as a reference point and adjusting insufficiently from it."
+  introduced_in: bf:belief-biases
+- id: availability-bias
+  term: Availability bias
+  short: "Judging probabilities by how easily examples come to mind."
+  introduced_in: bf:belief-biases
+- id: confirmation-bias
+  term: Belief perseverance (confirmation bias)
+  short: "Holding on to opinions too long and avoiding evidence that contradicts them."
+  introduced_in: bf:belief-biases
+- id: certainty-effect
+  term: Certainty effect
+  short: "Outcomes that are certain are overweighted relative to merely probable ones, violating the independence axiom."
+  introduced_in: bf:eu-violations
+- id: reflection-effect
+  term: Reflection effect
+  short: "Risk aversion over gains turns into risk seeking over the mirror-image losses."
+  introduced_in: bf:eu-violations
+- id: framing-effect
+  term: Framing effect
+  short: "The same choice presented differently produces different decisions."
+  introduced_in: bf:eu-violations
+- id: prospect-theory
+  term: Prospect theory
+  short: "Kahneman and Tversky's descriptive model: outcomes valued as gains and losses from a reference point (value function) and probabilities transformed by a weighting function."
+  introduced_in: bf:prospect-theory
+- id: loss-aversion
+  term: Loss aversion
+  short: "Losses hurt more than equal gains please; the value function is steeper for losses (λ ≈ 2.25)."
+  introduced_in: bf:prospect-theory
+- id: reference-point
+  term: Reference point
+  short: "The level (e.g. status quo, purchase price) against which outcomes are coded as gains or losses."
+  introduced_in: bf:prospect-theory
+- id: probability-weighting
+  term: Probability weighting
+  short: "Decision weights π(p) that overweight small probabilities and underweight moderate-to-large ones."
+  introduced_in: bf:prospect-theory
+- id: ambiguity-aversion
+  term: Ambiguity aversion
+  short: "Dislike of gambles whose probabilities are unknown, preferring known risks (Ellsberg)."
+  introduced_in: bf:ambiguity-aversion
+- id: equity-premium-puzzle
+  term: Equity premium puzzle
+  short: "Stocks' historical excess return (about 4-6%) is too large to be explained by plausible risk aversion."
+  introduced_in: bf:equity-premium-puzzle
+- id: myopic-loss-aversion
+  term: Myopic loss aversion
+  short: "Loss aversion combined with frequent evaluation and narrow framing, making stocks look riskier than they are over long horizons."
+  introduced_in: bf:equity-premium-puzzle
+- id: narrow-framing
+  term: Narrow framing
+  short: "Evaluating each investment in isolation (mental accounting) rather than as part of the whole portfolio."
+  introduced_in: bf:equity-premium-puzzle
+- id: experienced-returns
+  term: Experienced returns
+  short: "A weighted average of the market returns a person has lived through, with weights set by age and a recency parameter λ."
+  introduced_in: bf:malmendier-nagel-2011
+- id: catering
+  term: Catering
+  short: "Managers adjusting investment or issuance to meet temporary investor demand driven by sentiment."
+  introduced_in: bf:behavioral-corpfin-approaches
+- id: market-timing
+  term: Market timing
+  short: "Issuing (or paying with) shares when they are overvalued and buying back when undervalued."
+  introduced_in: bf:behavioral-corpfin-approaches
+- id: hubris
+  term: Hubris
+  short: "Excessive pride or self-confidence; in Roll's hypothesis, bidders overestimate their valuation of the target."
+  introduced_in: bf:hubris-hypothesis
+- id: winners-curse
+  term: Winner's curse
+  short: "In common-value auctions with uncertain value, the highest bidder tends to have overestimated the value and overpays."
+  introduced_in: bf:hubris-hypothesis
+- id: market-to-book
+  term: Market-to-book ratio
+  short: "Market value of equity divided by its book value (M/B); in logs m - b."
+  introduced_in: bf:rhodes-kropf-2005
+- id: tobins-q
+  term: Tobin's Q
+  short: "Market value of a firm relative to the replacement cost of its assets (roughly M/B); high Q signals good investment opportunities."
+  introduced_in: bf:rhodes-kropf-2005
+- id: firm-specific-error
+  term: Firm-specific error
+  short: "Part of m - b where the firm's market value deviates from the value implied by current sector multiples."
+  introduced_in: bf:rhodes-kropf-2005
+- id: sector-error
+  term: Time-series sector error
+  short: "Part of m - b where current sector multiples differ from long-run multiples (sector-wide over- or undervaluation)."
+  introduced_in: bf:rhodes-kropf-2005
+- id: fifty-two-week-high
+  term: 52-week high
+  short: "The highest price of the stock over the past year; Baker, Pan and Wurgler show it anchors M&A offer prices."
+  introduced_in: bf:baker-pan-wurgler-2012
+- id: hazard-rate
+  term: Hazard rate
+  short: "The probability that an event (e.g. merger completion) happens in period t, given that it has not happened before t."
+  introduced_in: bf:giglio-shue-2014
+- id: underreaction
+  term: Underreaction
+  short: "Prices incorporate new information only partly or too slowly."
+  introduced_in: bf:giglio-shue-2014
+- id: miscalibration
+  term: Miscalibration (overprecision)
+  short: "Excessive confidence in the accuracy of one's information: forecast ranges that are too narrow, so volatility is underestimated."
+  introduced_in: bf:overconfidence-types
+- id: better-than-average-effect
+  term: Better-than-average effect (optimism)
+  short: "Rating one's own skills above those of the average person; leads to overestimating the mean of outcomes one influences."
+  introduced_in: bf:overconfidence-types
+- id: illusion-of-control
+  term: Illusion of control
+  short: "Overestimating one's ability to control events that are at least partly outside one's influence."
+  introduced_in: bf:overconfidence-types
+- id: metaknowledge
+  term: Metaknowledge
+  short: "Knowing the limits of one's own knowledge (knowing what you don't know), as opposed to primary, technical knowledge."
+  introduced_in: bf:overconfidence-types
+- id: investment-cash-flow-sensitivity
+  term: Investment-cash flow sensitivity
+  short: "How strongly a firm's investment rises with its internal cash flow, after controlling for investment opportunities."
+  introduced_in: bf:investment-distortion-explanations
+- id: free-cash-flow-problem
+  term: Free-cash-flow problem
+  short: "Managers with cash beyond what good projects need spend it on private benefits such as perks and empire building."
+  introduced_in: bf:investment-distortion-explanations
+- id: pecking-order-theory
+  term: Pecking order theory
+  short: "Firms finance first with internal funds, then debt, and issue equity only as a last resort, because equity is the costliest when outsiders know less."
+  introduced_in: bf:investment-distortion-explanations
+- id: equity-dependent-firm
+  term: Equity-dependent firm
+  short: "A firm with little spare debt capacity, so that beyond its internal cash it can fund investment only by issuing shares."
+  introduced_in: bf:investment-distortion-explanations
+- id: imputed-volatility
+  term: Imputed volatility
+  short: "The standard deviation implied by a forecaster's 10th and 90th percentiles, assuming a normal distribution: (x90 - x10)/2.65."
+  introduced_in: bf:ben-david-graham-harvey-2013
+- id: vix
+  term: VIX
+  short: "Index of the implied volatility of S&P 500 options; a market measure of expected uncertainty."
+  introduced_in: bf:ben-david-graham-harvey-2013
+- id: underdiversification
+  term: Underdiversification
+  short: "Holding too much of one's wealth in a single risky asset; CEOs are underdiversified because pay and human capital are tied to their own firm."
+  introduced_in: bf:option-exercise-overconfidence
+- id: moneyness
+  term: Moneyness (percent in the money)
+  short: "How far a call option's stock price is above its strike, as a share of the strike: (S - K)/K."
+  introduced_in: bf:option-exercise-overconfidence
+- id: vesting-period
+  term: Vesting period
+  short: "The waiting time before an executive may exercise granted options."
+  introduced_in: bf:option-exercise-overconfidence
+- id: crra-utility
+  term: CRRA utility
+  short: "Constant relative risk aversion utility: the investor's willingness to bet a given fraction of wealth does not depend on how rich they are."
+  introduced_in: bf:option-exercise-overconfidence
+- id: holder-67
+  term: Holder 67
+  short: "Malmendier-Tate measure: a CEO who at least twice fails to exercise options more than 67% in the money by year 5 is overconfident."
+  introduced_in: bf:option-exercise-overconfidence
+- id: longholder
+  term: Longholder
+  short: "Malmendier-Tate measure: a CEO who ever holds an option until its final year is overconfident."
+  introduced_in: bf:option-exercise-overconfidence
+- id: net-buyer
+  term: Net buyer
+  short: "Malmendier-Tate measure: a CEO who bought company stock on net in most of the first five sample years is overconfident."
+  introduced_in: bf:option-exercise-overconfidence
+- id: press-overconfidence
+  term: Press-based overconfidence measure
+  short: "Classifies a CEO as overconfident when press articles calling them confident or optimistic outnumber articles calling them cautious."
+  introduced_in: bf:option-exercise-overconfidence
+- id: kaplan-zingales-index
+  term: Kaplan-Zingales index
+  short: "An index of how financially constrained a firm is, built from cash flow, leverage, dividends, cash holdings and Q."
+  introduced_in: bf:malmendier-tate-2005
+- id: first-best-investment
+  term: First-best investment
+  short: "The investment level a rational manager would choose with no frictions: invest until the marginal return equals the cost of funds."
+  introduced_in: bf:malmendier-tate-2005
+- id: diversifying-merger
+  term: Diversifying merger
+  short: "An acquisition of a target in a different industry from the bidder."
+  introduced_in: bf:overconfidence-dark-side
+- id: debiasing
+  term: Debiasing
+  short: "A mechanism that reduces a cognitive bias, such as group deliberation or independent monitoring."
+  introduced_in: bf:overconfidence-dark-side
+- id: patent-citations
+  term: Patent citations
+  short: "The number of later patents that cite a firm's patents; a measure of the importance of its innovations."
+  introduced_in: bf:hirshleifer-low-teoh-2012
+- id: innovative-industry
+  term: Innovative industry
+  short: "In Hirshleifer, Low & Teoh, an industry where innovation (and patenting) is important for firm success."
+  introduced_in: bf:hirshleifer-low-teoh-2012
+- id: instrumental-variable
+  term: Instrumental variable
+  short: "A variable that moves the explanatory variable of interest but affects the outcome only through it, used to remove endogeneity."
+  introduced_in: bf:hirshleifer-low-teoh-2012
+- id: turnover
+  term: Turnover
+  short: "Trading volume as a share of the shares held or outstanding over a period."
+  introduced_in: bf:overconfidence-trading
+- id: self-attribution-bias
+  term: Self-attribution bias
+  short: "Crediting success to one's own talent while blaming failure on bad luck or others."
+  introduced_in: bf:experience-effects-overconfidence
+- id: hindsight-bias
+  term: Hindsight bias
+  short: "After an event, believing it was more predictable than it actually was."
+  introduced_in: bf:experience-effects-overconfidence
+- id: bubble
+  term: Bubble
+  short: "A prolonged rise of prices above fundamental value (boom) followed by a sharp decline (bust)."
+  introduced_in: bf:bubble-definition-fundamentals
+- id: resale-option
+  term: Resale option
+  short: "The value a buyer attaches to being able to resell an asset later to someone else at a higher price, beyond its cash flows."
+  introduced_in: bf:bubble-definition-fundamentals
+- id: double-auction
+  term: Double auction
+  short: "A market in which many buyers and sellers submit bids and asks at the same time and trades occur when they match."
+  introduced_in: bf:experimental-asset-markets
+- id: bubble-amplitude
+  term: Bubble amplitude
+  short: "The trough-to-peak change in price relative to fundamental value during a bubble."
+  introduced_in: bf:experimental-asset-markets
+- id: bubble-duration
+  term: Bubble duration
+  short: "The number of consecutive periods in which price rises relative to fundamental value."
+  introduced_in: bf:experimental-asset-markets
+- id: greater-fool
+  term: Greater-fool speculation
+  short: "Buying an asset known to be overpriced in the hope of selling it to someone else at an even higher price."
+  introduced_in: bf:why-traders-speculate
+- id: second-order-beliefs
+  term: Second-order beliefs
+  short: "Beliefs about what other traders believe, for example whether they understand the asset's fundamental value."
+  introduced_in: bf:why-traders-speculate
+- id: momentum-trader
+  term: Momentum trader
+  short: "A trader who buys after prices rise and sells after they fall, following the recent trend."
+  introduced_in: bf:why-traders-speculate
+- id: ipo-lockup
+  term: IPO lockup
+  short: "A period, typically 90-180 days after an IPO, in which insiders may not sell their shares."
+  introduced_in: bf:dotcom-limits-to-arbitrage
+- id: riding-the-bubble
+  term: Riding the bubble
+  short: "Rational arbitrageurs buying an overpriced asset to profit from further rises, planning to sell before the crash."
+  introduced_in: bf:griffin-et-al-2011
+- id: coordination-failure
+  term: Coordination failure
+  short: "No single arbitrageur can burst a bubble alone, so it persists until enough of them sell at the same time."
+  introduced_in: bf:griffin-et-al-2011
+- id: securitization
+  term: Securitization
+  short: "Pooling loans such as mortgages and selling securities backed by their payments to investors."
+  introduced_in: bf:cheng-raina-xiong-2014
+- id: full-awareness-hypothesis
+  term: Full awareness hypothesis
+  short: "Cheng, Raina & Xiong's test that securitization insiders knew a housing crash was likely and imminent, and so acted on it with their own homes."
+  introduced_in: bf:cheng-raina-xiong-2014
+- id: non-recourse-mortgage
+  term: Non-recourse mortgage
+  short: "A mortgage where the lender can recover only the house, not the borrower's other assets, if the borrower defaults."
+  introduced_in: bf:cheng-raina-xiong-2014
+- id: home-bias
+  term: Home bias
+  short: "Holding too much of one's portfolio in domestic assets relative to what diversification recommends."
+  introduced_in: bf:naive-underdiversification
+- id: naive-diversification
+  term: Naive (1/n) diversification
+  short: "Splitting money equally across whatever options are offered, regardless of what they contain."
+  introduced_in: bf:naive-underdiversification
+- id: rank-dependent-utility
+  term: Rank-dependent utility
+  short: "A model that ranks outcomes from best to worst and applies non-linear decision weights to their cumulative probabilities."
+  introduced_in: bf:lottery-underdiversification
+- id: certainty-equivalent
+  term: Certainty equivalent
+  short: "The sure amount a person values the same as a risky lottery."
+  introduced_in: bf:lottery-underdiversification
+- id: attention-effect
+  term: Attention effect
+  short: "Individuals buy stocks that catch their attention (news, extreme returns, high volume) rather than searching all stocks."
+  introduced_in: bf:excess-trading-explanations
+- id: sensation-seeking
+  term: Sensation seeking
+  short: "Trading or gambling for the enjoyment of the activity itself, not only for the payoff."
+  introduced_in: bf:excess-trading-explanations
+- id: disposition-effect
+  term: Disposition effect
+  short: "The tendency to sell assets that have gained in value and hold on to those that have lost."
+  introduced_in: bf:disposition-effect
+- id: mental-accounting
+  term: Mental accounting
+  short: "Keeping separate mental accounts for different money or positions, so gains and losses are judged per account."
+  introduced_in: bf:disposition-effect
+- id: performance-flow-relation
+  term: Performance-flow relation
+  short: "Money flows into mutual funds after high returns and out after low returns."
+  introduced_in: bf:fund-flows-return-chasing
+- id: dumb-money
+  term: Dumb money hypothesis
+  short: "Fund flows chase past returns that do not persist, so investors reward luck rather than skill."
+  introduced_in: bf:fund-flows-return-chasing
+- id: reverse-disposition-effect
+  term: Reverse disposition effect
+  short: "Selling losing mutual funds more readily than winning ones, the opposite of the pattern in stocks."
+  introduced_in: bf:chang-solomon-westerfield-2016
+- id: cognitive-dissonance
+  term: Cognitive dissonance
+  short: "Discomfort from holding beliefs or making choices that contradict each other, such as 'I pick well' and 'this pick lost money'."
+  introduced_in: bf:chang-solomon-westerfield-2016
+- id: self-designated-benchmark
+  term: Self-designated benchmark
+  short: "The index a mutual fund chooses itself to compare its returns against in its prospectus."
+  introduced_in: bf:sensoy-2009
+- id: bounded-rationality
+  term: Bounded rationality
+  short: "Decision-making limited by incomplete information and limited time and ability to process it."
+  introduced_in: bf:sensoy-2009
+- id: fundamental-analysis
+  term: Fundamental analysis
+  short: "Estimating an asset's intrinsic value from macro and firm information (e.g. a discounted cash flow model) and trading when price differs from value."
+  introduced_in: bf:institutional-idea-generation
+- id: technical-analysis
+  term: Technical analysis
+  short: "Trying to predict price patterns from past prices and trading activity, e.g. trends and momentum; mainly used to time entry and exit."
+  introduced_in: bf:institutional-idea-generation
+- id: algorithmic-trading
+  term: Algorithmic trading
+  short: "Executing orders with automated, pre-programmed rules; adds liquidity in normal times but can amplify noise into rapid price swings."
+  introduced_in: bf:institutional-idea-generation
+- id: herding
+  term: Herding
+  short: "Following the buys and sells of a larger group of investors, often ignoring one's own private information."
+  introduced_in: bf:institutional-idea-generation
+- id: career-concerns
+  term: Career concerns
+  short: "A manager's worry about reputation and being fired, which makes failing with the crowd safer than failing alone."
+  introduced_in: bf:institutional-idea-generation
+- id: information-cascade
+  term: Information cascade
+  short: "Copying earlier traders on the assumption that their trades reveal better private information, so private signals stop being used."
+  introduced_in: bf:institutional-idea-generation
+- id: hedge-fund
+  term: Hedge fund
+  short: "A lightly regulated pooled fund for accredited investors that may short, use leverage and derivatives, locks up capital and charges performance fees."
+  introduced_in: bf:institutional-idea-generation
+- id: plan-sponsor
+  term: Plan sponsor
+  short: "The organisation (usually the employer, or an endowment or foundation) that sets up a retirement plan, sets its asset allocation and hires and fires the investment managers."
+  introduced_in: bf:plan-sponsor-delegation
+- id: investment-consultant
+  term: Investment consultant
+  short: "An advisory firm a plan sponsor hires to help with asset allocation, manager searches and monitoring, and to share responsibility for the choices."
+  introduced_in: bf:plan-sponsor-delegation
+- id: passive-management
+  term: Passive management
+  short: "Tracking an index instead of picking securities; cheap, and it removes most of the hiring-and-firing work."
+  introduced_in: bf:plan-sponsor-delegation
+- id: headline-risk
+  term: Headline risk
+  short: "A plan sponsor's sensitivity to public scrutiny if its investments underperform (e.g. public plans, unions, public universities)."
+  introduced_in: bf:goyal-wahal-2008
+- id: round-trip
+  term: Round trip (manager switch)
+  short: "Firing one investment management firm and hiring another for the same mandate."
+  introduced_in: bf:goyal-wahal-2008
+- id: transition-costs
+  term: Transition costs
+  short: "The trading, legal and administrative costs of moving a portfolio from a fired manager to a new one (Goyal & Wahal cite practitioner estimates of 2-5% of the portfolio)."
+  introduced_in: bf:goyal-wahal-2008
+- id: limited-attention
+  term: Limited attention
+  short: "Attention is a scarce cognitive resource, so investors consider the stocks that grab attention rather than searching all of them."
+  introduced_in: bf:fang-peress-zheng-2014
+- id: alpha
+  term: Alpha
+  short: "The part of a fund's return not explained by its exposure to the factors of a model (CAPM: market; 3-factor: plus SMB, HML; 4-factor: plus momentum)."
+  introduced_in: bf:fang-peress-zheng-2014
+- id: propensity-buy-media
+  term: Propensity to buy media stocks
+  short: "Fang et al.'s fund-level measure: how strongly a fund's buys load on stocks' media coverage, averaged over four quarters."
+  introduced_in: bf:fang-peress-zheng-2014
+- id: flow-catering
+  term: Flow-catering hypothesis
+  short: "Fund managers buy media-covered stocks because their fund investors like them and send more money, not because the managers' own attention is drawn."
+  introduced_in: bf:fang-peress-zheng-2014
+- id: reversal
+  term: Reversal
+  short: "A price move that is later undone: an attention-driven price rise followed by a decline back toward fundamental value."
+  introduced_in: bf:fang-peress-zheng-2014
+- id: social-network
+  term: Social network
+  short: "People or institutions linked by relationships (school, city, family, neighbourhood) through which information can flow."
+  introduced_in: bf:social-networks-investing
+- id: community-effects
+  term: Community effects
+  short: "Shared formal information sources of managers in the same area (local media, company road shows, local herding), as opposed to person-to-person contact."
+  introduced_in: bf:pool-stoffman-yonker-2015
+- id: portfolio-overlap
+  term: Portfolio overlap
+  short: "How similar two funds' holdings (or trades) are; Pool et al. compare it for neighbour and non-neighbour manager pairs."
+  introduced_in: bf:pool-stoffman-yonker-2015
+- id: long-short-strategy
+  term: Long-short strategy
+  short: "Buying one set of stocks and short selling another; its return is the difference between the two, so it isolates the signal used to sort them."
+  introduced_in: bf:pool-stoffman-yonker-2015
+- id: amygdala
+  term: Amygdala
+  short: "The brain's emotional centre: it processes fear and anxiety, attaches value to outcomes and can react before the reasoning brain has decided."
+  introduced_in: bf:biology-of-biases
+- id: prefrontal-cortex
+  term: Prefrontal cortex
+  short: "The brain's 'executive centre' in the neocortex, used for planning, reasoning and deliberate decisions."
+  introduced_in: bf:biology-of-biases
+- id: emotional-hijacking
+  term: Emotional hijacking
+  short: "The amygdala receives a fast signal and responds before the slower signal reaches the neocortex, so emotion drives the choice before reasoning finishes."
+  introduced_in: bf:biology-of-biases
+- id: system-1-system-2
+  term: System 1 and System 2
+  short: "Kahneman's two modes of thinking: System 1 is fast, automatic and intuitive (prone to heuristics); System 2 is slow, deliberate and analytical. Stress and complexity push choices toward System 1."
+  introduced_in: bf:biology-of-biases
+- id: endowment-effect
+  term: Endowment effect
+  short: "Valuing an object more because you own it than you would if you did not own it; related to loss aversion."
+  introduced_in: bf:biology-of-biases
+- id: principles-of-influence
+  term: Principles of influence
+  short: "Cialdini's six automatic social shortcuts: consistency, reciprocation, social proof, authority, liking and scarcity."
+  introduced_in: bf:social-influence-defaults
+- id: social-proof
+  term: Social proof
+  short: "Judging a behaviour as more correct the more others do it; strongest when the situation is unclear (e.g. herd buying, bubbles)."
+  introduced_in: bf:social-influence-defaults
+- id: default-option
+  term: Default option
+  short: "What happens if a person makes no active choice; with inertia, changing the default (e.g. opt-out 401(k) enrolment) shifts behaviour."
+  introduced_in: bf:social-influence-defaults
+- id: nature-nurture
+  term: Nature vs nurture
+  short: "Genetic predisposition (nature) versus environment such as upbringing, education and experience (nurture) as sources of differences in behaviour."
+  introduced_in: bf:barnea-cronqvist-siegel-2010
+- id: twin-design
+  term: Twin design
+  short: "Comparing identical twins (100% shared genes) with fraternal twins (50%): if identical twins behave more alike, genes matter."
+  introduced_in: bf:barnea-cronqvist-siegel-2010
+- id: ace-model
+  term: ACE model
+  short: "Splits the variance of a behaviour into additive genetic effects (A), shared environment (C) and non-shared environment (E), identified from twin covariances."
+  introduced_in: bf:barnea-cronqvist-siegel-2010
+- id: heritability
+  term: Heritability
+  short: "The share of the variance of a trait explained by genetic differences (the A share in the ACE model); about 30% for investment behaviour in Barnea et al."
+  introduced_in: bf:barnea-cronqvist-siegel-2010
+- id: shared-environment
+  term: Shared environment
+  short: "Environmental influences common to both twins, such as upbringing and the family household (C in the ACE model)."
+  introduced_in: bf:barnea-cronqvist-siegel-2010
+- id: non-shared-environment
+  term: Non-shared environment
+  short: "Experiences and shocks specific to one individual (E in the ACE model); it grows in importance with age."
+  introduced_in: bf:barnea-cronqvist-siegel-2010
+- id: financial-sophistication
+  term: Financial sophistication
+  short: "The ability of a household to avoid naive investment mistakes; Calvet et al. measure it as an index of household characteristics."
+  introduced_in: bf:calvet-campbell-sodini-2009
+- id: risky-share
+  term: Risky share
+  short: "The weight of stocks and mutual funds (the risky portfolio) in a household's financial wealth."
+  introduced_in: bf:calvet-campbell-sodini-2009
+- id: sharpe-ratio-loss
+  term: Relative Sharpe ratio loss
+  short: "$1 - S_h/S_m$: how far a household's risky-portfolio Sharpe ratio falls short of the market index's; Calvet et al.'s underdiversification measure."
+  introduced_in: bf:calvet-campbell-sodini-2009
+- id: risky-share-inertia
+  term: Risky share inertia
+  short: "Failing to rebalance; Calvet et al. proxy it by the absolute change in the log risky share, |ln w_t - ln w_{t-1}|."
+  introduced_in: bf:calvet-campbell-sodini-2009
+- id: pgr-plr
+  term: PGR and PLR
+  short: "Proportion of gains realized (winners sold / all winners) and proportion of losses realized; PGR - PLR > 0 measures the disposition effect."
+  introduced_in: bf:calvet-campbell-sodini-2009
+- id: fmri
+  term: fMRI
+  short: "Functional magnetic resonance imaging: measures brain activity through blood-flow changes, since active areas need more oxygen-rich blood."
+  introduced_in: bf:neuroeconomics-disposition
+- id: neuroeconomics
+  term: Neuroeconomics
+  short: "Field combining neuroscience, economics and psychology to study how the brain makes economic decisions."
+  introduced_in: bf:neuroeconomics-disposition
+- id: realization-utility
+  term: Realization utility
+  short: "Pleasure from the act of selling at a gain (and pain from realizing a loss); a proposed cause of the disposition effect."
+  introduced_in: bf:neuroeconomics-disposition
+- id: jagged-frontier
+  term: Jagged technological frontier
+  short: "AI is strong on some tasks and weak on similar-looking ones; users who over-rely on it just beyond that frontier do worse (Dell'Acqua et al. 2023)."
+  introduced_in: bf:ai-vs-humans

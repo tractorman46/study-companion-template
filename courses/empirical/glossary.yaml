@@ -1,0 +1,384 @@
+- id: causal-effect
+  term: Causal effect
+  short: "How much an outcome changes because of a treatment, compared with what would have happened to the same units without it."
+  introduced_in: emf:correlation-vs-causation
+- id: omitted-variable-bias
+  term: Omitted variable bias
+  short: "A spurious relation between X and Y because an unobserved variable drives both (e.g. wealth raises both financial literacy and stock ownership)."
+  introduced_in: emf:correlation-vs-causation
+- id: reverse-causality
+  term: Reverse causality
+  short: "Y affects X rather than X affecting Y (people who own stocks learn about finance because they own them)."
+  introduced_in: emf:correlation-vs-causation
+- id: treatment
+  term: Treatment
+  short: "The intervention whose effect we want to measure (e.g. receiving financial education); units that receive it form the treatment group."
+  introduced_in: emf:counterfactual
+- id: control-group
+  term: Control group
+  short: "Units that do not receive the treatment; under randomisation they show what would have happened to the treated without it."
+  introduced_in: emf:counterfactual
+- id: counterfactual
+  term: Counterfactual
+  short: "The outcome a unit would have had under the choice it did not make; never observed for the same unit at the same time."
+  introduced_in: emf:counterfactual
+- id: random-assignment
+  term: Random assignment
+  short: "Allocating treatment by chance (a coin flip), so treatment cannot depend on unit characteristics or on the outcome."
+  introduced_in: emf:random-assignment
+- id: exogenous-variation
+  term: Exogenous variation
+  short: "Variation in the treatment that is as good as random: unrelated to anything else that drives the outcome."
+  introduced_in: emf:random-assignment
+- id: rct
+  term: Randomized controlled trial (RCT)
+  short: "An experiment that randomly allocates a treatment across units and compares outcomes of treated and control units afterwards."
+  introduced_in: emf:rct
+- id: placebo
+  term: Placebo
+  short: "A fake treatment given to the control group (e.g. salt water instead of a vaccine) so both groups have the same experience apart from the real treatment."
+  introduced_in: emf:rct
+- id: double-blind
+  term: Double blind
+  short: "Neither participants nor administrators know who receives the treatment and who the placebo."
+  introduced_in: emf:rct
+- id: field-experiment
+  term: Field experiment
+  short: "A randomized experiment run in a real-world setting (e.g. varying the content of real investor emails) rather than a lab."
+  introduced_in: emf:rct
+- id: ab-test
+  term: A/B test
+  short: "A firm's randomized experiment: users or stores are randomly shown version A or B and outcomes compared."
+  introduced_in: emf:experiments-in-practice
+- id: event-study
+  term: Event study
+  short: "A design that predicts what the outcome would have been after an event from data before it, and calls the gap between actual and predicted the effect."
+  introduced_in: emf:event-study-logic
+- id: estimation-period
+  term: Estimation period
+  short: "The stretch of time before the event used to estimate how the outcome normally behaves (e.g. the firm's return model)."
+  introduced_in: emf:event-study-logic
+- id: observation-period
+  term: Observation period
+  short: "The days around the event over which actual outcomes are compared with the prediction."
+  introduced_in: emf:event-study-logic
+- id: means-adjusted-model
+  term: Means-adjusted model
+  short: "Normal-return model that predicts a stock's return by its average return in the estimation period."
+  introduced_in: emf:normal-return-models
+- id: market-adjusted-model
+  term: Market-adjusted model
+  short: "Normal-return model that predicts a stock's return by the market return on the same day."
+  introduced_in: emf:normal-return-models
+- id: market-model
+  term: Market model
+  short: "Normal-return model R = alpha + beta R_m, estimated by regression in the estimation period; predicts the stock's return given the market's."
+  introduced_in: emf:normal-return-models
+- id: caar
+  term: Cumulative average abnormal return (CAAR)
+  short: "The average of the CARs across all events over the same event window; the headline number of an event study."
+  introduced_in: emf:event-study-ar-significance
+- id: turnover
+  term: Turnover
+  short: "Daily trading volume divided by shares outstanding; it rises on the days the market is pricing news."
+  introduced_in: emf:event-study-ar-significance
+- id: bhar
+  term: Buy-and-hold abnormal return (BHAR)
+  short: "Long-run event-study measure: the stock's compounded return over months or years minus the compounded return of a benchmark (matched stocks or an index)."
+  introduced_in: emf:event-study-pitfalls
+- id: calendar-time-portfolio
+  term: Calendar-time portfolio regression
+  short: "Long-run event-study method: each month hold all firms that had the event recently, regress the portfolio's excess return on factors; the intercept (alpha) is the average monthly abnormal return."
+  introduced_in: emf:event-study-pitfalls
+- id: synthetic-control
+  term: Synthetic control
+  short: "A weighted portfolio of stocks without the event whose returns best match the event firms' returns before the event; it replaces the normal-return model as the counterfactual."
+  introduced_in: emf:normal-return-models
+- id: car-regression
+  term: Cross-sectional CAR regression
+  short: "A regression of each event's CAR on event and firm characteristics, to test which events or firms react more strongly."
+  introduced_in: emf:car-cross-section
+- id: long-short-portfolio
+  term: Long-short portfolio
+  short: "Buy the stocks in the top group of a sort and short-sell those in the bottom group; its return is top minus bottom, so common market moves largely cancel."
+  introduced_in: emf:car-cross-section
+- id: segmented-regression
+  term: Segmented regression
+  short: "An event-study regression of the outcome on time, an after-event dummy and their interaction: the dummy measures the jump, the interaction the change in trend."
+  introduced_in: emf:event-study-regression
+- id: event-time-dummies
+  term: Event-time dummies
+  short: "One dummy per period relative to the event, with one pre-event period left out as reference; each coefficient is the effect in that period."
+  introduced_in: emf:event-study-regression
+- id: anticipation
+  term: Anticipation
+  short: "Outcomes react before the official event date because news leaks or the event is expected, contaminating the 'before' data."
+  introduced_in: emf:event-study-pitfalls
+- id: confounding-event
+  term: Confounding event
+  short: "Something else that happens at the same time as the event and also moves the outcome."
+  introduced_in: emf:event-study-pitfalls
+- id: placebo-test
+  term: Placebo test
+  short: "Rerunning the analysis on a fake event date or untreated unit; finding an 'effect' there signals a flawed design."
+  introduced_in: emf:event-study-pitfalls
+- id: instrumental-variable
+  term: Instrumental variable (instrument)
+  short: "A variable Z that shifts the treatment X but affects the outcome Y only through X; used to isolate as-good-as-random variation in X."
+  introduced_in: emf:iv-idea
+- id: endogenous
+  term: Endogenous
+  short: "A treatment variable that is related to other causes of the outcome (omitted variables, reverse causality), so its plain correlation with the outcome is biased."
+  introduced_in: emf:iv-idea
+- id: first-stage
+  term: First stage
+  short: "The effect of the instrument Z on the treatment X."
+  introduced_in: emf:iv-idea
+- id: reduced-form
+  term: Reduced form
+  short: "The effect of the instrument Z directly on the outcome Y."
+  introduced_in: emf:iv-idea
+- id: relevance-condition
+  term: Relevance
+  short: "The instrument must actually move the treatment (a non-zero first stage); testable in the data."
+  introduced_in: emf:iv-relevance-exclusion
+- id: exclusion-restriction
+  term: Exclusion restriction
+  short: "The instrument affects the outcome only through the treatment and shares no back door with the outcome; cannot be tested, only argued."
+  introduced_in: emf:iv-relevance-exclusion
+- id: wald-estimator
+  term: Wald estimator
+  short: "IV estimate as a ratio: reduced form divided by first stage (effect of Z on Y over effect of Z on X)."
+  introduced_in: emf:iv-2sls
+- id: two-stage-least-squares
+  term: Two-stage least squares (2SLS)
+  short: "Regress X on Z and keep the predicted X; then regress Y on the predicted X. With one instrument it equals the Wald ratio."
+  introduced_in: emf:iv-2sls
+- id: weak-instrument
+  term: Weak instrument
+  short: "An instrument that moves the treatment only a little; IV estimates become very noisy and biased toward OLS."
+  introduced_in: emf:iv-weak-instruments
+- id: first-stage-f
+  term: First-stage F statistic
+  short: "Test statistic for whether the instruments explain the treatment; low values flag weak instruments."
+  introduced_in: emf:iv-weak-instruments
+- id: late
+  term: Local average treatment effect (LATE)
+  short: "The average effect among compliers, the units whose treatment the instrument actually changes; what IV estimates when effects differ across units."
+  introduced_in: emf:iv-late-compliers
+- id: complier
+  term: Complier
+  short: "A unit that takes the treatment because the instrument pushes it to (and would not otherwise)."
+  introduced_in: emf:iv-late-compliers
+- id: always-never-taker
+  term: Always-takers and never-takers
+  short: "Units that take (always-takers) or refuse (never-takers) the treatment whatever the instrument says; IV learns nothing about them."
+  introduced_in: emf:iv-late-compliers
+- id: defier
+  term: Defier
+  short: "A unit that does the opposite of what the instrument pushes; monotonicity assumes there are none."
+  introduced_in: emf:iv-late-compliers
+- id: monotonicity
+  term: Monotonicity
+  short: "The instrument pushes everyone in the same direction (or not at all): no defiers."
+  introduced_in: emf:iv-late-compliers
+- id: intent-to-treat
+  term: Intent-to-treat (ITT) effect
+  short: "The effect of being assigned (offered) the treatment, whether or not it was taken; equals the reduced form."
+  introduced_in: emf:iv-late-compliers
+- id: judge-leniency-design
+  term: Judge-leniency design
+  short: "IV design where randomly assigned decision makers (judges, examiners) differ in harshness, and that harshness is the instrument."
+  introduced_in: emf:iv-designs
+- id: shift-share-instrument
+  term: Shift-share (Bartik) instrument
+  short: "Instrument built from local exposure shares times national shifts (e.g. local industry mix times national industry growth)."
+  introduced_in: emf:iv-designs
+- id: difference-in-differences
+  term: Difference-in-differences (DiD)
+  short: "The change in the treated group minus the change in the control group over the same period."
+  introduced_in: emf:did-2x2
+- id: parallel-trends
+  term: Parallel trends
+  short: "Without treatment, the outcome of the treated group would have changed by the same amount as that of the control group."
+  introduced_in: emf:did-parallel-trends
+- id: pre-trends
+  term: Pre-trends
+  short: "Differences in outcome trends between treated and control groups before treatment; a check, not a proof, of parallel trends."
+  introduced_in: emf:did-parallel-trends
+- id: sutva
+  term: SUTVA (stable unit treatment value assumption)
+  short: "A unit's outcome depends only on its own treatment (no spillovers), and the treatment is the same for all treated units."
+  introduced_in: emf:did-parallel-trends
+- id: staggered-did
+  term: Staggered DiD
+  short: "A DiD where units are treated at different points in time."
+  introduced_in: emf:staggered-did-event-time
+- id: event-time
+  term: Event time
+  short: "Time measured relative to a unit's own treatment date (k = 0 in the treatment period)."
+  introduced_in: emf:staggered-did-event-time
+- id: stacked-did
+  term: Stacked DiD
+  short: "Build one dataset per treatment cohort with its clean controls, stack them, and estimate with cohort-specific fixed effects."
+  introduced_in: emf:staggered-did-event-time
+- id: twfe
+  term: Two-way fixed effects (TWFE)
+  short: "A panel regression with unit fixed effects and time fixed effects."
+  introduced_in: emf:twfe-problems
+- id: fixed-effects
+  term: Fixed effects
+  short: "Dummies for each unit (or period) that absorb everything constant within that unit (or period)."
+  introduced_in: emf:panel-data-fixed-effects
+- id: clean-control
+  term: Clean control
+  short: "A comparison unit that is not (yet) treated in the periods used, so its change contains no treatment effect."
+  introduced_in: emf:twfe-problems
+- id: regression-discontinuity
+  term: Regression discontinuity design (RDD)
+  short: "Compares units just above and just below a cutoff in a variable that determines treatment."
+  introduced_in: emf:rdd-design
+- id: running-variable
+  term: Running variable
+  short: "The variable whose value relative to a cutoff determines treatment (e.g. exam points, firm size)."
+  introduced_in: emf:rdd-design
+- id: manipulation-test
+  term: Manipulation (density) test
+  short: "Checks for an excess mass of units just on one side of the cutoff, a sign that units sort themselves into treatment."
+  introduced_in: emf:rdd-validity
+- id: covariate-continuity
+  term: Continuity of covariates
+  short: "Pre-determined characteristics should not jump at the cutoff; a jump suggests the two sides differ in more than treatment."
+  introduced_in: emf:rdd-validity
+- id: bandwidth
+  term: Bandwidth
+  short: "How far from the cutoff observations are used in an RDD; narrower is more comparable but less precise."
+  introduced_in: emf:rdd-estimation
+- id: binned-scatterplot
+  term: Binned scatterplot
+  short: "A plot of the average outcome in each bin of the running variable."
+  introduced_in: emf:rdd-estimation
+- id: fuzzy-rdd
+  term: Fuzzy RDD
+  short: "An RDD where crossing the cutoff only changes the probability of treatment; estimated like IV as the outcome jump divided by the treatment jump."
+  introduced_in: emf:fuzzy-rdd
+- id: distribution
+  term: Distribution
+  short: "How often each value of a variable comes up; it contains everything the data say about that variable, and every statistic summarises it."
+  introduced_in: emf:distributions-summary-stats
+- id: dummy-variable
+  term: Dummy variable
+  short: "A variable that is 1 or 0 (e.g. German = 1, not German = 0)."
+  introduced_in: emf:distributions-summary-stats
+- id: categorical-variable
+  term: Categorical variable
+  short: "A variable whose values are categories (e.g. major); nominal if unordered, ordinal if ordered."
+  introduced_in: emf:distributions-summary-stats
+- id: percentile
+  term: Percentile
+  short: "The Xth percentile is the value below which X% of the observations lie; the 50th percentile is the median."
+  introduced_in: emf:distributions-summary-stats
+- id: median
+  term: Median
+  short: "The middle value (50th percentile); unlike the mean, it barely moves when extreme values are added."
+  introduced_in: emf:distributions-summary-stats
+- id: outlier
+  term: Outlier
+  short: "An extreme observation, either a genuine economic extreme or a data error; it can pull the mean and variance far away."
+  introduced_in: emf:distributions-summary-stats
+- id: winsorizing
+  term: Winsorizing
+  short: "Replacing values beyond a cutoff percentile (e.g. the top and bottom 0.5%) by the cutoff value, to limit the influence of outliers."
+  introduced_in: emf:distributions-summary-stats
+- id: null-hypothesis
+  term: Null hypothesis
+  short: "The claim a test tries to reject (e.g. mean height = 176 cm, or a coefficient = 0); the alternative is what holds if it is rejected."
+  introduced_in: emf:hypothesis-testing-z
+- id: standard-error
+  term: Standard error
+  short: "The standard deviation of an estimate across samples; for a mean it is s divided by the square root of N."
+  introduced_in: emf:hypothesis-testing-z
+- id: z-statistic
+  term: z-statistic
+  short: "(Estimate minus the null value) divided by its standard error: how many standard errors the estimate is from the null."
+  introduced_in: emf:hypothesis-testing-z
+- id: p-value
+  term: p-value
+  short: "The probability of data at least as extreme as observed if the null hypothesis is true; reject the null when it is below the significance level (usually 5%)."
+  introduced_in: emf:hypothesis-testing-z
+- id: critical-value
+  term: Critical value
+  short: "The cutoff for the test statistic: |z| > 1.96 rejects at the 5% level in a two-tailed test."
+  introduced_in: emf:hypothesis-testing-z
+- id: confidence-interval
+  term: Confidence interval
+  short: "Estimate plus or minus 1.96 standard errors (95%): the range of null values the data would not reject."
+  introduced_in: emf:hypothesis-testing-z
+- id: type-i-error
+  term: Type I error
+  short: "Rejecting a true null hypothesis; its probability is the significance level alpha."
+  introduced_in: emf:power-sample-size
+- id: type-ii-error
+  term: Type II error
+  short: "Failing to reject a false null hypothesis (missing a real effect)."
+  introduced_in: emf:power-sample-size
+- id: statistical-power
+  term: Power
+  short: "The probability of rejecting a false null hypothesis (1 minus the Type II error rate); it rises as standard errors fall."
+  introduced_in: emf:power-sample-size
+- id: conditional-mean
+  term: Conditional mean
+  short: "The average outcome among observations with a given value of another variable, e.g. average points of 20-year-olds."
+  introduced_in: emf:ols-interpretation
+- id: residual
+  term: Residual
+  short: "Observed minus fitted value: the part of the outcome the regression does not explain."
+  introduced_in: emf:ols-interpretation
+- id: intercept
+  term: Intercept (constant)
+  short: "The expected outcome when every regressor is zero or at its reference level."
+  introduced_in: emf:ols-interpretation
+- id: reference-group
+  term: Reference group
+  short: "The category left out when dummies are included; dummy coefficients are differences from it."
+  introduced_in: emf:ols-interpretation
+- id: economic-significance
+  term: Economic significance
+  short: "Whether an effect is large enough to matter in practice, as opposed to statistically distinguishable from zero."
+  introduced_in: emf:ols-interpretation
+- id: r-squared
+  term: R-squared
+  short: "The share of the outcome's variation the regression explains (0 to 1)."
+  introduced_in: emf:ols-interpretation
+- id: elasticity
+  term: Elasticity
+  short: "The percentage change in Y for a 1% change in X; the slope of a log-log regression."
+  introduced_in: emf:log-standardized-specs
+- id: standardized-variable
+  term: Standardized variable
+  short: "A variable minus its mean, divided by its standard deviation (mean 0, SD 1); its coefficient is the effect of a one-SD change."
+  introduced_in: emf:log-standardized-specs
+- id: cross-sectional-data
+  term: Cross-sectional data
+  short: "Many units each observed once (e.g. IPOs: each firm goes public once)."
+  introduced_in: emf:panel-data-fixed-effects
+- id: time-series-data
+  term: Time-series data
+  short: "One unit observed over many periods (e.g. daily index returns)."
+  introduced_in: emf:panel-data-fixed-effects
+- id: panel-data
+  term: Panel data
+  short: "Many units each observed over many periods (e.g. firm-year leverage); balanced if every unit appears in every period."
+  introduced_in: emf:panel-data-fixed-effects
+- id: time-fixed-effects
+  term: Time fixed effects
+  short: "One dummy per period, removing shocks common to all units in that period."
+  introduced_in: emf:panel-data-fixed-effects
+- id: robust-standard-errors
+  term: Robust standard errors
+  short: "Standard errors that stay valid when the error variance differs across observations (heteroskedasticity)."
+  introduced_in: emf:standard-errors-clustering
+- id: clustered-standard-errors
+  term: Clustered standard errors
+  short: "Standard errors that allow errors to be correlated within groups (e.g. a state, a firm over time); cluster at the level of the source of variation."
+  introduced_in: emf:standard-errors-clustering

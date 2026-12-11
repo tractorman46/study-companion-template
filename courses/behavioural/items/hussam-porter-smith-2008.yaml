@@ -1,0 +1,16 @@
+- id: bf:hussam-porter-smith-2008/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Experience and rekindled bubbles (Hussam, Porter and Smith 2008). a) Name the three measures of mispricing the paper uses and say how each is defined. (2 points) b) What happened to each measure with experience in the rekindle sessions, and why did the authors add new sessions at the new parameters? Name one weakness of the evidence. (4 points) c) What does the result imply for the claim that experienced traders in real markets will not form bubbles? (2 points)
+  answer: |
+    **a)** Amplitude is the trough-to-peak change in price relative to fundamental value; duration is the longest run of periods in which price minus fundamental value is rising; turnover is volume relative to shares outstanding.
+    **b)** Experience reduces amplitude in the baseline market, but under the rekindle parameters (dividends 0, 1, 8, 28, 98 with expected value 27 and variance 1966 as quoted, double the cash, half the shares) amplitude is no different from inexperienced groups (Result 1) and is not reduced even for twice-experienced subjects (Result 5). Duration falls (Result 6) and turnover falls (Result 7). The rekindle round changes several things at once: regrouping, dividend variance and liquidity. The new sessions with the new parameters (28 new sessions in all, up to three experience levels) act as controls, so the effect of the changed environment is separated from the shock of changing groups. Weakness: the rekindle and new-replication comparisons rest on only 3 sessions each in exact Wilcoxon tests, and subjects are undergraduates, so significance and external validity are fragile.
+    **c)** Learning is context dependent: subjects learned to price one environment, not bubbles in general. Real markets do not repeat (new technology brings new yield uncertainty and new liquidity, as in the dot-com boom), so experience cannot be relied on to prevent bubbles. Amplitude is sustained by high liquidity and dividend spread, while experience mainly shortens duration and cuts turnover. The dot-com link is an analogy, not proof.
+  rubric:
+    - "Defines amplitude (trough-to-peak price relative to fundamental value), duration (longest run of rising price minus fundamental) and turnover (volume relative to shares outstanding)"
+    - "States that duration and turnover fall with experience under rekindle (Results 6 and 7) while amplitude does not (Results 1 and 5)"
+    - "Explains that the new sessions at the new parameters separate the effect of the environment from the shock of regrouping"
+    - "Names a weakness such as only 3 sessions in some exact Wilcoxon tests, student subjects, or several changes bundled in the rekindle round"
+    - "Concludes that learning is context dependent, so experience does not prevent bubbles when liquidity and dividend spread change (dot-com as analogy)"
+  sources: [{file: "slides/ABF 4 - Financial Bubbles.pdf", pages: [26, 27, 28, 29]}, {file: "readings/S4-1 Hussam, Porter & Smith (2008) - Thar she blows.pdf", pages: [1, 5, 6, 9, 12, 13, 14]}]
+  difficulty: 2

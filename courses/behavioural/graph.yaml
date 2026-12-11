@@ -1,0 +1,630 @@
+concepts:
+  # --- Lecture 1: introduction, limits to arbitrage, biases, prospect theory (ABF 1) ---
+
+  - id: bf:efficient-markets-rationality
+    title: "Rational choice and efficient markets: the benchmark behavioral finance departs from"
+    kind: definition
+    prereqs: [shared:expected-value, shared:present-value]
+    exam_weight: 2
+    weight_reason: "Framing for the whole course (L1 p2, p7-9); exam is short open questions on slides + papers (L1 p5) but this is background, not a tested result."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "2, 7-9"}]
+    est_minutes: 5
+    task_types: [explain, recall]
+
+  - id: bf:limits-to-arbitrage
+    title: "Limits to arbitrage: fundamental risk, noise trader risk, implementation costs and the joint-hypothesis problem"
+    kind: mechanism
+    prereqs: [bf:efficient-markets-rationality]
+    exam_weight: 3
+    weight_reason: "One of the two pillars of behavioral finance (syllabus p2); reused in Lamont-Thaler, Giglio-Shue, bubbles and most later papers (3+ downstream)."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "9-14, 21"}]
+    est_minutes: 12
+    task_types: [explain, perturb, novel_paper]
+
+  - id: bf:lamont-thaler-2003
+    title: "Lamont & Thaler (2003): negative stubs in tech carve-outs (3Com/Palm)"
+    kind: paper
+    prereqs: [bf:limits-to-arbitrage, shared:call-option]
+    exam_weight: 3
+    weight_reason: "Required session 1 paper; exam material = slides + papers, short open questions (L1 p5)."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "15-26"}, {file: "readings/S1-2 Lamont & Thaler (2003) - Can the market add and subtract.pdf", pages: [1]}]
+    est_minutes: 12
+    task_types: [paper, explain, calc]
+
+  - id: bf:representativeness-extrapolation
+    title: "Representativeness and the law of small numbers: extrapolation and P/E swings"
+    kind: mechanism
+    prereqs: [bf:efficient-markets-rationality]
+    exam_weight: 2
+    weight_reason: "Lecture 1 belief bias with a market application (P/E, p30-33); reused for return chasing in sessions 5-6."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "28-33"}]
+    est_minutes: 5
+    task_types: [explain, perturb]
+
+  - id: bf:belief-biases
+    title: "Overconfidence, anchoring, availability and belief perseverance"
+    kind: definition
+    prereqs: [bf:efficient-markets-rationality]
+    exam_weight: 2
+    weight_reason: "Catalogue of biases used by later papers (anchoring in Baker-Pan-Wurgler, overconfidence in session 3); lecture 1 p34-35."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "28, 34-35"}]
+    est_minutes: 5
+    task_types: [recall, explain]
+
+  - id: bf:eu-violations
+    title: "Violations of expected utility: certainty, reflection and framing effects"
+    kind: mechanism
+    prereqs: [shared:utility-function, shared:expected-value]
+    exam_weight: 2
+    weight_reason: "Evidence motivating prospect theory (L1 p37-44); no explicit signal."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "37-44"}]
+    est_minutes: 5
+    task_types: [explain, calc]
+
+  - id: bf:prospect-theory
+    title: "Prospect theory: reference dependence, loss aversion and probability weighting"
+    kind: model
+    prereqs: [bf:eu-violations]
+    exam_weight: 3
+    weight_reason: "Core preference model of the course (L1 p45-50); used for the equity premium, disposition effect (session 5) and reference points in M&A."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "37, 45-50"}]
+    est_minutes: 12
+    task_types: [explain, calc, perturb]
+
+  - id: bf:ambiguity-aversion
+    title: "Ambiguity aversion: the Ellsberg paradox and home bias"
+    kind: definition
+    prereqs: [bf:eu-violations]
+    exam_weight: 1
+    weight_reason: "Two slides (L1 p51-52)."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "51-52"}]
+    est_minutes: 2
+    task_types: [explain]
+
+  - id: bf:equity-premium-puzzle
+    title: "The equity premium puzzle and myopic loss aversion (Benartzi & Thaler 1995)"
+    kind: mechanism
+    prereqs: [bf:prospect-theory]
+    exam_weight: 3
+    weight_reason: "Mock exam Q1 (bf-s01, 7 of 40 points) asks what myopic loss aversion is, how it explains the equity premium, and whether expected utility can (L1 p54-58)."
+    signals: [bf-s01]
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "54-58"}]
+    est_minutes: 12
+    task_types: [explain, perturb]
+
+  - id: bf:malmendier-nagel-2011
+    title: "Malmendier & Nagel (2011): Depression babies, experienced returns and risk taking"
+    kind: paper
+    prereqs: [bf:representativeness-extrapolation, shared:ols-regression]
+    exam_weight: 3
+    weight_reason: "Required session 1 paper; exam material = slides + papers (L1 p5)."
+    lecture: 1
+    sources: [{file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", pages: "60-71"}, {file: "readings/S1-3 Malmendier & Nagel (2011) - Depression babies.pdf", pages: [1]}]
+    est_minutes: 12
+    task_types: [paper, explain]
+
+  # --- Lecture 2: behavioral corporate finance, M&A (ABF 2) ---
+
+  - id: bf:behavioral-corpfin-approaches
+    title: "Two approaches to behavioral corporate finance: rational managers vs rational investors"
+    kind: mechanism
+    prereqs: [bf:limits-to-arbitrage, bf:belief-biases]
+    exam_weight: 3
+    weight_reason: "Organises the corporate-finance half of the course (syllabus p2; L2 p4-8, p65); every M&A and CEO paper is read through it."
+    lecture: 2
+    sources: [{file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: "4-8, 65"}]
+    est_minutes: 12
+    task_types: [explain, novel_paper]
+
+  - id: bf:hubris-hypothesis
+    title: "Roll's hubris hypothesis and the winner's curse in takeovers"
+    kind: mechanism
+    prereqs: [bf:behavioral-corpfin-approaches]
+    exam_weight: 2
+    weight_reason: "Lecture 2 (p9-15); the rational-investors approach applied to M&A; leads into CEO overconfidence (session 3)."
+    lecture: 2
+    sources: [{file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: "10-15"}]
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:rhodes-kropf-2005
+    title: "Rhodes-Kropf, Robinson & Viswanathan (2005): valuation waves and merger activity"
+    kind: paper
+    prereqs: [bf:behavioral-corpfin-approaches]
+    exam_weight: 3
+    weight_reason: "Required session 2 paper; exam material = slides + papers (L1 p5); longest treatment in lecture 2 (p17-38)."
+    signals: [bf-s01]
+    lecture: 2
+    sources: [{file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: "17-38"}, {file: "readings/S2-1 Rhodes-Kropf, Robinson & Viswanathan (2005) - Valuation waves and merger activity [accepted manuscript].pdf", pages: [1]}]
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:baker-pan-wurgler-2012
+    title: "Baker, Pan & Wurgler (2012): the 52-week high as an anchor in M&A offer prices"
+    kind: paper
+    prereqs: [bf:belief-biases, bf:behavioral-corpfin-approaches]
+    exam_weight: 3
+    weight_reason: "Required session 2 paper; exam material = slides + papers (L1 p5)."
+    lecture: 2
+    sources: [{file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: "40-49"}, {file: "readings/S2-2 Baker, Pan & Wurgler (2012) - Reference point prices and M&A.pdf", pages: [1]}]
+    est_minutes: 12
+    task_types: [paper, explain]
+
+  - id: bf:giglio-shue-2014
+    title: "Giglio & Shue (2014): no news is news, underreaction to the passage of time in mergers"
+    kind: paper
+    prereqs: [bf:limits-to-arbitrage, shared:abnormal-returns]
+    exam_weight: 3
+    weight_reason: "Required session 2 paper; exam material = slides + papers (L1 p5)."
+    lecture: 2
+    sources: [{file: "slides/ABF 2 - Corporate Finance - M&A.pdf", pages: "51-63"}, {file: "readings/S2-3 Giglio & Shue (2014) - No news is news.pdf", pages: [1]}]
+    est_minutes: 12
+    task_types: [paper, explain, calc]
+
+  # --- Lecture 3: CEO overconfidence (ABF 3) ---
+
+  - id: bf:overconfidence-types
+    title: "Overconfidence: miscalibration (overprecision) vs optimism (better-than-average), and why managers are prone to it"
+    kind: definition
+    prereqs: [bf:belief-biases]
+    exam_weight: 3
+    weight_reason: "Defines the two constructs every lecture 3 paper measures (L3 p7-10) and is foundational for at least 5 downstream concepts; exam = short open questions on slides + papers (L1 p5)."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "3-10, 12"}
+      - {file: "readings/S3-1 Ben-David, Graham & Harvey (2013) - Managerial miscalibration.pdf", pages: [3]}
+    est_minutes: 12
+    task_types: [explain, recall, perturb]
+
+  - id: bf:investment-distortion-explanations
+    title: "Three explanations for investment distortions: agency, asymmetric information, overconfidence"
+    kind: mechanism
+    prereqs: [bf:overconfidence-types, bf:behavioral-corpfin-approaches, shared:adverse-selection-moral-hazard]
+    exam_weight: 2
+    weight_reason: "Lecture 3 framing slide (p13, p15) for the Malmendier-Tate prediction; covered in slides and the required paper (MT p1-2), no explicit signal."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "13, 15, 30-31"}
+      - {file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf", pages: [1, 2]}
+    est_minutes: 5
+    task_types: [explain, perturb]
+
+  - id: bf:ben-david-graham-harvey-2013
+    title: "Ben-David, Graham & Harvey (2013): CFO miscalibration, investment and leverage"
+    kind: paper
+    prereqs: [bf:overconfidence-types, shared:normal-distribution, shared:ols-regression, shared:causal-identification]
+    exam_weight: 3
+    weight_reason: "Required session 3 paper; exam material = slides + papers (L1 p5); L3 p17-28."
+    signals: [bf-s01]
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "17-28"}
+      - {file: "readings/S3-1 Ben-David, Graham & Harvey (2013) - Managerial miscalibration.pdf", pages: [1, 3, 4, 5, 7, 8, 9, 26, 30]}
+    est_minutes: 12
+    task_types: [paper, explain, calc]
+
+  - id: bf:option-exercise-overconfidence
+    title: "Measuring CEO overconfidence from option exercise and stock purchases (Holder 67, Longholder, Net buyer, press)"
+    kind: method
+    prereqs: [bf:overconfidence-types, shared:call-option, shared:utility-function]
+    exam_weight: 3
+    weight_reason: "The identification device for Malmendier & Tate (2005, 2008) and Hirshleifer, Low & Teoh (2012), so foundational for 3 downstream concepts; slides ask about it twice (p38, p51 discrepancy sidebars)."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "34-38, 42, 51"}
+      - {file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf", pages: [11, 12, 13, 17, 19]}
+      - {file: "readings/S3-3 Hirshleifer, Low & Teoh (2012) - Are overconfident CEOs better innovators.pdf", pages: [7, 8]}
+    est_minutes: 12
+    task_types: [explain, calc, perturb]
+
+  - id: bf:malmendier-tate-2005
+    title: "Malmendier & Tate (2005): CEO overconfidence and investment-cash flow sensitivity"
+    kind: paper
+    prereqs: [bf:option-exercise-overconfidence, bf:investment-distortion-explanations, shared:ols-regression]
+    exam_weight: 3
+    weight_reason: "Required session 3 paper; exam material = slides + papers (L1 p5); L3 p32-43."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "32-33, 39-43"}
+      - {file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf", pages: [1, 2, 3, 4, 5, 6, 19, 35]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:overconfidence-dark-side
+    title: "The dark side: overconfident CEOs and mergers (Malmendier & Tate 2008), and governance remedies"
+    kind: mechanism
+    prereqs: [bf:malmendier-tate-2005, bf:hubris-hypothesis]
+    exam_weight: 2
+    weight_reason: "Lecture 3 synthesis of the dark side (p44-47), linking back to Roll's hubris in lecture 2; Malmendier & Tate (2008) is not on the reading list."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "44-47"}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:hirshleifer-low-teoh-2012
+    title: "Hirshleifer, Low & Teoh (2012): overconfident CEOs as better innovators (the bright side)"
+    kind: paper
+    prereqs: [bf:option-exercise-overconfidence, bf:overconfidence-dark-side, shared:causal-identification]
+    exam_weight: 3
+    weight_reason: "Required session 3 paper; exam material = slides + papers (L1 p5); L3 p49-58 and the conclusion p67."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "49-58, 67"}
+      - {file: "readings/S3-3 Hirshleifer, Low & Teoh (2012) - Are overconfident CEOs better innovators.pdf", pages: [1, 2, 3, 4, 7, 8, 38]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:overconfidence-trading
+    title: "Overconfidence and excessive trading (Barber & Odean; Grinblatt & Keloharju)"
+    kind: mechanism
+    prereqs: [bf:overconfidence-types]
+    exam_weight: 2
+    weight_reason: "Lecture 3 application (p60-63) that the conclusion (p67) carries into session 4 on bubbles and session 5 on individual investors."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "60-63, 67"}
+    est_minutes: 5
+    task_types: [explain, recall]
+
+  - id: bf:experience-effects-overconfidence
+    title: "Experience effects that fuel overconfidence: self-attribution, hindsight and availability"
+    kind: mechanism
+    prereqs: [bf:overconfidence-types, bf:malmendier-nagel-2011]
+    exam_weight: 2
+    weight_reason: "Lecture 3 (p64-65); connects back to session 1's experienced-returns paper; slide asks why these qualify as overconfidence."
+    lecture: 3
+    sources:
+      - {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: "64-65"}
+    est_minutes: 5
+    task_types: [explain]
+
+  # --- Lecture 4: financial bubbles (ABF 4) ---
+
+  - id: bf:bubble-definition-fundamentals
+    title: "What a bubble is: famous episodes, fundamentals of goods vs assets, and today's candidates"
+    kind: definition
+    prereqs: [bf:efficient-markets-rationality, shared:present-value]
+    exam_weight: 3
+    weight_reason: "Mock exam Q4a-b (bf-s01): define a bubble, describe its price patterns, and how bubbles arise and burst with old and recent examples (L4 p2-9, 66-73)."
+    signals: [bf-s01]
+    lecture: 4
+    sources:
+      - {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: "2-9, 66-73"}
+    est_minutes: 12
+    task_types: [explain, calc]
+
+  - id: bf:experimental-asset-markets
+    title: "Experimental asset markets: the Smith-Suchanek-Williams design, bubbles with known fundamentals, and what dampens them"
+    kind: method
+    prereqs: [bf:bubble-definition-fundamentals, shared:expected-value]
+    exam_weight: 3
+    weight_reason: "The method behind the required Hussam-Porter-Smith paper and the speculation explanations (L4 p11-19, 24-25, 28); foundational for 2 downstream concepts and calculable (fundamental value path)."
+    signals: [bf-s01]
+    lecture: 4
+    sources:
+      - {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: "11-19, 24-25, 28"}
+      - {file: "readings/S4-1 Hussam, Porter & Smith (2008) - Thar she blows.pdf", pages: [1, 2, 5]}
+    est_minutes: 12
+    task_types: [explain, calc, perturb]
+
+  - id: bf:why-traders-speculate
+    title: "Why traders bubble: the greater-fool resale option, confusion about fundamentals, and momentum traders"
+    kind: mechanism
+    prereqs: [bf:experimental-asset-markets, bf:representativeness-extrapolation]
+    exam_weight: 3
+    weight_reason: "Mock exam Q4b-c (bf-s01): how bubbles arise, and which types of uncertainty (about fundamentals, about other investors) affect bubble formation (L4 p20-23)."
+    signals: [bf-s01]
+    lecture: 4
+    sources:
+      - {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: "20-23"}
+      - {file: "readings/S4-1 Hussam, Porter & Smith (2008) - Thar she blows.pdf", pages: [4]}
+    est_minutes: 12
+    task_types: [explain, perturb]
+
+  - id: bf:hussam-porter-smith-2008
+    title: "Hussam, Porter & Smith (2008): can bubbles be rekindled with experienced subjects?"
+    kind: paper
+    prereqs: [bf:experimental-asset-markets, bf:why-traders-speculate]
+    exam_weight: 3
+    weight_reason: "Required session 4 paper; exam material = slides + papers (L1 p5); L4 p26-29."
+    signals: [bf-s01]
+    lecture: 4
+    sources:
+      - {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: "26-29"}
+      - {file: "readings/S4-1 Hussam, Porter & Smith (2008) - Thar she blows.pdf", pages: [1, 2, 5, 6, 9, 10, 11, 13, 14]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:dotcom-limits-to-arbitrage
+    title: "The dot-com bubble and limits to arbitrage: name changes, short-sale constraints and IPO lockups"
+    kind: mechanism
+    prereqs: [bf:limits-to-arbitrage, bf:bubble-definition-fundamentals, shared:abnormal-returns]
+    exam_weight: 3
+    weight_reason: "Mock exam Q4b (bf-s01) asks how bubbles arise and burst with recent examples; the dot-com episode with short-sale limits and lockup expiries is the lecture's main burst example (L4 p31-36)."
+    signals: [bf-s01]
+    lecture: 4
+    sources:
+      - {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: "31-36"}
+      - {file: "readings/S4-2 Griffin, Harris, Shu & Topaloglu (2011) - Who drove and burst the tech bubble.pdf", pages: [3]}
+    est_minutes: 12
+    task_types: [explain]
+
+  - id: bf:griffin-et-al-2011
+    title: "Griffin, Harris, Shu & Topaloglu (2011): institutions drove and burst the tech bubble"
+    kind: paper
+    prereqs: [bf:dotcom-limits-to-arbitrage, bf:why-traders-speculate]
+    exam_weight: 3
+    weight_reason: "Required session 4 paper; exam material = slides + papers (L1 p5); L4 p37-50."
+    lecture: 4
+    sources:
+      - {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: "37-50"}
+      - {file: "readings/S4-2 Griffin, Harris, Shu & Topaloglu (2011) - Who drove and burst the tech bubble.pdf", pages: [1, 2, 3, 4]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:cheng-raina-xiong-2014
+    title: "Cheng, Raina & Xiong (2014): did Wall Street see the housing bubble? Evidence from employees' own homes"
+    kind: paper
+    prereqs: [bf:bubble-definition-fundamentals, bf:belief-biases, shared:causal-identification]
+    exam_weight: 3
+    weight_reason: "Required session 4 paper; exam material = slides + papers (L1 p5); L4 p52-64."
+    lecture: 4
+    sources:
+      - {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: "52-64"}
+      - {file: "readings/S4-3 Cheng, Raina & Xiong (2014) - Wall Street and the housing bubble.pdf", pages: [1, 2, 3, 4, 5]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  # --- Lecture 5: individual investors (ABF 5) ---
+
+  - id: bf:naive-underdiversification
+    title: "Insufficient and naive diversification: home bias, own-company stock and the 1/n rule"
+    kind: mechanism
+    prereqs: [bf:ambiguity-aversion]
+    exam_weight: 2
+    weight_reason: "Lecture 5 direct-investment evidence (p6-11) with a calculable 1/n example; no explicit signal."
+    lecture: 5
+    sources:
+      - {file: "slides/ABF 5 - Individual Investors.pdf", pages: "2, 5-11"}
+    est_minutes: 5
+    task_types: [explain, calc]
+
+  - id: bf:lottery-underdiversification
+    title: "Risk seeking in single stocks: probability weighting and lottery-like underdiversification (Polkovnichenko; Dimmock et al.)"
+    kind: mechanism
+    prereqs: [bf:prospect-theory, bf:naive-underdiversification]
+    exam_weight: 2
+    weight_reason: "Lecture 5 (p12-19) applies lecture 1's probability weighting to real portfolios; papers not on the reading list."
+    lecture: 5
+    sources:
+      - {file: "slides/ABF 5 - Individual Investors.pdf", pages: "12-19"}
+    est_minutes: 5
+    task_types: [explain, calc]
+
+  - id: bf:excess-trading-explanations
+    title: "Why individuals trade too much: weak rational motives, overconfidence online, attention and sensation seeking"
+    kind: mechanism
+    prereqs: [bf:overconfidence-trading]
+    exam_weight: 2
+    weight_reason: "Lecture 5 (p20-30, 34) extends lecture 3's trading evidence; no explicit signal."
+    lecture: 5
+    sources:
+      - {file: "slides/ABF 5 - Individual Investors.pdf", pages: "20-30, 34"}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:disposition-effect
+    title: "The disposition effect: selling winners and holding losers, and why prospect theory with narrow framing explains it"
+    kind: mechanism
+    prereqs: [bf:prospect-theory, bf:equity-premium-puzzle]
+    exam_weight: 3
+    weight_reason: "Named in the lecture preview (p5) and conclusion (p66), and the basis of the required Chang-Solomon-Westerfield paper; foundational for 2 downstream concepts."
+    lecture: 5
+    sources:
+      - {file: "slides/ABF 5 - Individual Investors.pdf", pages: "5, 31-33, 66"}
+      - {file: "readings/S5-1 Chang, Solomon & Westerfield (2016) - Looking for someone to blame.pdf", pages: [1, 2]}
+    est_minutes: 12
+    task_types: [explain, perturb, calc]
+
+  - id: bf:fund-flows-return-chasing
+    title: "Mutual fund flows chase past returns: smart vs dumb money and managers' incentives"
+    kind: mechanism
+    prereqs: [bf:representativeness-extrapolation]
+    exam_weight: 2
+    weight_reason: "Lecture 5 bridge to the indirect-investment papers (p36-42, 66-67); no explicit signal."
+    lecture: 5
+    sources:
+      - {file: "slides/ABF 5 - Individual Investors.pdf", pages: "36-42, 66-67"}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:chang-solomon-westerfield-2016
+    title: "Chang, Solomon & Westerfield (2016): cognitive dissonance, delegation and the (reverse) disposition effect"
+    kind: paper
+    prereqs: [bf:disposition-effect, bf:fund-flows-return-chasing]
+    exam_weight: 3
+    weight_reason: "Required session 5 paper; exam material = slides + papers (L1 p5); L5 p44-49."
+    lecture: 5
+    sources:
+      - {file: "slides/ABF 5 - Individual Investors.pdf", pages: "44-49"}
+      - {file: "readings/S5-1 Chang, Solomon & Westerfield (2016) - Looking for someone to blame.pdf", pages: [1, 2, 3, 4]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:sensoy-2009
+    title: "Sensoy (2009): mismatched self-designated benchmarks and mutual fund flows"
+    kind: paper
+    prereqs: [bf:fund-flows-return-chasing, shared:fama-french-factors, shared:adverse-selection-moral-hazard]
+    exam_weight: 3
+    weight_reason: "Required session 5 paper; exam material = slides + papers (L1 p5); L5 p51-64. Paper not uploaded yet: built from slides."
+    lecture: 5
+    sources:
+      - {file: "slides/ABF 5 - Individual Investors.pdf", pages: "51-64"}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  # --- Lecture 6: institutional investors (ABF 6) ---
+
+  - id: bf:institutional-idea-generation
+    title: "Professional asset managers and how they find investment ideas: fundamental and technical analysis, algorithmic trading, herding"
+    kind: mechanism
+    prereqs: [bf:limits-to-arbitrage, bf:why-traders-speculate]
+    exam_weight: 2
+    weight_reason: "Lecture 6 framing (p2-12) for all three papers and the conclusion (p64); no explicit signal or mock question."
+    lecture: 6
+    sources:
+      - {file: "slides/ABF 6 - Institutional Investors.pdf", pages: "2-12"}
+    est_minutes: 5
+    task_types: [explain, recall]
+
+  - id: bf:plan-sponsor-delegation
+    title: "The chain of delegation in retirement investing: plan sponsors, consultants, and why sponsors delegate and prefer active managers (Lakonishok, Shleifer & Vishny 1992)"
+    kind: mechanism
+    prereqs: [bf:institutional-idea-generation, bf:fund-flows-return-chasing, shared:adverse-selection-moral-hazard]
+    exam_weight: 2
+    weight_reason: "Lecture 6 set-up for Goyal & Wahal (p13-18); Lakonishok, Shleifer & Vishny (1992) is not on the reading list."
+    lecture: 6
+    sources:
+      - {file: "slides/ABF 6 - Institutional Investors.pdf", pages: "13-18"}
+      - {file: "readings/S6-1 Goyal & Wahal (2008) - Selection and termination of investment management firms.pdf", pages: [2, 5]}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:goyal-wahal-2008
+    title: "Goyal & Wahal (2008): plan sponsors hire past winners and fire for many reasons, and the switches add nothing"
+    kind: paper
+    prereqs: [bf:plan-sponsor-delegation, bf:overconfidence-types, shared:abnormal-returns]
+    exam_weight: 3
+    weight_reason: "Required session 6 paper; exam material = slides + papers (L1 p5); the mock (bf-s01) asks one three-part question per lecture, mostly on papers; L6 p19-29."
+    lecture: 6
+    sources:
+      - {file: "slides/ABF 6 - Institutional Investors.pdf", pages: "19-29"}
+      - {file: "readings/S6-1 Goyal & Wahal (2008) - Selection and termination of investment management firms.pdf", pages: [1, 3, 4, 5, 39]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:fang-peress-zheng-2014
+    title: "Fang, Peress & Zheng (2014): media coverage, limited attention and mutual fund trading and performance"
+    kind: paper
+    prereqs: [bf:excess-trading-explanations, bf:institutional-idea-generation, shared:fama-french-factors]
+    exam_weight: 3
+    weight_reason: "Mock exam Q5 (bf-s01, 8 of 40 points) is entirely on this paper: effect of media on institutional trading, the two hypotheses and evidence, buy/sell asymmetry; L6 p30-44."
+    signals: [bf-s01]
+    lecture: 6
+    sources:
+      - {file: "slides/ABF 6 - Institutional Investors.pdf", pages: "31-44"}
+      - {file: "readings/S6-2 Fang, Peress & Zheng (2014) - Does media coverage of stocks affect mutual funds.pdf", pages: [1, 2, 3, 4, 16]}
+      - {file: "exams/mock_exam.pdf", pages: [1]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:social-networks-investing
+    title: "Social networks as a source of investment ideas: education, city and family networks"
+    kind: mechanism
+    prereqs: [bf:institutional-idea-generation]
+    exam_weight: 2
+    weight_reason: "Lecture 6 bridge to Pool, Stoffman & Yonker (p45-50); the cited network papers are not on the reading list."
+    lecture: 6
+    sources:
+      - {file: "slides/ABF 6 - Institutional Investors.pdf", pages: "45-50"}
+      - {file: "readings/S6-3 Pool, Stoffman & Yonker (2015) - The people in your neighborhood.pdf", pages: [1, 2]}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:pool-stoffman-yonker-2015
+    title: "Pool, Stoffman & Yonker (2015): neighbouring fund managers share ideas, and the shared trades earn returns"
+    kind: paper
+    prereqs: [bf:social-networks-investing, shared:causal-identification, shared:fama-french-factors]
+    exam_weight: 3
+    weight_reason: "Required session 6 paper; exam material = slides + papers (L1 p5); the mock (bf-s01) asks one three-part question per lecture, mostly on papers; L6 p51-62, 64."
+    lecture: 6
+    sources:
+      - {file: "slides/ABF 6 - Institutional Investors.pdf", pages: "51-62, 64"}
+      - {file: "readings/S6-3 Pool, Stoffman & Yonker (2015) - The people in your neighborhood.pdf", pages: [1, 2, 3, 4, 5, 6, 8, 39]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  # --- Lecture 7: Genetics vs. financial literacy ---
+
+  - id: bf:biology-of-biases
+    title: "The biological basis of biases: the amygdala, emotional hijacking, and System 1 vs System 2"
+    kind: mechanism
+    prereqs: [bf:prospect-theory, bf:overconfidence-types, bf:malmendier-nagel-2011]
+    exam_weight: 2
+    weight_reason: "Opening third of lecture 7 (p2-19) and the 'nature' half of its theme; no paper on the reading list, so an exam question would use it only as context for Barnea et al. or Frydman et al."
+    lecture: 7
+    sources:
+      - {file: "slides/ABF 7 - Genetics vs. Financial Literacy.pdf", pages: "2-19"}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:social-influence-defaults
+    title: "Social drivers of biases: Cialdini's six principles of influence and default options (Madrian & Shea 2001)"
+    kind: mechanism
+    prereqs: [bf:biology-of-biases, bf:disposition-effect]
+    exam_weight: 2
+    weight_reason: "Lecture 7 section 2 (p21-32); links the six principles to earlier biases (disposition effect, herding, home bias) and to policy via defaults; no reading-list paper."
+    lecture: 7
+    sources:
+      - {file: "slides/ABF 7 - Genetics vs. Financial Literacy.pdf", pages: "21-32"}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:barnea-cronqvist-siegel-2010
+    title: "Barnea, Cronqvist & Siegel (2010): about a third of investor behaviour is genetic, and the shared-family effect fades by age 30"
+    kind: paper
+    prereqs: [bf:biology-of-biases, bf:malmendier-nagel-2011, shared:variance, shared:covariance-correlation]
+    exam_weight: 3
+    weight_reason: "Required session 7 paper and the lecture's title topic (p33-43, 61); exam material = slides + papers (L1 p5); the mock (bf-s01) asks one three-part question per lecture, mostly on papers. Paper not uploaded: slides only."
+    lecture: 7
+    sources:
+      - {file: "slides/ABF 7 - Genetics vs. Financial Literacy.pdf", pages: "34-43, 61"}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:calvet-campbell-sodini-2009
+    title: "Calvet, Campbell & Sodini (2009): one index of financial sophistication explains three investment mistakes"
+    kind: paper
+    prereqs: [bf:naive-underdiversification, bf:disposition-effect, shared:ols-regression]
+    exam_weight: 3
+    weight_reason: "Required session 7 paper (p44-48); exam material = slides + papers (L1 p5); the mock (bf-s01) asks one three-part question per lecture, mostly on papers."
+    lecture: 7
+    sources:
+      - {file: "slides/ABF 7 - Genetics vs. Financial Literacy.pdf", pages: "44-48"}
+      - {file: "readings/S7-2 Calvet, Campbell & Sodini (2009) - Measuring the financial sophistication of households.pdf", pages: [1, 2, 3, 4, 5, 6]}
+    est_minutes: 12
+    task_types: [paper, explain, novel_paper]
+
+  - id: bf:neuroeconomics-disposition
+    title: "Neuroeconomics of the disposition effect: Frydman et al. (2014) find a pleasure signal when selling at a gain"
+    kind: paper
+    prereqs: [bf:disposition-effect, bf:biology-of-biases]
+    exam_weight: 2
+    weight_reason: "Slide-cited paper, not on the reading list (p49-53); a clean experimental test of the disposition effect that could serve a mechanism (c) part."
+    lecture: 7
+    sources:
+      - {file: "slides/ABF 7 - Genetics vs. Financial Literacy.pdf", pages: "49-53"}
+    est_minutes: 5
+    task_types: [explain]
+
+  - id: bf:ai-vs-humans
+    title: "AI vs humans: augmentation over displacement, the jagged frontier, and how to improve decisions"
+    kind: mechanism
+    prereqs: [bf:biology-of-biases, bf:overconfidence-types]
+    exam_weight: 1
+    weight_reason: "New closing section (p55-63) built on non-reading-list evidence; at most a discussion point in an exam answer."
+    lecture: 7
+    sources:
+      - {file: "slides/ABF 7 - Genetics vs. Financial Literacy.pdf", pages: "55-63"}
+    est_minutes: 2
+    task_types: [explain]

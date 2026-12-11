@@ -1,0 +1,198 @@
+# Cross-course prerequisite concepts. Shared concepts may only depend on other shared concepts.
+concepts:
+  - id: shared:expected-value
+    title: Expected value
+    kind: definition
+    prereqs: []
+    exam_weight: 2
+    weight_reason: "Background prerequisite of every risk-return concept in Advanced Investments; not examined on its own."
+    est_minutes: 10
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:variance
+    title: Variance and standard deviation
+    kind: definition
+    prereqs: [shared:expected-value]
+    exam_weight: 2
+    weight_reason: "Background prerequisite: the course's first risk measure (L1 p21); not examined on its own."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [21]}]
+    est_minutes: 10
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:covariance-correlation
+    title: Covariance and correlation
+    kind: definition
+    prereqs: [shared:variance]
+    exam_weight: 2
+    weight_reason: "Background prerequisite of diversification, the SDF and beta; not examined on its own."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [14, 27]}]
+    est_minutes: 12
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:portfolio-return-variance
+    title: Return and variance of a two-asset portfolio
+    kind: calculation
+    prereqs: [shared:expected-value, shared:variance, shared:covariance-correlation]
+    exam_weight: 2
+    weight_reason: "Background prerequisite of diversification and mean-variance optimisation (L1 p24); bachelor-level material."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [24]}]
+    est_minutes: 15
+    task_types: [calc]
+    diagnostic: true
+
+  - id: shared:present-value
+    title: Present value and discounting
+    kind: definition
+    prereqs: []
+    exam_weight: 2
+    weight_reason: "Background prerequisite of the SDF ('discount factor') and bond pricing; not examined on its own."
+    est_minutes: 10
+    task_types: [calc]
+    diagnostic: true
+
+  - id: shared:utility-function
+    title: Utility functions
+    kind: definition
+    prereqs: []
+    exam_weight: 2
+    weight_reason: "Background prerequisite of risk aversion, the SDF and stochastic dominance; not examined on its own."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [16]}]
+    est_minutes: 10
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:marginal-utility
+    title: Marginal utility and why it diminishes
+    kind: definition
+    prereqs: [shared:utility-function]
+    exam_weight: 2
+    weight_reason: "Background prerequisite: the SDF is built from marginal utility (L1 p17-18); not examined on its own."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [17, 18]}]
+    est_minutes: 12
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:first-order-condition
+    title: Maximising with a derivative (first-order condition)
+    kind: method
+    prereqs: []
+    exam_weight: 2
+    weight_reason: "Background technique used to derive the SDF (L1 p16-17); derivations are followed, not examined."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [16, 17]}]
+    est_minutes: 15
+    task_types: [calc]
+    diagnostic: true
+
+  - id: shared:lagrange-multiplier
+    title: Optimising under a constraint (Lagrange multipliers)
+    kind: method
+    prereqs: [shared:first-order-condition]
+    exam_weight: 2
+    weight_reason: "Background technique for the mean-variance optimisation (L1 p25); derivations are followed, not examined."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [25]}]
+    est_minutes: 20
+    task_types: [calc]
+    diagnostic: true
+
+  - id: shared:matrix-notation
+    title: Vectors and matrices for portfolios
+    kind: definition
+    prereqs: [shared:portfolio-return-variance]
+    exam_weight: 2
+    weight_reason: "Background notation for portfolio maths (L1 p24: 'NB: matrix notation!'); not examined on its own."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 2nd 2026 for Canvas.pdf, pages: [24, 25]}]
+    est_minutes: 20
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:adverse-selection-moral-hazard
+    title: Adverse selection and moral hazard
+    kind: definition
+    prereqs: []
+    exam_weight: 2
+    weight_reason: "Assumed pre-knowledge of the banking course (mcb-s05, Manual 2.3); prerequisite of the credit view of monetary transmission."
+    est_minutes: 10
+    task_types: [recall, explain]
+    diagnostic: true
+
+  - id: shared:ols-regression
+    title: "Regression (OLS): a fitted line, its coefficients and t-statistics"
+    kind: method
+    prereqs: [shared:covariance-correlation]
+    exam_weight: 2
+    weight_reason: "Background for the CAPM as a regression and the Fama-MacBeth tests (Investments L2 p21, p29-30, p38); the course reads regression output (Example questions on the CAPM and Anomalies, Q3)."
+    sources: [{file: investments/slides/Lecture Advanced Investments - sep 7th 2026.pdf, pages: [21, 29, 30, 38]}]
+    est_minutes: 15
+    task_types: [recall, explain]
+    diagnostic: true
+
+  - id: shared:call-option
+    title: "Call options: the right, not the obligation, to buy at a fixed price"
+    kind: definition
+    prereqs: []
+    exam_weight: 2
+    weight_reason: "Background for convertible securities, which the corporate finance course describes as 'a bond plus a warrant (think of a call option)' (corpfin L3 p13)."
+    sources: [{file: corpfin/slides/Slides3.pdf, pages: [13]}]
+    est_minutes: 10
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:normal-distribution
+    title: "The standard normal distribution: N(x), its inverse and quantiles"
+    kind: definition
+    prereqs: [shared:variance]
+    exam_weight: 2
+    weight_reason: "Background for the Basel II IRB worst-case default rate, which uses N and its inverse (banking L4 p42, sample exam Q2); not examined on its own."
+    sources: [{file: banking/slides/LectureBankingRegulationAMCB (1).pdf, pages: [42]}]
+    est_minutes: 10
+    task_types: [recall]
+    diagnostic: true
+
+  - id: shared:bank-runs
+    title: "Liquidity transformation and bank runs (Diamond-Dybvig)"
+    kind: model
+    prereqs: []
+    exam_weight: 2
+    weight_reason: "Assumed pre-knowledge of the banking course (mcb-s05: Diamond-Dybvig bank runs); motivates deposit insurance and liquidity regulation (banking L4 p5-6, p63)."
+    sources: [{file: banking/slides/LectureBankingRegulationAMCB (1).pdf, pages: [5, 6, 63]}]
+    est_minutes: 10
+    task_types: [recall, explain]
+    diagnostic: true
+
+  - id: shared:abnormal-returns
+    title: "Abnormal returns and event studies (CAR)"
+    kind: method
+    prereqs: [shared:expected-value]
+    exam_weight: 2
+    weight_reason: "Background method for announcement-return evidence on equity issues and takeovers (corpfin L4 p19, p23, p25)."
+    sources: [{file: corpfin/slides/Slides4.pdf, pages: [19, 23, 25]}]
+    est_minutes: 10
+    task_types: [recall, explain]
+    diagnostic: true
+
+  - id: shared:causal-identification
+    title: "Causal identification: treatment vs control, difference-in-differences, instrumental variables and matching"
+    kind: method
+    prereqs: [shared:ols-regression]
+    exam_weight: 2
+    weight_reason: "Background method for the empirical banking papers: Bernstein & Koudijs identify the effect of the 2013 Dutch amortization reform from closing-date cohorts around the cutoff (PDF p10-12); van Bekkum et al. use a matching estimator around the 2011 LTV limit (PDF p6-7). The banking exam asks for methodology and critique (mcb-s01)."
+    sources:
+      - {file: "banking/readings/L6-7_Bernstein_Koudijs_2024_Mortgage_Piggy_Bank_WP-May2023.pdf", pages: [10, 11, 12]}
+      - {file: "banking/readings/L6-7_vanBekkum_Gabarro_Irani_Peydro_2024_Borrower-Based_Macroprudential_JME.pdf", pages: [6, 7]}
+    est_minutes: 10
+    task_types: [recall, explain]
+    diagnostic: true
+
+  - id: shared:fama-french-factors
+    title: "Fama-French size and value factors (SMB, HML) and factor loadings"
+    kind: definition
+    prereqs: [shared:ols-regression]
+    exam_weight: 2
+    weight_reason: "Background for performance evaluation against benchmarks (behavioural L5 p56-58, Sensoy 2009)."
+    sources: [{file: "behavioural/slides/ABF 5 - Individual Investors.pdf", pages: [57]}]
+    est_minutes: 10
+    task_types: [recall, explain]
+    diagnostic: true

@@ -1,0 +1,16 @@
+- id: bf:hirshleifer-low-teoh-2012/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** The bright side of overconfidence. a) What are the main findings of Hirshleifer, Low and Teoh (2012) on innovation? (3 points) b) How do they address the concern that firms with growth opportunities appoint overconfident CEOs, and what is a weakness of their measures? (3 points) c) Why might overconfident CEOs be good for shareholders, and what do they predict about firm value? (2 points)
+  answer: |
+    **a)** Confident CEOs invest more in innovation: R&D over assets is higher (raw means 4.59% against 2.86%; with controls about +0.39 to +0.77 percentage points under the options measure and about +1.0 under the press measure). They also get more patents and more citations per patent, but only in innovative industries (log Qcitations coefficient 0.130 against -0.050 in non-innovative industries for options).
+    **b)** Overconfidence is persistent but growth opportunities vary over time, so they drop the years just after a CEO is appointed; the results hold for long-tenured CEOs, consistent with a causal effect. For value, they use industry P/E as an instrument for exogenous growth opportunities and test Confident CEO times industry P/E on Tobin's Q (coefficient 0.067, t 2.68). Weaknesses: the two measures disagree (options classify 61.08% of observations as overconfident, press only 8.12%), the press may favour positive stories, and industry P/E may carry other information than growth.
+    **c)** Overconfident managers overestimate cash flow and underestimate risk, so they accept risky but valuable projects that a risk-averse manager (who bears much of the firm's risk) would refuse; overconfidence offsets that agency problem. The paper finds that confident CEOs better convert growth opportunities into value, mainly in innovative industries, but the same bias can also approve bad projects, so the sign is empirical.
+  rubric:
+    - "States that confident CEOs have higher R&D investment and more patents and citations per patent"
+    - "Notes that the output effect holds only in innovative industries"
+    - "Addresses endogenous CEO appointment by dropping early-tenure years (results hold for long-tenured CEOs) or by using industry P/E as an instrument for growth opportunities"
+    - "Names a measurement weakness: options (61.08%) and press (8.12%) classify very different shares as overconfident, or press bias, or instrument validity"
+    - "Explains the bright-side logic: overconfidence offsets managerial risk aversion so risky positive-NPV projects are taken, and firm value responds more to growth opportunities"
+  sources: [{file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58]}, {file: "readings/S3-3 Hirshleifer, Low & Teoh (2012) - Are overconfident CEOs better innovators.pdf", pages: [1, 2, 3, 7, 8, 38]}]
+  difficulty: 2

@@ -1,0 +1,16 @@
+- id: bf:chang-solomon-westerfield-2016/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Looking for someone to blame (Chang, Solomon and Westerfield 2016). a) In the regression of a sale dummy on a Gain dummy, how do you read the constant and the Gain coefficient? Give the fund numbers. (2 points) b) Describe the Story and Fire treatments in the experiment, what each is meant to raise, and what they find. Why does the within-investor comparison rule out stable preferences? (4 points) c) Under the dissonance account, what does an investor do with a winning fund and with a losing stock, and why? (2 points)
+  answer: |
+    **a)** The constant is the probability of selling at a loss and the Gain coefficient is the change in percentage points at a gain. For funds the constant is 0.3249 and Gain is -0.0656, so the sale probability is 32.49% at a loss and 25.93% at a gain. For stocks the constant is 0.2170 and Gain is 0.0391, so 21.70% at a loss and 25.61% at a gain. The slide's "3.91% more likely" means percentage points, not a relative change.
+    **b)** In the experiment, undergraduates trade preselected real stocks and funds at daily closing prices for 12 weeks. In the Story treatment the stated reason for buying is shown on the sell screen, to raise dissonance. In the Fire treatment "Buy/Sell/Portfolio performance" becomes "Hire/Fire/Fund manager's performance", to raise manager salience. Both increase the disposition effect in stocks and the reverse effect in funds. The pattern also holds for investors who hold stocks and funds at the same time, so the same person behaves in opposite ways, which a stable preference of that person cannot explain.
+    **c)** A winning fund is kept ("I found a great manager"), and a losing stock is kept ("I am still a great picker, the market is wrong"), since selling at a loss would admit a mistake. A losing fund is sold because the loss can be blamed on the manager; a winning stock is sold to take profits as a good picker.
+  rubric:
+    - "Reads the constant as the sale probability at a loss and Gain as the change in percentage points at a gain"
+    - "Gives the fund numbers: 32.49% at a loss and 25.93% at a gain (and stocks 21.70% and 25.61%)"
+    - "Describes Story (purchase reason shown on sell screen, raises dissonance) and Fire (hire/fire wording, raises manager salience), both increasing the disposition effect in stocks and the reverse effect in funds"
+    - "Explains that the same investors show opposite behaviour in stocks and funds, so stable preferences cannot explain it"
+    - "Gives the four-cell logic: keep winning fund, keep losing stock, sell losing fund by blaming the manager, sell winning stock to take profits"
+  sources: [{file: "slides/ABF 5 - Individual Investors.pdf", pages: [45, 46, 48, 49]}, {file: "readings/S5-1 Chang, Solomon & Westerfield (2016) - Looking for someone to blame.pdf", pages: [2, 3, 4]}]
+  difficulty: 2

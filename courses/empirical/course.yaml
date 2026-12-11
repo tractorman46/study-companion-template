@@ -1,0 +1,38 @@
+id: empirical
+prefix: emf
+code: FEM11198
+title: Empirical Methods in Finance
+lecturer: Clemens Mueller
+status: active
+exam:
+  date: 2026-12-14    # Monday 18:30, syllabus p1
+  format: "written, 2h: multiple choice plus free-form questions; no calculators"
+  closed_book: true
+  formula_sheet: null # not stated in syllabus or slides
+  resit_date: null
+recordings: unknown
+spine: "Correlation is not causation; every causal answer needs random (exogenous) variation, and each method (RCT, event study, IV, DiD, RDD) is a way to find it."
+task_mix: {}
+signals:
+  - id: emf-s02
+    source: "L1 p16"
+    text: "This year the exam is linked more closely to what you do in the assignments (a finance event study, an IV study and a DiD study)."
+    weight: high
+readings:
+  - {ref: "Bernstein, Korteweg & Laws (2017), Attracting Early-Stage Investors: Evidence from a Randomized Field Experiment", scope: "paper applied in L1", status: background, lecture: 1}
+  - {ref: "Wooldridge (2023), What is a standard error? (And how should we compute it?)", scope: "cited on L2 p51", status: background, lecture: 2}
+  - {ref: "Abadie et al. (2023), When Should You Adjust Standard Errors for Clustering?", scope: "cited on L2 p51", status: background, lecture: 2}
+  - {ref: "Huntington-Klein, The Effect (2nd ed.)", scope: "ch.17 Event studies (Assignment 1)", status: recommended, lecture: 3, file: "readings/W3 Huntington-Klein - The Effect, Ch17 Event Studies.pdf"}
+  - {ref: "Huntington-Klein, The Effect (2nd ed.)", scope: "ch.19 Instrumental variables (Assignment 2)", status: recommended, lecture: 4, file: "readings/W4 Huntington-Klein - The Effect, Ch19 Instrumental Variables.pdf"}
+  - {ref: "Cunningham, Causal Inference: The Remix", scope: "ch.7 Instrumental variables (Assignment 2)", status: recommended, lecture: 4, file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf"}
+  - {ref: "Huntington-Klein, The Effect (2nd ed.)", scope: "ch.18 Difference-in-differences (Assignment 3)", status: recommended, lecture: 5, file: "readings/W5 Huntington-Klein - The Effect, Ch18 Difference-in-Differences.pdf"}
+  - {ref: "Cunningham, Causal Inference: The Remix", scope: "ch.9 Difference-in-differences (Assignment 3)", status: recommended, lecture: 5, file: "readings/W5 Cunningham - The Remix, Ch9 Difference-in-Differences Fundamentals.pdf"}
+  - {ref: "Angrist & Pischke, Mostly Harmless Econometrics", scope: "whole book, optional", status: recommended, file: "readings/2008 Angrist Pischke MostlyHarmlessEconometrics.pdf"}
+lectures:
+  - {n: 1, date: 2026-10-27, title: Introduction and causality in finance; RCTs and field experiments}
+  - {n: 2, date: 2026-11-03, title: Basics in applied econometrics in finance}
+  - {n: 3, date: 2026-11-10, title: Finance event studies}
+  - {n: 4, date: 2026-11-17, title: Instrumental variables (IV)}
+  - {n: 5, date: 2026-11-24, title: Difference-in-differences (DiD)}
+  - {n: 6, date: 2026-12-01, title: Regression discontinuity designs (RDD)}
+  - {n: 7, date: 2026-12-08, title: Review of assignments and exam Q&A}

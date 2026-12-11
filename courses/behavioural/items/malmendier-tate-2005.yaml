@@ -1,0 +1,16 @@
+- id: bf:malmendier-tate-2005/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** CEO overconfidence and investment. a) What do Malmendier and Tate (2005) predict and find about investment and cash flow? (3 points) b) Critically evaluate their evidence: what are the main threats to a causal reading? (3 points) c) Why should the effect be strongest in equity-dependent firms? (2 points)
+  answer: |
+    **a)** Overconfident CEOs overestimate project returns and think the market undervalues their stock, so they overinvest when internal funds suffice and cut back when they would need new equity. Hence their investment is more sensitive to cash flow than a rational CEO's. The sign of the distortion is unclear, but the link with cash flow is positive. In 477 large US firms (1980-1994), Holder 67 times cash flow is 0.1648 (t 3.39), and 0.2339 (t 4.70) with firm fixed effects and controls; Longholder and Net buyer are similar.
+    **b)** Endogeneity: boards may select or reward overconfident CEOs, so the measure may proxy for something about the firm (the authors flag this; the Longholder result survives their other controls). Measure validity: holding options may reflect something other than overconfidence (inside information, signalling, risk tolerance, taxes); the alternatives mostly fail, for example risk tolerance predicts lower sensitivity. Also, agency and asymmetric information stories predict positive cash-flow sensitivity too, so the separating evidence is the CEO-level measure. External validity: 477 large firms, 1980-1994.
+    **c)** Equity-dependent firms have no spare debt capacity, so internal cash is the only fairly priced funding for a CEO who sees outside equity as too expensive; cash flow therefore binds there. Evidence: the effect is significant only in the most constrained Kaplan-Zingales quintile (Longholder times cash flow 0.4990, t 3.52) and among young, small, low-dividend and low-rated firms.
+  rubric:
+    - "States the prediction: overconfident CEOs overestimate returns and see external equity as too costly, so investment is more sensitive to cash flow"
+    - "Reports the evidence: 477 large US firms 1980-1994 and a significant positive cash-flow interaction (for example Holder 67 coefficient 0.1648 or 0.2339)"
+    - "Critiques endogeneity: boards may select or reward overconfident CEOs, so the measure may proxy for firm characteristics"
+    - "Critiques measure validity or alternative stories (agency, asymmetric information also predict cash-flow sensitivity) and limited sample"
+    - "Explains equity dependence: no debt capacity so internal cash is the only fair funding; effect found only in the most constrained quintile and in young, small, low-dividend firms"
+  sources: [{file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: [32, 33, 40, 41, 42, 43]}, {file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf", pages: [1, 2, 3, 4, 19, 35]}]
+  difficulty: 2

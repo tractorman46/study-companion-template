@@ -1,0 +1,16 @@
+- id: bf:cheng-raina-xiong-2014/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Wall Street and the housing bubble (Cheng, Raina and Xiong 2014). a) Why does it matter whether securitization employees saw the bubble? (2 points) b) Report the evidence on second-home purchases and on housing portfolio performance, including one way a student could misread the performance numbers. Name one weakness. (4 points) c) Compare with Griffin et al. (2011): what do the two papers share in their question, and what does each conclude about professionals? (2 points)
+  answer: |
+    **a)** If they saw it, securitizing dubious loans was done in bad faith, a severe agency problem that would justify public outrage. If they did not, the issue is naivety: how job environments shape beliefs, so changing pay contracts alone may not be enough.
+    **b)** Second-home or swap-up purchases per person in 2005: securitization 0.121, equity analysts 0.070, lawyers 0.082, an adjusted difference of 0.068 against analysts, highly significant; in 2006 the groups were close (0.073, 0.065, 0.062). In 2007-09 the securitizers divested more than the controls, which is poor timing. Over 2000-2010 their return was 4.5% lower than analysts (t -2.63). Separate estimates are buy-and-hold -1.7% and net trading -2.7%, which should not be added to reach 4.5%; against lawyers the gap is -0.027 and not significant. Weakness: homes are only part of the balance sheet (for example shorting housing stocks is invisible), or second homes may be status goods.
+    **c)** Both ask whether professionals saw overpricing and traded against it. Griffin et al. find institutions rode the tech bubble and bought heavily (a choice, consistent with rational speculators). Cheng et al. find securitization employees increased housing exposure and did worse than controls, which points to little awareness and over-optimism shaped by the job environment, not bad faith.
+  rubric:
+    - "Explains the stakes: awareness would mean bad faith and a severe agency problem; non-awareness means naive beliefs shaped by the job"
+    - "Gives the 2005 second-home evidence: 0.121 against 0.070 for analysts, adjusted difference 0.068, and more divestment in 2007-09"
+    - "Gives the performance evidence: 4.5% lower than analysts (t -2.63), insignificant against lawyers, and warns that 1.7% and 2.7% should not be added"
+    - "Names a weakness: hidden positions such as shorting housing stocks, or second homes as status goods"
+    - "Compares with Griffin et al.: both test whether professionals saw and traded against overpricing; GHST find institutions chose to ride the bubble, CRX find little awareness and over-optimism"
+  sources: [{file: "slides/ABF 4 - Financial Bubbles.pdf", pages: [54, 59, 60, 62, 64]}, {file: "readings/S4-3 Cheng, Raina & Xiong (2014) - Wall Street and the housing bubble.pdf", pages: [1, 2, 4]}]
+  difficulty: 2

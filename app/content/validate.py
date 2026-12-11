@@ -111,7 +111,7 @@ def validate_courses(root: Path, report: Report) -> None:
             report.warn(where, "active course has no exam date (no countdown, planner can't weigh it)")
         for r in c.readings:
             if r.file and not (entry.path / "sources" / r.file).is_file():
-                report.error(where, f"reading '{r.ref}': file not found: sources/{r.file}")
+                missing_source(report, entry.path, where, f"reading '{r.ref}': file not found: sources/{r.file}")
         seen_lectures: set[int] = set()
         for lec in c.lectures:
             if lec.n in seen_lectures:
@@ -150,13 +150,29 @@ def pdf_page_count(path: Path) -> int | None:
         return None
 
 
+def missing_source(report: Report, course_dir: Path, where: str, message: str) -> None:
+    """A missing source PDF is an error, unless the course has no PDFs at all (a shared
+    course whose PDFs the user has not added yet): then one warning per course."""
+    if any((course_dir / "sources").rglob("*.pdf")):
+        report.error(where, message)
+        return
+    msg = f"no source PDFs yet: add them to courses/{course_dir.name}/sources/ (see README)"
+    if not any(f.message == msg for f in report.warnings):
+        report.warn(f"courses/{course_dir.name}", msg)
+
+
 def check_source_ref(lib: Library, cs: ContentSet, ref: SourceRef, where: str, report: Report) -> None:
     course_id, rel, abs_path = resolve_source_file(lib, cs, ref.file)
+    if cs.is_shared and course_id not in lib.sets and course_id and "/" in ref.file:
+        # Cites a course this copy doesn't have (e.g. a friend's copy of the app).
+        missing_source(report, lib.root / "courses" / course_id, where, "")
+        return
     if cs.is_shared and course_id not in lib.sets:
         report.error(where, f"source '{ref.file}': shared content must cite '<course-id>/<folder>/<file>'")
         return
     if not abs_path.is_file():
-        report.error(where, f"cited file not found: courses/{course_id}/sources/{rel}")
+        missing_source(report, lib.root / "courses" / course_id, where,
+                       f"cited file not found: courses/{course_id}/sources/{rel}")
         return
     if ref.pages and abs_path.suffix.lower() == ".pdf":
         n = pdf_page_count(abs_path)
@@ -458,7 +474,7 @@ def validate_set(lib: Library, cs: ContentSet, comment_ids: set[str], report: Re
             report.error(idx_where, f"file '{entry.file}' is indexed twice")
         seen_files.add(entry.file)
         if not (cs.base / "sources" / entry.file).is_file():
-            report.error(idx_where, f"indexed file not found: sources/{entry.file}")
+            missing_source(report, cs.base, idx_where, f"indexed file not found: sources/{entry.file}")
 
     if cs.focus:
         focus_where = cs.rel(cs.base / "focus.yaml")

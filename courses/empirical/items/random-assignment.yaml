@@ -1,0 +1,58 @@
+- id: emf:random-assignment/01
+  type: calc
+  stage: worked
+  prompt: |
+    *Fictional experiment.* 1,000 people are split by coin flip: 500 receive financial education, 500 do not. A year later 210 of the treated and 160 of the control group own stocks. What is the causal effect of financial education on stock ownership?
+  answer: |
+    Treated share: 210 / 500 = 42%. Control share: 160 / 500 = 32%.
+    Effect = 42% − 32% = **10 percentage points**.
+    It is causal because the coin does not depend on wealth or background, so the groups are alike on average and the control group shows what the treated would have done without education.
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [26]}]
+  difficulty: 1
+
+- id: emf:random-assignment/02
+  type: calc
+  stage: faded
+  prompt: |
+    *Fictional experiment.* A bank flips a coin for 2,000 customers: 1,000 get a free budgeting app. After a year, 600 app customers and 500 others hold savings of at least EUR 1,000. Fill in: treated share = ___ ; control share = ___ ; effect = ___ percentage points.
+  answer: |
+    Treated share = 600 / 1,000 = 60%; control share = 500 / 1,000 = 50%; effect = **10 percentage points** (on average, not for any individual customer).
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [26]}]
+  difficulty: 1
+
+- id: emf:random-assignment/03
+  type: calc
+  stage: solo
+  generator: items/gen/coin_flip_effect.py
+  prompt: |
+    *Fictional experiment.* {{n}} investors are offered a new trading app by coin flip and {{n}} are not. After six months, {{treated_owners}} of the app group and {{control_owners}} of the other group hold individual stocks. What is the causal effect of the app on holding stocks, in percentage points?
+  answer: |
+    Treated share {{treated_pct}}%, control share {{control_pct}}%: effect = **{{answer}} percentage points**. Random assignment makes the groups alike on average, so the difference in shares is the causal effect.
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [26]}]
+  difficulty: 1
+
+- id: emf:random-assignment/04
+  type: explain
+  prompt: "Explain why randomly allocating a treatment by coin flip solves both omitted variable bias and reverse causality. What can the result not tell us?"
+  answer: |
+    The coin does not depend on wealth, education or background, so treated and control groups are the same on average except for the treatment: no hidden factor differs between them (no omitted variable bias). The coin, not the outcome, decides who is treated, so the outcome cannot cause the treatment (no reverse causality). The control group then shows what would have happened to the treated, and the effect is the treated share minus the control share. Limits: it is an average effect, never the effect for one person, and it needs exogenous variation, which for many questions does not exist.
+  rubric:
+    - "Coin is independent of characteristics, so groups are alike on average"
+    - "Hence no omitted variable bias"
+    - "Coin decides treatment, so the outcome cannot cause treatment (no reverse causality)"
+    - "Effect = treated share minus control share"
+    - "Only average effects, not individual effects"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [26, 27, 28, 29]}]
+  difficulty: 2
+
+- id: emf:random-assignment/05
+  type: perturb
+  prompt: "In a coin-flip experiment on financial education, participants are allowed to switch groups after the draw if they want. What happens to the causal interpretation, and why?"
+  answer: |
+    It breaks down. Who ends up treated now depends partly on people's own choices, which are linked to traits such as wealth or interest in finance. The groups are no longer alike on average, so omitted variable bias returns; the variation in treatment is no longer exogenous.
+  rubric:
+    - "The causal interpretation is lost (or weakened)"
+    - "Treatment now depends on own choices linked to traits"
+    - "Groups no longer alike on average: omitted variable bias returns"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [26, 28]}]
+  difficulty: 2

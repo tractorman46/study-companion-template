@@ -1,0 +1,25 @@
+- id: bf:why-traders-speculate/01
+  type: exam_q
+  origin: "Mock exam (exams/mock_exam.pdf p1), Q4, 7 of 40 points"
+  minutes: 10
+  prompt: |
+    **Question 4. Financial bubbles.**
+    a) What is a financial bubble? Describe the shape of the possible price patterns. (2 points)
+    b) Describe how financial bubbles can arise and burst, providing some examples from both old and recent history. (2 points)
+    c) What types of uncertainty moderate bubble formation? (3 points)
+  answer: |
+    *Unofficial model answer (no official solutions were provided).*
+
+    **a)** A bubble is a prolonged period in which prices rise above fundamental value (the boom), followed by a sharp decline (the bust). The typical pattern is a run-up well above fundamentals and then a crash back to or below them; in the classic experiment the price starts below a declining fundamental value, rises far above it mid-way, then crashes at the end. The reverse, prolonged underpricing, also occurs.
+
+    **b)** Bubbles arise when demand and speculation detach prices from fundamentals: novelty or exaggerated profit expectations, plus buying in the hope of reselling to someone else at a higher price (the resale option), often helped by easy liquidity and small floats. They burst when buyers run out, expectations shift and the resale option loses value, or when supply increases. Old: tulip mania (17th century; rarity, status, resale hopes) and the South Sea Company (18th century; exaggerated trade profits). Recent: Japanese real estate around 1991 and the dot-com bubble (VA Linux opened at USD 30 in 1999, traded up to USD 320, then collapsed).
+
+    **c)** Two types of uncertainty (slide 20). First, uncertainty about other investors' behaviour: traders buy above value because they expect a greater fool to buy later; making rationality common knowledge (training everyone and telling them so) gives fewer and smaller bubbles. Second, uncertainty about fundamentals: traders who cannot compute fundamental value are confused, and more uncertain valuations make bubbles more likely; training on fundamental value or repeated experience in a stable market removes bubbles, while new dividend uncertainty plus new liquidity rekindles them even among experienced traders (Hussam, Porter & Smith 2008). So the more of either uncertainty, the easier bubbles form; reducing it dampens them.
+  rubric:
+    - "a) Prolonged price above fundamental value, then sharp decline (boom-bust); underpricing also possible"
+    - "b) Arise from novelty/expectations and resale speculation; burst when expectations shift or supply rises"
+    - "b) At least one old (tulips, South Sea) and one recent (Japan 1991, dot-com) example"
+    - "c) Uncertainty about other investors' behaviour (greater fool, second-order beliefs)"
+    - "c) Uncertainty about fundamentals (confusion); training or experience dampens, new uncertainty rekindles"
+  sources: [{file: "exams/mock_exam.pdf", pages: [1]}, {file: "slides/ABF 4 - Financial Bubbles.pdf", pages: [2, 3, 4, 6, 7, 14, 20, 21, 22, 24, 29]}]
+  difficulty: 2

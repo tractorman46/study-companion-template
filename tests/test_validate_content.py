@@ -227,3 +227,9 @@ def test_papers_digest_links_must_point_to_lessons(content_root):
     errs = errors(content_root)
     assert any("missing lesson /lessons/testcourse/nope" in e for e in errs)
     assert not any("/lessons/testcourse/sdf" in e for e in errs)
+
+
+def test_course_without_any_pdfs_only_warns(content_root):
+    for pdf in (course(content_root) / "sources").rglob("*.pdf"):
+        pdf.unlink()
+    assert not any("cited file not found" in e for e in errors(content_root))

@@ -1,0 +1,26 @@
+- id: emf:rct/01
+  type: explain
+  prompt: "What makes a randomized controlled trial the 'gold standard', what do a placebo and double blinding add, and why are such experiments rare in finance?"
+  answer: |
+    Treatment is randomly allocated, so treated and control groups are alike on average and a simple comparison of averages gives the causal effect (after checking that randomisation worked). A placebo gives the control group the same experience apart from the real treatment; double blinding means neither participants nor administrators know who got what, so expectations cannot drive the result. In finance, experiments are rare: often not feasible, costly or ethically problematic, and they usually need a firm's cooperation.
+  rubric:
+    - "Random allocation makes groups alike on average"
+    - "Then compare averages (after checking the randomisation)"
+    - "Placebo/double blind remove expectation effects"
+    - "Rare in finance: feasibility, cost, ethics, need firm cooperation"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [31, 35, 46]}]
+  difficulty: 1
+
+- id: emf:rct/02
+  type: novel_paper
+  fictional: true
+  prompt: |
+    *Fictional study.* A bank randomly assigns half of 10,000 new clients to receive a monthly email with portfolio tips. A year later the email group holds more diversified portfolios. Before reading the result as causal, what should you check first, and how would you then estimate the effect?
+  answer: |
+    First check that randomisation was successful: the two groups should look alike on characteristics measured before the emails (age, wealth, initial portfolio). If they do, simply compare the average diversification of the email group with that of the control group; the difference is the causal effect of the emails.
+  rubric:
+    - "Check that randomisation worked: groups balanced on pre-treatment characteristics"
+    - "Then compare average outcomes of the two groups"
+    - "The difference in averages is the causal effect"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [46]}]
+  difficulty: 2

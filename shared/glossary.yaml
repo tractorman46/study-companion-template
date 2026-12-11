@@ -1,0 +1,120 @@
+- id: expected-value
+  term: Expected value
+  short: "The probability-weighted average of all possible outcomes, written E[x]."
+  introduced_in: shared:expected-value
+- id: variance
+  term: Variance
+  short: "The expected squared deviation from the mean, E[(x - E[x])^2]; a measure of spread."
+  introduced_in: shared:variance
+- id: standard-deviation
+  term: Standard deviation
+  short: "The square root of the variance, in the same units as the outcome itself (often called volatility)."
+  introduced_in: shared:variance
+- id: covariance
+  term: Covariance
+  short: "The expected product of two variables' deviations from their means: positive if they tend to move together."
+  introduced_in: shared:covariance-correlation
+- id: correlation
+  term: Correlation
+  short: "Covariance divided by the product of the two standard deviations; always between -1 and +1."
+  introduced_in: shared:covariance-correlation
+- id: portfolio-weight
+  term: Portfolio weight
+  short: "The fraction of the invested amount put in one asset; weights sum to 1, and a negative weight is a short position."
+  introduced_in: shared:portfolio-return-variance
+- id: present-value
+  term: Present value
+  short: "What a future amount is worth today: the amount divided by (1 + r) for each period of waiting."
+  introduced_in: shared:present-value
+- id: discount-factor
+  term: Discount factor
+  short: "The number that turns a future amount into today's value, e.g. 1/(1 + r) for one period."
+  introduced_in: shared:present-value
+- id: utility-function
+  term: Utility function
+  short: "A function u(c) that ranks outcomes: a higher u means the person is better off."
+  introduced_in: shared:utility-function
+- id: marginal-utility
+  term: Marginal utility
+  short: "The extra utility from one more unit of consumption, u'(c); it falls as consumption rises for most people."
+  introduced_in: shared:marginal-utility
+- id: first-order-condition
+  term: First-order condition
+  short: "At an interior maximum or minimum the derivative is zero; solving 'derivative = 0' finds the optimum."
+  introduced_in: shared:first-order-condition
+- id: lagrange-multiplier
+  term: Lagrange multiplier
+  short: "A helper variable that turns 'optimise subject to a constraint' into an unconstrained problem; it measures how much the constraint binds."
+  introduced_in: shared:lagrange-multiplier
+- id: vector
+  term: Vector
+  short: "An ordered list of numbers, e.g. the weights of all assets in a portfolio; a prime (w') means it is written as a row."
+  introduced_in: shared:matrix-notation
+- id: matrix-inverse
+  term: Matrix inverse
+  short: "V^-1, the matrix that 'undoes' V (V^-1 V = identity); the matrix version of dividing by a number."
+  introduced_in: shared:matrix-notation
+- id: adverse-selection
+  term: Adverse selection
+  short: "Before a deal: the party with hidden information about its own quality (e.g. a risky borrower) is the one most eager to deal, so the other side's average pool is worse than it looks."
+  introduced_in: shared:adverse-selection-moral-hazard
+- id: moral-hazard
+  term: Moral hazard
+  short: "After a deal: a party whose downside is borne by others (e.g. a borrower with little of its own money at stake) takes more risk or less care."
+  introduced_in: shared:adverse-selection-moral-hazard
+- id: ols-regression
+  term: Regression (OLS)
+  short: "Fitting the straight line y = a + b x + error that is closest to the data; b is the slope of y on x, equal to cov(x, y) / var(x)."
+  introduced_in: shared:ols-regression
+- id: regression-coefficient
+  term: Regression coefficient
+  short: "The estimated slope or intercept of a regression; it says how much y moves on average when x moves by one unit."
+  introduced_in: shared:ols-regression
+- id: t-statistic
+  term: t-statistic
+  short: "A coefficient divided by its standard error; a large absolute value (roughly above 2) means the coefficient is unlikely to be zero."
+  introduced_in: shared:ols-regression
+- id: call-option
+  term: Call option
+  short: "The right, but not the obligation, to buy an asset at a fixed price (the strike or exercise price) up to or at a given date; worth more the higher the asset price."
+  introduced_in: shared:call-option
+- id: strike-price
+  term: Strike price (exercise price)
+  short: "The fixed price at which the holder of an option may buy (call) or sell (put) the underlying asset."
+  introduced_in: shared:call-option
+- id: standard-normal-cdf
+  term: Standard normal distribution function N(x)
+  short: "The probability that a standard normal variable (mean 0, standard deviation 1) is at most x; e.g. N(0) = 0.5, N(-1.822) = 0.034."
+  introduced_in: shared:normal-distribution
+- id: quantile
+  term: Quantile
+  short: "The value that a random variable stays below with a given probability; the 99.9% quantile is exceeded only 0.1% of the time. For the standard normal it is the inverse N^-1(p), e.g. N^-1(0.999) = 3.09."
+  introduced_in: shared:normal-distribution
+- id: maturity-transformation
+  term: Maturity (liquidity) transformation
+  short: "Funding long-term, illiquid loans with short-term deposits that savers can withdraw at any time: the bank's way of creating liquidity."
+  introduced_in: shared:bank-runs
+- id: bank-run
+  term: Bank run
+  short: "Depositors withdraw at once because they fear others will; since the bank's loans cannot be sold quickly at full value, the fear can make the bank fail (a self-fulfilling prophecy)."
+  introduced_in: shared:bank-runs
+- id: abnormal-return
+  term: Abnormal return
+  short: "A stock's actual return minus its 'normal' (expected) return, e.g. the market return or a model prediction, over the same days."
+  introduced_in: shared:abnormal-returns
+- id: car
+  term: Cumulative abnormal return (CAR)
+  short: "The sum of abnormal returns over an event window, e.g. days -1 to +1 around an announcement; it measures the market's reaction to the event."
+  introduced_in: shared:abnormal-returns
+- id: event-window
+  term: Event window
+  short: "The days around an event over which abnormal returns are summed, written {-1, 1} for one day before to one day after."
+  introduced_in: shared:abnormal-returns
+- id: smb-factor
+  term: SMB (Small Minus Big)
+  short: "Average return of small-cap portfolios minus that of big-cap portfolios; the Fama-French size factor."
+  introduced_in: shared:fama-french-factors
+- id: hml-factor
+  term: HML (High Minus Low)
+  short: "Average return of value (high book-to-market) portfolios minus that of growth portfolios; the Fama-French value factor."
+  introduced_in: shared:fama-french-factors

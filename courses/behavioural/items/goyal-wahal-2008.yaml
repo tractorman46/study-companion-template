@@ -1,0 +1,16 @@
+- id: bf:goyal-wahal-2008/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Firing and hiring investment managers (Goyal and Wahal 2008). a) Why do plan sponsors fire managers, according to the pre-firing returns? (2 points) b) What do the post-hiring regression and the cost evidence show, and name two critiques of the paper's reading. (4 points) c) Why is it hard to tell the explanations for the switching apart, and who profits from it? (2 points)
+  answer: |
+    **a)** Managers are fired for many reasons, not only poor performance. Pre-firing returns (years -3 to 0): all firings 0.33, performance-related firings -4.14 (SE 1.26), regulatory action -2.98, merger +6.86. Only poor performance and regulatory actions have negative returns.
+    **b)** In the post-hiring regression the coefficient on the pre-hiring return is -0.17, so past winners do not do better (no skill signal); log plan size is +0.61, so bigger plans select better; the consultant effect is +2.02 but consultant x plan size is -0.64, so consultants help only smaller sponsors. Switching costs are up to 2% of the mandate (practitioners estimate 2-5%, one transition manager 1-2%). Critiques: hiring on past returns is not necessarily irrational because some persistence exists; terminations may discipline incumbents, a benefit not measured; firings are underreported; the 3-year horizon cannot test long-run value; excess returns depend on the benchmark (a joint test).
+    **c)** The three explanations are overconfidence (a behavioural bias), job preservation (agency) and a rational long-run payoff. The evidence fits the first two but cannot rule out the third, because returns are tracked for only 3 years. Transition managers (about USD 2 trillion a year) and consultants profit from the switching.
+  rubric:
+    - "States that firings have many causes and gives pre-firing returns: performance-related -4.14, regulatory -2.98, merger +6.86"
+    - "Reports the post-hiring regression: pre-hiring return coefficient -0.17 (no skill signal) and plan size or consultant effects"
+    - "Gives switching costs of up to 2% of the mandate (or the 2-5% practitioner estimate)"
+    - "Names two critiques such as hiring on past returns not necessarily irrational, discipline from the threat of firing, underreported firings, 3-year horizon, or benchmark choice"
+    - "Explains that overconfidence, job preservation and long-run value cannot be separated with a 3-year window, and that transition managers and consultants profit"
+  sources: [{file: "slides/ABF 6 - Institutional Investors.pdf", pages: [20, 23, 24, 25, 27, 28]}, {file: "readings/S6-1 Goyal & Wahal (2008) - Selection and termination of investment management firms.pdf", pages: [3, 5, 39]}]
+  difficulty: 2

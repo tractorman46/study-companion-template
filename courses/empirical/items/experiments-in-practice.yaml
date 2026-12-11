@@ -1,0 +1,11 @@
+- id: emf:experiments-in-practice/01
+  type: explain
+  prompt: "A retailer is unsure whether a price increase or decrease is more profitable. Design an experiment to find out, and say why it gives a causal answer."
+  answer: |
+    Randomly allocate price increases and decreases across stores (an A/B test), then compare average profits of the two groups. Random allocation means store differences (location, size) are balanced on average, so the difference in profits is caused by the price change.
+  rubric:
+    - "Randomly assign price increases/decreases across stores"
+    - "Compare average outcomes (profits) across groups"
+    - "Randomisation balances store differences, so the difference is causal"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [47, 48]}]
+  difficulty: 1

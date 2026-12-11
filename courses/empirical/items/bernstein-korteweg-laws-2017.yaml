@@ -1,0 +1,31 @@
+- id: emf:bernstein-korteweg-laws-2017/01
+  type: paper
+  prompt: "Dissect Bernstein, Korteweg & Laws (2017): research question, why normal data cannot answer it, what was randomised, the outcome, the main result, and its interpretation."
+  answer: |
+    **Question:** which startup characteristics (founding team, traction, existing investors) causally drive early-stage investors' initial interest?
+    **Problem with normal data:** it only contains real deals, not potential deals, and has no random variation in what investors see.
+    **Design:** field experiment with AngelList; emails to investors randomly varied which information (team, traction, investors) was shown about the same startup. **Outcome:** a click on "View".
+    **Result:** base click rate 16.5%; team information raises clicks by 2.2 percentage points, the only effect whose range excludes zero (investors +1.0, traction +1.6).
+    **Interpretation:** team matters through operational capability and credible signalling; specialised investors react equally strongly, suggesting genuine value of human capital, not just signalling.
+  rubric:
+    - "Research question: which startup characteristics drive investor interest"
+    - "Normal data has only realised deals and no random variation"
+    - "Randomised which information (team/traction/investors) appeared in AngelList emails"
+    - "Outcome: clicks on View"
+    - "Main result: team info +2.2 pp on 16.5% base; only team significant"
+    - "Interpretation: human capital, as specialised investors react equally"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [36, 37, 38, 39, 44, 45]}]
+  difficulty: 2
+
+- id: emf:bernstein-korteweg-laws-2017/02
+  type: explain
+  prompt: |
+    For Faraday Bicycles, email 1 (team + investors) had a 17% click rate, email 2 (team only) 16%, and email 3 (investors only) 15%. Which comparison gives the effect of showing team information, how large is it, and why is it causal?
+  answer: |
+    Compare email 1 with email 3: both show investors, only email 1 adds team, so the team effect is 17% − 15% = **2 percentage points**. It is causal because it is the same startup and which information appears was randomly assigned, so nothing else differs between the two groups of recipients.
+  rubric:
+    - "Compares team+investors with investors only"
+    - "Effect = 2 percentage points"
+    - "Same startup and random assignment: only the information differs"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [41]}]
+  difficulty: 1

@@ -1,0 +1,25 @@
+- id: bf:ben-david-graham-harvey-2013/01
+  type: exam_q
+  origin: "Mock exam (exams/mock_exam.pdf p1), Q3, 9 of 40 points"
+  minutes: 13
+  prompt: |
+    **Question 3. CFO overconfidence.**
+    a) What are the main findings of Ben-David et al. (2013) about CFO overconfidence? (3 points)
+    b) Describe and critically evaluate their empirical setup. Why focus on CFOs? Why use surveys? (4 points)
+    c) How does CFO overconfidence relate to leverage? Why? (2 points)
+  answer: |
+    *Unofficial model answer (no official solutions were provided). The "why CFOs" and "why surveys" points are reasoned from the setup; the slides do not state them in these words.*
+
+    **a)** CFOs are severely miscalibrated (overprecise): realised S&P 500 returns fall inside their 80% confidence intervals only about 36% of the time, and their intervals average 14.5 points against a historical 10th-90th spread of 42.2. Miscalibration is worst when uncertainty is high (only 23% hits in high-VIX quarters) and smaller at long horizons. CFOs who are miscalibrated about the market are also miscalibrated about their own projects' returns, and their firms invest more (long-term miscalibration) and use more debt (short-term miscalibration).
+
+    **b)** Setup: about 13,300 quarterly survey forecasts (2001-2011) of next-year and 10-year S&P 500 returns, each a point estimate plus an 80% interval; the interval width divided by 2.65 gives imputed volatility, standardised within each survey date. Why CFOs: they make or shape financial policy (investment forecasts, capital structure), so their beliefs can be linked to firm decisions. Why surveys: they measure beliefs directly, and asking for both a central forecast and an interval separates optimism (the mean) from miscalibration (the variance), which indirect proxies cannot do. Critique: firms with high investment and leverage may select overprecise CFOs; the new-CFO test (investment rises after a miscalibrated CFO arrives, 0.724*) suggests causality, but the paper itself says it cannot conclude the relation is causal. Survey respondents may self-select, the normality assumption is a convention, and the standardised measure only ranks CFOs against each other.
+
+    **c)** Short-term miscalibration is associated with higher leverage (coefficient 1.324***). A CFO who underestimates short-run volatility underestimates the risk of financial distress, so debt looks safer and cheaper than it is, and the firm borrows more.
+  rubric:
+    - "a) Only about 36% of outcomes inside 80% intervals: overprecision, worse when VIX is high"
+    - "a) Market miscalibration goes with own-project miscalibration, more investment and more leverage"
+    - "b) Survey of point forecast plus 80% interval; imputed volatility; separates optimism from miscalibration"
+    - "b) Critique: selection of CFOs by firms, new-CFO test only suggestive (paper: not causal); self-selection"
+    - "c) Underestimating volatility underestimates distress risk, so debt looks safer and leverage is higher"
+  sources: [{file: "exams/mock_exam.pdf", pages: [1]}, {file: "slides/ABF 3 - CEO Overconfidence.pdf", pages: [17, 18, 19, 20, 24, 26, 27]}, {file: "readings/S3-1 Ben-David, Graham & Harvey (2013) - Managerial miscalibration.pdf", pages: [3, 4, 5, 7, 30]}]
+  difficulty: 3

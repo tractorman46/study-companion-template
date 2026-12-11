@@ -1,0 +1,33 @@
+- id: emf:counterfactual/01
+  type: recall
+  prompt: "What is the counterfactual, and why is it called the fundamental problem of causal inference?"
+  answer: |
+    The counterfactual is the outcome a unit would have had under the choice it did not make (e.g. Person A's stock ownership had A not received financial education). For each person we observe only one of the two outcomes, so the individual causal effect, the difference between them, can never be observed directly.
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [25]}]
+  difficulty: 1
+
+- id: emf:counterfactual/02
+  type: explain
+  prompt: |
+    *Fictional scenario.* Members of a pension fund who use its savings app save EUR 900 more per year than members who do not. The manager says the app raises savings by EUR 900. Explain what is missing from this claim using the idea of the counterfactual.
+  answer: |
+    The causal effect is users' savings with the app minus the same users' savings without it. The second is the counterfactual and is never observed. Non-users stand in for it, but users chose the app and may be keener savers anyway, so EUR 900 mixes the app's effect with pre-existing differences. It equals the causal effect only if users would have saved the same as non-users without the app.
+  rubric:
+    - "Defines the effect as the same people's outcome with vs without the app"
+    - "States that the without-app outcome for users (counterfactual) is unobserved"
+    - "Non-users are a stand-in that may differ (self-selection, e.g. keener savers)"
+    - "EUR 900 equals the effect only if the groups would have saved equally without the app"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [25]}]
+  difficulty: 2
+
+- id: emf:counterfactual/03
+  type: perturb
+  prompt: "A researcher comparing course-takers with non-takers collects ten times more observations. Does this solve the missing-counterfactual problem? Why or why not?"
+  answer: |
+    No. Each person still shows only one outcome, so the missing outcome stays missing. A bigger sample makes the gap between the two groups more precise, but if the groups differ for other reasons (e.g. wealth) the gap is precisely wrong. Only a better comparison group, not more data, fixes it.
+  rubric:
+    - "No: each person still reveals only one outcome"
+    - "More data gives more precision, not a better comparison"
+    - "If the groups differ for other reasons, the bias remains"
+  sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [25]}]
+  difficulty: 2

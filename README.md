@@ -4,6 +4,8 @@ A local study app that turns your course PDFs (slides, readings, past exams) int
 
 This repository is an **empty shell**: the app is fully built, but it has no courses. You add your own.
 
+**Included courses (ESE MSc Financial Economics):** `behavioural` (Advanced Behavioural Finance, FEM11076) and `empirical` (Empirical Methods in Finance) come with their concept graph, lessons, practice questions and glossary. Their source PDFs (slides, readings, exams) are **not** included, for copyright reasons. Get them from Canvas and put them in `courses/<id>/sources/` using the exact file names listed in `courses/<id>/sources_index.yaml` (subfolders `slides/`, `readings/`, `exams/`, `admin/`). The app works without them; only the "open source page" links stay empty, and the validator shows a warning until they are there.
+
 > **Keep your copy private.** Your copy will hold your course PDFs and study history. Create it with **"Use this template" → Private** (step 5 below), not with "Fork": a fork of a public repository is public.
 
 ---

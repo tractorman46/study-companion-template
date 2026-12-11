@@ -1,0 +1,97 @@
+# Symbols as the lecture slides use them (LaTeX, no dollar signs).
+- symbol: 'P, V'
+  meaning: market price and fundamental value of a security; mispricing when P \neq V
+  first: {file: "slides/ABF 2 - Corporate Finance - M&A.pdf", page: 5}
+- symbol: 's_0'
+  meaning: stub value as fraction of parent price, s_0 = (P^P_0 - x P^S_0)/P^P_0
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 17}
+- symbol: 'S_0'
+  meaning: stub value in dollars per parent share, S_0 = P^P_0 - x P^S_0
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 17}
+  note: "Clash: p23 uses S_0 for the current stock price in put-call parity."
+- symbol: 'P^P_0, P^S_0'
+  meaning: current share price of the parent (P) and of the subsidiary (S)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 17}
+- symbol: 'x'
+  meaning: conversion ratio, subsidiary shares per parent share (1.525 for 3Com/Palm)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 17}
+- symbol: 'c, p, K, r, T'
+  meaning: call price, put price, strike, risk-free rate, time to maturity (put-call parity c + Ke^{-rT} = p + S_0)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 23}
+- symbol: 'P_t, E_{t+i}, r_{t+i}, g_{t+i}'
+  meaning: price, future earnings, discount rate and earnings growth in the present-value P/E decomposition
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 32}
+- symbol: 'u(\cdot)'
+  meaning: utility function (expected utility theory)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 37}
+- symbol: 'EU'
+  meaning: expected utility, EU = \sum_i p_i u(x_i)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 38}
+- symbol: 'W, w'
+  meaning: initial wealth (asset position)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 38}
+- symbol: 'x_i, p_i'
+  meaning: outcome i of a gamble and its probability
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 37}
+- symbol: '\nu(x)'
+  meaning: prospect theory value function, x^\alpha for gains, -\lambda(-x)^\beta for losses
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 47}
+- symbol: '\alpha, \beta'
+  meaning: curvature of the value function over gains and losses (typical estimate 0.88)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 47}
+  note: "\\alpha also means abnormal return ('alpha') on p11 and p20; \\beta is also Malmendier-Nagel's regression coefficient (p65)."
+- symbol: '\lambda'
+  meaning: loss aversion coefficient (typical estimate 2.25)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 47}
+  note: "Clash: p64-69 use \\lambda for the Malmendier-Nagel weighting parameter."
+- symbol: '\pi(p)'
+  meaning: decision weighting function, p^\gamma/(p^\gamma + (1-p)^\gamma)^{1/\gamma}
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 49}
+  note: "The figure on p48 labels the axis w(P)."
+- symbol: '\gamma'
+  meaning: probability weighting parameter (typical estimate 0.64)
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 49}
+- symbol: 'A_{it}(\lambda)'
+  meaning: experienced return of household i at t, weighted average of past returns R_{t-k} with weights w_{it}(k,\lambda) \propto (age_{it}-k)^\lambda
+  first: {file: "slides/ABF 1 - Limits to Arbitrage and Behavioral Finance.pdf", page: 65}
+- symbol: 'M/B, m - b'
+  meaning: market-to-book ratio and its log (lower case = logs)
+  first: {file: "slides/ABF 2 - Corporate Finance - M&A.pdf", page: 24}
+- symbol: 'v(\theta_{it} \mid \alpha_{jt})'
+  meaning: fundamental value implied by firm i's accounting data \theta_{it} and contemporaneous sector-j multiples \alpha_{jt}; with long-run multiples \bar\alpha_j it gives long-run value
+  first: {file: "slides/ABF 2 - Corporate Finance - M&A.pdf", page: 24}
+- symbol: 'h(t), w(t)'
+  meaning: true hazard rates of merger completion and withdrawal at week t
+  first: {file: "slides/ABF 2 - Corporate Finance - M&A.pdf", page: 57}
+- symbol: '\hat h(t), \hat w(t)'
+  meaning: market beliefs about the hazard rates
+  first: {file: "slides/ABF 2 - Corporate Finance - M&A.pdf", page: 57}
+- symbol: 'P_C, P_0(t), \hat P(t)'
+  meaning: completion price, withdrawal price, current market price of the target
+  first: {file: "slides/ABF 2 - Corporate Finance - M&A.pdf", page: 57}
+- symbol: '\rho'
+  meaning: CEO relative risk aversion in the Hall-Murphy option-exercise calibration (CRRA)
+  first: {file: "slides/ABF 3 - CEO Overconfidence.pdf", page: 37}
+  note: "Slide p36 writes 'CEO risk aversion = 3' in words; p37 figure labels it rho."
+- symbol: '\hat\sigma_i'
+  meaning: imputed volatility of CFO i's forecast distribution, (x(0.90) - x(0.10))/Z with Z = 2.65 for an 80% interval
+  first: {file: "readings/S3-1 Ben-David, Graham & Harvey (2013) - Managerial miscalibration.pdf", page: 7}
+  note: "Slides (p22) say 'imputed volatilities' in words only; the formula is from the paper."
+- symbol: 'A, C, D, I, R(I)'
+  meaning: existing assets, cash flow, riskless debt capacity, investment and expected return to investment in the Malmendier-Tate model
+  first: {file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf", page: 5}
+- symbol: '\Delta'
+  meaning: overconfidence bias in Malmendier-Tate; the CEO perceives returns R(I)(1+\Delta); also the overconfidence dummy in their regression (5)
+  first: {file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf", page: 5}
+- symbol: 'I_{FB}, \hat I'
+  meaning: first-best investment, R'(I_{FB}) = 1, and the overconfident CEO's desired investment, R'(\hat I) = 1/(1+\Delta)
+  first: {file: "readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf", page: 5}
+- symbol: '\beta_{f,t}'
+  meaning: fund f's quarter-t sensitivity of buys (dollar buys of stock i scaled by TNA) to stock i's media coverage; averaged over four quarters it gives PROPENSITY_BUY_MEDIA (same for sells)
+  first: {file: "slides/ABF 6 - Institutional Investors.pdf", page: 38}
+- symbol: 'TNA_{f,t}'
+  meaning: total net assets of fund f at the end of quarter t
+  first: {file: "slides/ABF 6 - Institutional Investors.pdf", page: 38}
+- symbol: 'NDD_{i,j}'
+  meaning: normalized driving distance between the homes of managers i and j, DrivingDistance times max(household density i, j) / median household density; Neighbors = 1 if NDD <= 2.6
+  first: {file: "slides/ABF 6 - Institutional Investors.pdf", page: 53}

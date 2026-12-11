@@ -1,0 +1,16 @@
+- id: bf:sensoy-2009/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Self-designated benchmarks (Sensoy 2009). a) What is a mismatched benchmark and how is the corrected benchmark chosen? (2 points) b) How are SMB and HML constructed, and why does factor exposure let a fund beat a mismatched benchmark without skill? Give one critique of the method. (4 points) c) What does the different flow response to the mismatched and the corrected benchmark say about investors, and what does it say about the SEC rule? (2 points)
+  answer: |
+    **a)** A fund is mismatched if an alternative S&P or Russell size and value/growth index, chosen from its Morningstar style box, fits better than its self-designated benchmark; that index is the corrected benchmark. About 31.2% of 1,815 funds are mismatched, with an average R-squared gain of 0.12.
+    **b)** Fama-French sort stocks into six portfolios on size (median market cap) and book-to-market (30th and 70th percentiles). SMB is the average return of the three small portfolios minus that of the three big ones; HML is the average of the two value portfolios minus the two growth portfolios. Both are positive on average on the slides. A fund that loads more on small or value stocks than its benchmark earns SMB or HML on top of the benchmark return, so it beats the benchmark on average, a factor premium and not skill. Critique: the corrected benchmark is a Morningstar-style-box index chosen by the researcher, so a different yardstick could change which funds count as mismatched.
+    **c)** Against the corrected benchmark flows reward and punish, so some investors see through the mismatch. Against the mismatched benchmark flows only reward (at least 1.71 pp more flow per 1 pp above, no significant punishment below after controls), so other investors react to the benchmark shown, which fits bounded rationality and frame dependence. The SEC requires a passive index in the prospectus but lets funds choose it themselves, so the results point at that rule; the slides do not show that a fix would help.
+  rubric:
+    - "Defines a mismatched benchmark as one that fits worse than an S&P or Russell index chosen from the Morningstar style box (31.2% of 1,815 funds)"
+    - "Describes SMB as small minus big and HML as value minus growth from the six size and book-to-market portfolios"
+    - "Explains that loading on small or value stocks earns SMB or HML on top of the benchmark, so the fund beats it without skill"
+    - "Gives a critique such as the researcher-chosen style-box benchmark affecting which funds are mismatched"
+    - "Says flows reward and punish against the corrected benchmark but only reward against the mismatched one, so investors differ in sophistication, and the SEC leaves benchmark choice to funds"
+  sources: [{file: "slides/ABF 5 - Individual Investors.pdf", pages: [54, 57, 59, 60, 61, 62]}]
+  difficulty: 2

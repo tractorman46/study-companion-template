@@ -1,0 +1,124 @@
+id: behavioural
+prefix: bf
+code: FEM11076
+title: Advanced Behavioral Finance
+lecturer: Dr. Maurizio Montone
+status: active
+exam:
+  date: 2026-12-17
+  format: 'closed-book written exam: short open questions (L1 p5); material = slides + papers'
+  closed_book: true
+  formula_sheet: null
+  resit_date: null
+recordings: 'no'
+spine: Prices and corporate decisions deviate from rational benchmarks when some agents are biased and limits to arbitrage stop rational traders from correcting them.
+task_mix: {}
+signals:
+- id: bf-s01
+  source: Mock exam (exams/mock_exam.pdf p1)
+  text: 'Five three-part questions, 40 points, one per lecture topic and mostly paper-based: Q1 myopic loss aversion and the equity premium (Benartzi & Thaler 1995) incl. whether expected utility explains it; Q2 Rhodes-Kropf et al. (2005) misvaluation, three theories, M/B decomposition; Q3 Ben-David et al. (2013) findings, setup critique (why CFOs, why surveys), leverage; Q4 financial bubbles: definition and price patterns, how they arise and burst with old and recent examples, uncertainty that moderates them; Q5 Fang et al. (2014) media coverage, two hypotheses with evidence, buy/sell asymmetry. Pattern: (a) main finding or definition, (b) hypotheses or setup with evidence and critique, (c) a why-mechanism.'
+  weight: high
+readings:
+- ref: Barberis & Thaler (2003), A survey of behavioral finance, Handbook of the Economics of Finance 1(B)
+  scope: required background
+  status: required
+  lecture: null
+  file: readings/B1 Barberis & Thaler (2003) - A survey of behavioral finance [NBER WP 2002].pdf
+- ref: 'Baker & Wurgler (2013), Behavioral corporate finance: An updated survey, Handbook of the Economics of Finance 2(A)'
+  scope: required background
+  status: required
+  lecture: null
+  file: readings/B2 Baker & Wurgler (2013) - Behavioral corporate finance, an updated survey [author proof].pdf
+- ref: Lamont & Thaler (2003), Can the market add and subtract? Mispricing in tech stock carve-outs, JPE 111(2)
+  status: required
+  lecture: 1
+  file: readings/S1-2 Lamont & Thaler (2003) - Can the market add and subtract.pdf
+- ref: 'Malmendier & Nagel (2011), Depression babies: Do macroeconomic experiences affect risk taking?, QJE 126'
+  status: required
+  lecture: 1
+  file: readings/S1-3 Malmendier & Nagel (2011) - Depression babies.pdf
+- ref: 'Rhodes-Kropf, Robinson & Viswanathan (2005), Valuation waves and merger activity: The empirical evidence, JFE 77(3)'
+  status: required
+  lecture: 2
+  file: readings/S2-1 Rhodes-Kropf, Robinson & Viswanathan (2005) - Valuation waves and merger activity [accepted manuscript].pdf
+- ref: Baker, Pan & Wurgler (2012), The effect of reference point prices on mergers and acquisitions, JFE 106(1)
+  status: required
+  lecture: 2
+  file: readings/S2-2 Baker, Pan & Wurgler (2012) - Reference point prices and M&A.pdf
+- ref: 'Giglio & Shue (2014), No news is news: Do markets underreact to nothing?, RFS 27(12)'
+  status: required
+  lecture: 2
+  file: readings/S2-3 Giglio & Shue (2014) - No news is news.pdf
+- ref: Ben-David, Graham & Harvey (2013), Managerial miscalibration, QJE 128(4)
+  status: required
+  lecture: 3
+  file: readings/S3-1 Ben-David, Graham & Harvey (2013) - Managerial miscalibration.pdf
+- ref: Malmendier & Tate (2005), CEO overconfidence and corporate investment, JF 60(6)
+  status: required
+  lecture: 3
+  file: readings/S3-2 Malmendier & Tate (2005) - CEO overconfidence and corporate investment.pdf
+- ref: Hirshleifer, Low & Teoh (2012), Are overconfident CEOs better innovators?, JF 67(4)
+  status: required
+  lecture: 3
+  file: readings/S3-3 Hirshleifer, Low & Teoh (2012) - Are overconfident CEOs better innovators.pdf
+- ref: 'Hussam, Porter & Smith (2008), Thar she blows: Can bubbles be rekindled with experienced subjects?, AER 98(3)'
+  status: required
+  lecture: 4
+  file: readings/S4-1 Hussam, Porter & Smith (2008) - Thar she blows.pdf
+- ref: Griffin, Harris, Shu & Topaloglu (2011), Who drove and burst the tech bubble?, JF 66(4)
+  status: required
+  lecture: 4
+  file: readings/S4-2 Griffin, Harris, Shu & Topaloglu (2011) - Who drove and burst the tech bubble.pdf
+- ref: Cheng, Raina & Xiong (2014), Wall Street and the housing bubble, AER 104(9)
+  status: required
+  lecture: 4
+  file: readings/S4-3 Cheng, Raina & Xiong (2014) - Wall Street and the housing bubble.pdf
+- ref: 'Chang, Solomon & Westerfield (2016), Looking for someone to blame: Delegation, cognitive dissonance, and the disposition effect, JF 71(1)'
+  status: required
+  lecture: 5
+  file: readings/S5-1 Chang, Solomon & Westerfield (2016) - Looking for someone to blame.pdf
+- ref: Sensoy (2009), Performance evaluation and self-designated benchmark indexes in the mutual fund industry, JFE 92(1)
+  status: required
+  lecture: 5
+- ref: Goyal & Wahal (2008), The selection and termination of investment management firms by plan sponsors, JF 63(4)
+  status: required
+  lecture: 6
+  file: readings/S6-1 Goyal & Wahal (2008) - Selection and termination of investment management firms.pdf
+- ref: Fang, Peress & Zheng (2014), Does media coverage of stocks affect mutual funds' trading and performance?, RFS 27(12)
+  status: required
+  lecture: 6
+  file: readings/S6-2 Fang, Peress & Zheng (2014) - Does media coverage of stocks affect mutual funds.pdf
+- ref: 'Pool, Stoffman & Yonker (2015), The people in your neighborhood: Social interactions and mutual fund portfolios, JF 70(6)'
+  status: required
+  lecture: 6
+  file: readings/S6-3 Pool, Stoffman & Yonker (2015) - The people in your neighborhood.pdf
+- ref: 'Barnea, Cronqvist & Siegel (2010), Nature or nurture: What determines investor behavior?, JFE 98(3)'
+  status: required
+  lecture: 7
+- ref: Calvet, Campbell & Sodini (2009), Measuring the financial sophistication of households, AER 99(2)
+  status: required
+  lecture: 7
+  file: readings/S7-2 Calvet, Campbell & Sodini (2009) - Measuring the financial sophistication of households.pdf
+lectures:
+- n: 1
+  date: null
+  title: 'Introduction: limits to arbitrage and behavioral finance'
+- n: 2
+  date: null
+  title: 'Corporate finance: mergers and acquisitions'
+- n: 3
+  date: null
+  title: 'Corporate finance: CEO overconfidence'
+- n: 4
+  date: null
+  title: 'Investments: financial bubbles'
+- n: 5
+  date: null
+  title: 'Investments: individual investors'
+- n: 6
+  date: null
+  title: 'Investments: institutional investors'
+- n: 7
+  date: null
+  title: 'Investments: genetics v. financial literacy'
+difficulty_estimate: null

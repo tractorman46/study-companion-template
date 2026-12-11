@@ -1,0 +1,16 @@
+- id: bf:griffin-et-al-2011/01
+  type: paper
+  prompt: |
+    **Mock-style question (written for this app, not from a real exam).** Institutions and the tech bubble (Griffin, Harris, Shu and Topaloglu 2011). a) Which three views of a bubble does the paper set against each other, and which one do the findings support? (2 points) b) What evidence shows that institutional buying was a choice and not a reaction to news or a mechanical fund rule? Give one critique of the evidence. (4 points) c) Why does the finding weaken a premise of the efficient market hypothesis, and who within the institutions was most aggressive? (2 points)
+  answer: |
+    **a)** (1) Rational markets in which arbitrageurs correct mispricing; (2) arbitrage held back by frictions such as short-sales constraints and noise trader risk; (3) rational speculators who ride the bubble expecting momentum traders to buy at higher prices, with the bubble bursting only when enough of them sell together (a coordination failure). The findings fit the third view.
+    **b)** Mechanical purchases by index or sector funds are only 3.6% of tech purchases, so most institutional buying was discretionary. Before the peak institutions bought a much larger fraction of tech than of non-tech stocks. Institutional trades move with returns on news days and on no-news days, so they were not just reacting faster to fundamentals. Excluding tech funds and hedge funds, institutions still made 56.3% of active purchases (63.6% in total). Critique: the paper compares groups, so it cannot show that institutional demand caused the price rise, and fund flows blur the line between individuals and institutions (the 19.4% and 17.0% split).
+    **c)** If sophisticated investors do not always trade against mispricing, the premise that professionals correct overpricing fails. The press blamed individuals, but institutions did most of the net buying and sold from mid-March 2000 while individuals kept buying. Hedge funds were by far the most aggressive, but independent advisors and mutual funds (net of flows) invested the most capital.
+  rubric:
+    - "Names the three views: rational markets, arbitrage limited by frictions, and rational speculators riding the bubble with a coordination failure at the burst"
+    - "States that the evidence supports rational speculators who ride the bubble"
+    - "Gives evidence of discretion: mechanical index or sector purchases only 3.6%, larger share of tech than non-tech, pattern persists on no-news days"
+    - "Gives a critique: group comparison cannot show causation, or classification of fund flows and heterogeneity of institutions"
+    - "Explains that professionals not trading against mispricing weakens the efficient market premise, and notes hedge funds were most aggressive while advisors and mutual funds invested the most capital"
+  sources: [{file: "slides/ABF 4 - Financial Bubbles.pdf", pages: [37, 42, 48, 49, 50]}, {file: "readings/S4-2 Griffin, Harris, Shu & Topaloglu (2011) - Who drove and burst the tech bubble.pdf", pages: [1, 2, 3, 4]}]
+  difficulty: 2

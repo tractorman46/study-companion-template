@@ -1,0 +1,432 @@
+concepts:
+  # --- Lecture 1: introduction, causality in finance, RCTs (Lecture_Empirical_Methods_in_Finance_1.pdf) ---
+
+  - id: emf:correlation-vs-causation
+    title: "Why a correlation is not a causal effect: omitted variables and reverse causality"
+    kind: mechanism
+    prereqs: [shared:covariance-correlation]
+    exam_weight: 3
+    weight_reason: "The question every later method (event study, IV, DiD, RDD) answers; foundational for at least 3 downstream concepts. Syllabus p1: course focuses on causal inference."
+    lecture: 1
+    sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [19, 20, 21, 22, 23, 24]}]
+    est_minutes: 12
+    task_types: [explain, perturb, novel_paper]
+
+  - id: emf:counterfactual
+    title: "The missing counterfactual: the fundamental problem of causal inference"
+    kind: definition
+    prereqs: [emf:correlation-vs-causation]
+    exam_weight: 3
+    weight_reason: "Defines what every design in the course tries to estimate (what would have happened without treatment); foundational for all later methods."
+    lecture: 1
+    sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [25]}]
+    est_minutes: 12
+    task_types: [explain, recall]
+
+  - id: emf:random-assignment
+    title: "Random assignment and exogenous variation: why a coin flip identifies a causal effect"
+    kind: mechanism
+    prereqs: [emf:counterfactual, shared:expected-value]
+    exam_weight: 3
+    weight_reason: "'We always need random, so-called exogenous, variation' (p28); every later method is a way to find it. Foundational for 3+ downstream concepts."
+    lecture: 1
+    sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [26, 27, 28, 29]}]
+    est_minutes: 12
+    task_types: [explain, perturb, calc]
+
+  - id: emf:rct
+    title: "Randomized controlled trials and field experiments: design and analysis"
+    kind: method
+    prereqs: [emf:random-assignment]
+    exam_weight: 2
+    weight_reason: "Covered in lecture 1 as the gold standard (p31-35, 46); no explicit exam signal yet."
+    lecture: 1
+    sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [31, 32, 33, 34, 35, 46]}]
+    est_minutes: 5
+    task_types: [explain, novel_paper]
+
+  - id: emf:bernstein-korteweg-laws-2017
+    title: "Bernstein, Korteweg & Laws (2017): what attracts early-stage investors (AngelList field experiment)"
+    kind: paper
+    prereqs: [emf:rct]
+    exam_weight: 2
+    weight_reason: "The published paper applied in lecture 1 (p36-45); each lecture ends with such an application (p7). Paper itself is background reading, not uploaded."
+    lecture: 1
+    sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45]}]
+    est_minutes: 5
+    task_types: [paper, explain]
+
+  - id: emf:experiments-in-practice
+    title: "Experiments in practice: A/B tests in firms and do-it-yourself thesis experiments"
+    kind: method
+    prereqs: [emf:rct]
+    exam_weight: 1
+    weight_reason: "Motivational closing slides (p47-50); unlikely to be examined beyond recognising the design."
+    lecture: 1
+    sources: [{file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf, pages: [47, 48, 49, 50]}]
+    est_minutes: 2
+    task_types: [explain]
+
+  # --- Lecture 2: basics in applied econometrics (slides 2-2) ---
+
+  - id: emf:distributions-summary-stats
+    title: "Variables and distributions: variable types, percentiles, mean vs median, variance, outliers and winsorizing"
+    kind: definition
+    prereqs: [shared:variance]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q1 MC asks which statistic is least affected by extreme values (the median; exam_final p1); L2 p13 stresses outliers in return data."
+    lecture: 2
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf", pages: "2-15"}
+      - {file: "exams/exam_final.pdf", pages: [1]}
+    est_minutes: 12
+    task_types: [recall, calc, explain]
+
+  - id: emf:hypothesis-testing-z
+    title: "Hypothesis testing with the z-test: null hypothesis, standard error, p-value and confidence interval"
+    kind: method
+    prereqs: [emf:distributions-summary-stats, shared:normal-distribution]
+    exam_weight: 3
+    weight_reason: "Foundational: the same z-test is used for regression coefficients (L2 p43), abnormal returns (lecture 3) and every later design; power and OLS inference build on it (3+ downstream)."
+    lecture: 2
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf", pages: "16-23, 43"}
+    est_minutes: 12
+    task_types: [calc, explain]
+
+  - id: emf:power-sample-size
+    title: "Sample size, precision and errors: Type I and Type II errors, power, and why a bigger biased sample does not help"
+    kind: mechanism
+    prereqs: [emf:hypothesis-testing-z]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q1 MC asks why a larger sample makes tests more powerful (lower standard errors; exam_final p1); L2 p24-26."
+    lecture: 2
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf", pages: "24-26"}
+      - {file: "exams/exam_final.pdf", pages: [1]}
+    est_minutes: 12
+    task_types: [explain, perturb, calc]
+
+  - id: emf:ols-interpretation
+    title: "Reading an OLS regression: conditional means, slopes holding others constant, dummies, reference groups, and statistical vs economic significance"
+    kind: method
+    prereqs: [emf:hypothesis-testing-z, shared:ols-regression]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q1 MC asks what the coefficient on a continuous regressor means (exam_final p1-2); foundational for logs, fixed effects, standard errors and every later regression design."
+    lecture: 2
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf", pages: "32-45"}
+      - {file: "exams/exam_final.pdf", pages: [1, 2]}
+    est_minutes: 12
+    task_types: [explain, calc]
+
+  - id: emf:log-standardized-specs
+    title: "Logs and standardized variables: level-log, log-level and log-log coefficients, and effects per standard deviation"
+    kind: calculation
+    prereqs: [emf:ols-interpretation]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q1 MC asks for the log-log coefficient that gives a 0.5% response to a 1% change (exam_final p2); L2 p38-39, 46-47."
+    lecture: 2
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf", pages: "38, 39, 46, 47"}
+      - {file: "exams/exam_final.pdf", pages: [2]}
+    est_minutes: 12
+    task_types: [calc, explain]
+
+  - id: emf:panel-data-fixed-effects
+    title: "Data structures and fixed effects: cross-section, time series and panel data; unit and time fixed effects as within comparisons"
+    kind: method
+    prereqs: [emf:ols-interpretation, emf:counterfactual]
+    exam_weight: 3
+    weight_reason: "Two of last year's six Q1 MCs: which dataset is panel data, and the purpose of unit fixed effects (exam_final p1-2); foundational for DiD and TWFE (lecture 5)."
+    lecture: 2
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf", pages: "29-31, 48-50"}
+      - {file: "exams/exam_final.pdf", pages: [1, 2]}
+    est_minutes: 12
+    task_types: [explain, recall]
+
+  - id: emf:standard-errors-clustering
+    title: "Robust and clustered standard errors: cluster at the level of the variation"
+    kind: method
+    prereqs: [emf:panel-data-fixed-effects]
+    exam_weight: 2
+    weight_reason: "L2 p51 rule (always robust; cluster at the level of the source of variation), reused in the DiD assignment; appears in last year's exam only as an MC distractor."
+    lecture: 2
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf", pages: [51]}
+    est_minutes: 5
+    task_types: [explain, recall]
+
+  # --- Lecture 3: finance event studies (slides 3 and The Effect ch.17) ---
+
+  - id: emf:event-study-logic
+    title: "The event-study idea: predict the counterfactual from before the event"
+    kind: mechanism
+    prereqs: [emf:counterfactual, emf:correlation-vs-causation]
+    exam_weight: 3
+    weight_reason: "Assignment 1 is a finance event study with this chapter as its reading; L1 p16: the exam is linked closely to the assignments. Foundational for the other lecture 3 concepts."
+    lecture: 3
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_3-2.pdf", pages: "3-10"}
+      - {file: "readings/W3 Huntington-Klein - The Effect, Ch17 Event Studies.pdf", pages: "1-7"}
+    est_minutes: 12
+    task_types: [explain, perturb, novel_paper]
+
+  - id: emf:normal-return-models
+    title: "Normal-return models: means-adjusted, market-adjusted and market model"
+    kind: model
+    prereqs: [emf:event-study-logic, shared:ols-regression, emf:ols-interpretation]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q2.2 asks market model vs market-adjusted model; The core implementation choice in Assignment 1 (exam linked to assignments, L1 p16); every abnormal return depends on it."
+    lecture: 3
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_3-2.pdf", pages: "11, 21-25, 36-37"}
+      - {file: "readings/W3 Huntington-Klein - The Effect, Ch17 Event Studies.pdf", pages: "7, 9-12, 14-15"}
+    est_minutes: 12
+    task_types: [explain, calc, perturb]
+
+  - id: emf:event-study-ar-significance
+    title: "Abnormal returns in practice: estimation and observation periods, cumulating and testing"
+    kind: calculation
+    prereqs: [emf:normal-return-models, shared:abnormal-returns, emf:hypothesis-testing-z]
+    exam_weight: 3
+    weight_reason: "What Assignment 1 reports (CARs with N and t-statistics, slides p45); last year's exam Q2.4 asks how to choose the event window (turnover, p18-19); a no-calculator exam can ask simple AR, CAR and t computations."
+    lecture: 3
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_3-2.pdf", pages: "12-20, 26-29"}
+      - {file: "readings/W3 Huntington-Klein - The Effect, Ch17 Event Studies.pdf", pages: "11, 13-17"}
+    est_minutes: 12
+    task_types: [calc, explain]
+
+  - id: emf:event-study-regression
+    title: "Event studies as regressions: segmented trends and event-time dummies"
+    kind: method
+    prereqs: [emf:event-study-logic, shared:ols-regression]
+    exam_weight: 1
+    weight_reason: "Only in the recommended chapter (pp.17-26); the lecture 3 slides and last year's exam do not use segmented regressions. Kept as background for the event-time dummies of lecture 5."
+    lecture: 3
+    sources: [{file: "readings/W3 Huntington-Klein - The Effect, Ch17 Event Studies.pdf", pages: "17-26"}]
+    est_minutes: 5
+    task_types: [explain, perturb]
+
+  - id: emf:event-study-pitfalls
+    title: "Event-study pitfalls and long horizons: anticipation, confounding events, BHAR and calendar-time portfolios"
+    kind: mechanism
+    prereqs: [emf:normal-return-models, emf:event-study-regression]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q2.5 asks for two long-horizon approaches (BHAR, calendar-time regressions, slides p32); the critique side of the design ('design and critique empirical studies', L1 p4)."
+    lecture: 3
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_3-2.pdf", pages: "9, 17, 31-33"}
+      - {file: "readings/W3 Huntington-Klein - The Effect, Ch17 Event Studies.pdf", pages: "7, 15-16, 25-26, 30-31"}
+    est_minutes: 12
+    task_types: [explain, novel_paper]
+
+  - id: emf:car-cross-section
+    title: "Cross-sectional CAR regressions and exposure sorts (ChatGPT and firm values)"
+    kind: method
+    prereqs: [emf:event-study-ar-significance, shared:ols-regression]
+    exam_weight: 2
+    weight_reason: "Last year's exam Q2.3 (3 points) asks why one runs a cross-sectional regression on CARs; the lecture's application paper (Eisfeldt et al. 2023, p38-41) compares high- and low-exposure firms around one event."
+    lecture: 3
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_3-2.pdf", pages: "34-35, 38-41"}
+    est_minutes: 5
+    task_types: [explain, novel_paper]
+
+  # --- Lecture 4: instrumental variables (slides 4-1; readings The Effect ch.19, The Remix ch.7) ---
+
+  - id: emf:iv-idea
+    title: "Instrumental variables: using only the as-good-as-random part of the variation"
+    kind: mechanism
+    prereqs: [emf:random-assignment, emf:correlation-vs-causation]
+    exam_weight: 3
+    weight_reason: "Assignment 2 is an IV study with these chapters as readings (exam linked to assignments, L1 p16); IV is one of the three core designs in the course objective (L1 p4)."
+    lecture: 4
+    sources: [{file: "slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf", pages: "4-11"}, {file: "readings/W4 Huntington-Klein - The Effect, Ch19 Instrumental Variables.pdf", pages: "1-5"}, {file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf", pages: "1-8"}]
+    est_minutes: 12
+    task_types: [explain, perturb]
+
+  - id: emf:iv-relevance-exclusion
+    title: "What makes a good instrument: random allocation, relevance and the exclusion restriction"
+    kind: definition
+    prereqs: [emf:iv-idea, shared:covariance-correlation]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q2.1 and Q4.1 ask for the central IV assumption and whether the exclusion restriction holds; Judging an instrument is the central critique skill for IV papers and Assignment 2; foundational for the rest of lecture 4."
+    lecture: 4
+    sources: [{file: "slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf", pages: "10, 12-13, 17-19"}, {file: "readings/W4 Huntington-Klein - The Effect, Ch19 Instrumental Variables.pdf", pages: "7-12, 30-32"}, {file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf", pages: "4-7, 12-13, 18-22, 33-35"}]
+    est_minutes: 12
+    task_types: [explain, novel_paper, perturb]
+
+  - id: emf:iv-2sls
+    title: "Estimating IV: the Wald ratio and two-stage least squares"
+    kind: method
+    prereqs: [emf:iv-relevance-exclusion, shared:ols-regression]
+    exam_weight: 3
+    weight_reason: "How Assignment 2 is implemented and reported (first stage, second stage); simple ratio computations suit a no-calculator exam."
+    lecture: 4
+    sources: [{file: "slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf", pages: "11, 13-14, 25"}, {file: "readings/W4 Huntington-Klein - The Effect, Ch19 Instrumental Variables.pdf", pages: "15-16, 18-21"}, {file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf", pages: "8-17"}]
+    est_minutes: 12
+    task_types: [calc, explain]
+
+  - id: emf:iv-weak-instruments
+    title: "Weak instruments: why a weak first stage biases IV and how the first-stage F detects it"
+    kind: mechanism
+    prereqs: [emf:iv-2sls]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q4.5 (10 pts) asks for statistical and economic relevance of a first stage (F = 284); lecture 4 slides p13-16 (F > 10 vs F > 100); standard diagnostic in both chapters (Effect pp.27-29, Remix pp.17-28)."
+    lecture: 4
+    sources: [{file: "slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf", pages: "13-16, 19"}, {file: "readings/W4 Huntington-Klein - The Effect, Ch19 Instrumental Variables.pdf", pages: "7, 27-29"}, {file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf", pages: "17-28"}]
+    est_minutes: 12
+    task_types: [explain, perturb]
+
+  - id: emf:iv-late-compliers
+    title: "Whose effect does IV measure? LATE, compliers and monotonicity"
+    kind: model
+    prereqs: [emf:iv-2sls, emf:rct]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q4.2-4.3 (10 of 103 pts) ask about compliers and LATE vs OLS; Interpretation of every IV estimate (Effect pp.23-27, Remix pp.28-44); intuition-level only, as the course skips derivations."
+    lecture: 4
+    sources: [{file: "slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf", pages: "21-25"}, {file: "readings/W4 Huntington-Klein - The Effect, Ch19 Instrumental Variables.pdf", pages: "12-13, 23-27"}, {file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf", pages: "28-44"}]
+    est_minutes: 12
+    task_types: [explain, calc]
+
+  - id: emf:iv-designs
+    title: "IV designs in practice: judge-leniency and shift-share instruments"
+    kind: method
+    prereqs: [emf:iv-relevance-exclusion, emf:iv-late-compliers]
+    exam_weight: 1
+    weight_reason: "Lecture 4 names the examiner (judge IV) design (slides p29-30) and Assignment 2 builds one; shift-share only in the optional depth of Remix ch.7 (pp.44-57); the paper lesson carries the exam-relevant detail."
+    lecture: 4
+    sources: [{file: "slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf", pages: "29-30"}, {file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf", pages: "44-57"}]
+    est_minutes: 2
+    task_types: [explain]
+
+  - id: emf:farre-mensa-2020
+    title: "Farre-Mensa, Hegde & Ljungqvist (2020): what is a patent worth? An examiner-leniency IV"
+    kind: paper
+    prereqs: [emf:iv-designs, emf:iv-weak-instruments]
+    exam_weight: 2
+    weight_reason: "The lecture-4 application (p26-34); Assignment 2 builds the same examiner instrument (emf-s02); no explicit exam question."
+    lecture: 4
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf", pages: "26-34, 37-39"}
+    est_minutes: 5
+    task_types: [paper, explain]
+
+  # --- Lecture 5: difference-in-differences (slides 5-2) ---
+
+  - id: emf:did-2x2
+    title: "The classic 2x2 difference-in-differences: table, graph and regression"
+    kind: model
+    prereqs: [emf:counterfactual, shared:ols-regression, emf:panel-data-fixed-effects, emf:standard-errors-clustering]
+    exam_weight: 3
+    weight_reason: "Assignment 3 is a DiD (emf-s02, L5 p34-35); last year's exam Q5 and Q4.4 use DiD; foundational for the rest of lecture 5."
+    lecture: 5
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_5-2.pdf", pages: "4-10"}
+      - {file: "readings/W5 Cunningham - The Remix, Ch9 Difference-in-Differences Fundamentals.pdf", pages: "5-13"}
+    est_minutes: 12
+    task_types: [calc, explain, perturb]
+
+  - id: emf:did-parallel-trends
+    title: "DiD assumptions: parallel trends, no anticipation, no spillovers, and careful controls"
+    kind: mechanism
+    prereqs: [emf:did-2x2]
+    exam_weight: 3
+    weight_reason: "The identifying assumption of every DiD; last year's exam Q4.4 asks for the main assumption of the alternative design; Assignment 3 focus on control-group choice (L5 p35, emf-s02)."
+    lecture: 5
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_5-2.pdf", pages: "11, 22-25"}
+      - {file: "readings/W5 Huntington-Klein - The Effect, Ch18 Difference-in-Differences.pdf", pages: "9-14, 19-22"}
+    est_minutes: 12
+    task_types: [explain, perturb, novel_paper]
+
+  - id: emf:staggered-did-event-time
+    title: "Staggered DiD: event time, never-treated controls and stacked DiD"
+    kind: method
+    prereqs: [emf:did-parallel-trends, emf:event-study-regression]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q5.2 asks how to estimate a dynamic effect and who is treated and control; the most common setting (L5 p12)."
+    lecture: 5
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_5-2.pdf", pages: "12-19"}
+      - {file: "readings/W5 Huntington-Klein - The Effect, Ch18 Difference-in-Differences.pdf", pages: "23-26, 31-34"}
+    est_minutes: 12
+    task_types: [explain, calc, perturb]
+
+  - id: emf:twfe-problems
+    title: "Two-way fixed effects and its problem with already-treated controls"
+    kind: method
+    prereqs: [emf:staggered-did-event-time]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q5.1 and Q5.3 ask for a TWFE equation and for clean comparison units for the last-treated unit (L5 p26-27)."
+    lecture: 5
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_5-2.pdf", pages: "26-27"}
+      - {file: "readings/W5 Cunningham - The Remix, Ch9 Difference-in-Differences Fundamentals.pdf", pages: "14-27"}
+    est_minutes: 12
+    task_types: [explain, perturb]
+
+  - id: emf:chang-ljungqvist-tseng-2023
+    title: "Chang, Ljungqvist & Tseng (2023): did EDGAR crowd out analysts? A stacked DiD"
+    kind: paper
+    prereqs: [emf:staggered-did-event-time]
+    exam_weight: 2
+    weight_reason: "The lecture-5 application (p28-33); each lecture ends with such a paper; no explicit signal."
+    lecture: 5
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_5-2.pdf", pages: "28-33"}
+    est_minutes: 5
+    task_types: [paper, explain]
+
+  # --- Lecture 6: regression discontinuity (slides 6) ---
+
+  - id: emf:rdd-design
+    title: "Regression discontinuity: a cutoff in a running variable as a source of as-good-as-random variation"
+    kind: method
+    prereqs: [emf:random-assignment, emf:correlation-vs-causation]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q3 (21 of 103 pts) is an RDD question and Q4.6 (10 pts) a quota discontinuity; foundational for the rest of lecture 6."
+    lecture: 6
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_6.pdf", pages: "2-14, 35, 41-45"}
+    est_minutes: 12
+    task_types: [explain, novel_paper]
+
+  - id: emf:rdd-validity
+    title: "Is the RDD valid? No manipulation (density test) and continuity of covariates"
+    kind: method
+    prereqs: [emf:rdd-design]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q3.4 (10 pts) asks for two validity checks with pictures and the bias they reveal (L6 p15-25)."
+    lecture: 6
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_6.pdf", pages: "15-25"}
+    est_minutes: 12
+    task_types: [explain, perturb, novel_paper]
+
+  - id: emf:rdd-estimation
+    title: "Estimating an RDD: binned scatterplot, the regression, bandwidth, bins and functional form"
+    kind: method
+    prereqs: [emf:rdd-design, shared:ols-regression]
+    exam_weight: 3
+    weight_reason: "Last year's exam Q3.2-3.3 (7 pts) ask for the causal effect from a binned scatterplot and the RDD regression with its Greek letters (L6 p26-34)."
+    lecture: 6
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_6.pdf", pages: "26-28, 30-34, 43"}
+    est_minutes: 12
+    task_types: [explain, calc, perturb]
+
+  - id: emf:fuzzy-rdd
+    title: "Sharp vs fuzzy RDD: the cutoff as an instrument"
+    kind: method
+    prereqs: [emf:rdd-estimation, emf:iv-late-compliers]
+    exam_weight: 2
+    weight_reason: "Lecture 6 links RDD to IV (p36-40); last year's exam Q4.6 asks how a quota discontinuity can be used causally."
+    lecture: 6
+    sources:
+      - {file: "slides/Lecture_Empirical_Methods_in_Finance_6.pdf", pages: "36-40"}
+    est_minutes: 5
+    task_types: [explain, calc]

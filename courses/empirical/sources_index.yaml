@@ -1,0 +1,249 @@
+- file: admin/syllabus_2026.pdf
+  type: admin
+  title: "Syllabus Fall 2026"
+  sha256: 6616c57c27d67eb1040e6a3da0ff685b567d4d3ca59af5af7f83e351fad04f9c
+  page_count: 3
+  pages:
+    "1": Instructor, course description and objectives, recommended literature (Cunningham, Huntington-Klein, Angrist-Pischke), schedule weeks 1-7, exam 14 Dec
+    "2": Assessment (assignments 40%, exam 60%, no minimum), exam format (2h, closed book, no calculators, MC + free-form; last year's exam in week 5), assignment rules and 2-page template, Assignment 1 (event study, The Effect ch.17)
+    "3": Assignment 2 (IV, The Effect ch.19, Remix ch.7), Assignment 3 (DiD, The Effect ch.18, Remix ch.9)
+
+- file: slides/Lecture_Empirical_Methods_in_Finance_1.pdf
+  type: slides
+  title: "Lecture 1: Introduction, causality in finance, RCTs"
+  lecture: 1
+  sha256: 490005092a0594bfcd89d8f600b171c4e22e15ccdcc4642e6d64523e28b15704
+  page_count: 51
+  pages:
+    1-3: Title, seminar announcement, agenda
+    4-11: Course overview, schedule, assignments (format, timeline), grading
+    12-17: AI policy; AI-and-learning evidence (homework up, exam scores down); exam linked to assignments; expected assignment grade figure
+    "18": Optional literature
+    19-22: Causal questions in finance; correlation (financial literacy vs stock participation scatter); omitted variable bias and reverse causality
+    23-24: Sailing analogy - no correlation can still mean causation
+    25-26: Missing counterfactual; random allocation of financial education as the solution
+    27-29: Random (exogenous) variation is needed; answers only on average
+    "30": Break
+    31-34: RCTs as gold standard; COVID-19 vaccine trial example and figure; statistics tip cartoon
+    35: RCTs/field experiments rare in finance
+    36-45: Bernstein, Korteweg & Laws (2017) AngelList field experiment - motivation, RQ, design, randomized categories, Faraday example, data, summary stats, results (team +2.2 pp), interpretation
+    46-48: Field experiments in practice (check randomisation then compare means; A/B tests in firms)
+    49-50: Thesis ideas - own experiment, correspondence study (Evsyukova, Mill & Rusche, QJE 2025)
+    "51": Outlook weeks 2-7
+
+- file: slides/Lecture_Empirical_Methods_in_Finance_2-2.pdf
+  type: slides
+  title: "Lecture 2: Basics in applied econometrics"
+  lecture: 2
+  sha256: 0d644c99a525438107981cfd680cceda3b7a495cad95f0994f679140ebfd303e
+  page_count: 52
+  pages:
+    1-2: Agenda; running example (financial mathematics exam, 10,404 students)
+    3-9: Variables and distributions - dummy, discrete, categorical (nominal/ordinal), continuous (daily US stock returns)
+    10-15: Percentiles, median, SD; exam points histogram; summary statistics table; outliers and winsorizing; variance formula; variation figure
+    16-23: Hypothesis testing on student heights - null, z-test, test statistic, critical values, p-value, 95% CI
+    24-26: Significance and sample size; Type I and II errors; sampling variation
+    "27": Break
+    28-31: Types of data - cross-sectional, time series, panel
+    32-37: Relationships - conditional mean, points by age, OLS as line of best fit, residuals
+    38-39: OLS table points on age and log age; level-level and level-log interpretation
+    40-46: Regression equation (German, GPA); interpreting intercept, slopes, statistical vs economic significance; testing a coefficient (z-test); reference group; standardized coefficients
+    "47": Log dependent variable (log-level, 100(e^b - 1))
+    48-50: Fixed effects (major FE; unit and time FE in panels)
+    "51": Standard errors - robust, clustered at the level of the variation
+    "52": Outlook (event studies, Assignment 1)
+
+- file: slides/Lecture_Empirical_Methods_in_Finance_3-2.pdf
+  type: slides
+  title: "Lecture 3: Finance event studies"
+  lecture: 3
+  sha256: cfb2cdd43899c2bed66842b135d93f571577acb17d82707ddbaf6eb13b9a1a34
+  page_count: 45
+  pages:
+    1-5: Announcements; Challenger disaster event study (Morton Thiokol -12%)
+    6-10: Agenda; running example Kogan et al. (2017) patent values; choice of events and event date
+    11-16: Abnormal returns, AARs, Genex/Amazon panel, CARs, CAAR plots
+    17-20: Choosing the event window; KPSS turnover regression; window [0,+2]; dollar value of patents
+    21-25: Estimation and event windows; normal-return models (raw, market-adjusted, market model)
+    26-29: Significance tests (one event, cross-sectional, Patell, BMP)
+    31-33: Long-run event studies (BHAR, calendar-time portfolios); high-frequency event studies
+    34-35: Cross-sectional CAR regressions
+    36-41: Synthetic control alternative (Geithner banks); Eisfeldt et al. (2023) GenAI and firm values; long-short portfolios
+    42-45: References; Assignment 1 (8-K filings data, tasks)
+
+- file: slides/Lecture_Empirical_Methods_in_Finance_4-1.pdf
+  type: slides
+  title: "Lecture 4: Instrumental variables"
+  lecture: 4
+  sha256: f846dd2c1121614925ab1502207220f96b869c31b766d1ac332e1d7698f278e5
+  page_count: 39
+  pages:
+    1-6: Announcements; agenda; military service and earnings; why OLS fails (omitted variables)
+    7-11: Vietnam draft lottery; IV framework (Y, D, Z); two stages
+    12-19: Conditions - random allocation, relevance (simulation, first-stage F), exclusion restriction; IV in practice
+    21-25: LATE; compliance types; interpreting LATE; intent to treat (reduced form)
+    26-34: Farre-Mensa et al. patent lottery - motivation, examiner leniency instrument, data, first stage (0.670), results
+    35-39: References; Assignment 2 (patent applications, examiner approval rate)
+
+- file: slides/Lecture_Empirical_Methods_in_Finance_5-2.pdf
+  type: slides
+  title: "Lecture 5: Difference-in-differences"
+  lecture: 5
+  sha256: d8972e19a85c14621db4dea4f74f56e5b557b954d5b2b01e7320b9241fabf6ec
+  page_count: 36
+  pages:
+    1-4: Announcements (last year's exam on Canvas); agenda; policy evaluation
+    5-11: Anti poison pill running example; 2x2 table and graph; regression; multiple periods; parallel trends
+    12-19: Staggered DiD; event time; never-treated controls; raw means; stacked DiD data, regression, result
+    21-25: Assumptions - anticipation, SUTVA (spillovers, consistent treatment), control variables; continuous DiD
+    26-27: TWFE and its problems (Goodman-Bacon; clean-control estimators)
+    28-33: Chang, Ljungqvist & Tseng (2023) EDGAR rollout and analyst coverage - RQ, staggered waves, stacked DiD, regression, result
+    34-36: Assignment 3; references
+
+- file: slides/Lecture_Empirical_Methods_in_Finance_6.pdf
+  type: slides
+  title: "Lecture 6: Regression discontinuity designs"
+  lecture: 6
+  sha256: aaf2fba7f8f64bbbefea5747d7f4818295ab5a576c3b6787336252a0f8107759
+  page_count: 46
+  pages:
+    1-7: Announcements; agenda; RDD examples (tax discount, board quota, parental benefit)
+    8-14: Running example - failing the first university math exam; discontinuity; running variable; sharp grade jump; data; summary statistics
+    15-25: Assumptions - no manipulation (institutional details, density test, French 100-employee bunching), continuity of covariates (age, high school GPA)
+    26-28: Baseline binned scatterplot and causal effect
+    30-34: Regression equation and results; bandwidth; bin size; functional form
+    35-40: Effect at the cutoff; sharp vs fuzzy RDD; fuzzy RDD as IV (rho/pi)
+    41-46: Benefits and drawbacks; spurious discontinuity example; close-election thesis ideas; references
+
+- file: exams/exam_final.pdf
+  type: exam
+  title: "Final exam (last year's, posted in week 5), questions only"
+  sha256: c4e17534ddd9694c5e75deb21de621b6b0a4945cbe3dd8fddf6e1dd026642e10
+  page_count: 7
+  solutions_included: false
+  pages:
+    "1": "Instructions (closed book; pen and any calculator; formulas provided in the exam); Q1 multiple choice (12 pts) starts"
+    "1-2": "Q1 MC: robust statistic (median), panel data, power and sample size, OLS coefficient, unit fixed effects, log-log elasticity"
+    "3": "Q2 free form (14 pts): IV central assumption; market model vs market-adjusted; cross-sectional CAR regression; event window length beyond returns; long-horizon approaches"
+    "4": "Q3 RDD (21 pts): subsidy and firm growth binned scatterplot (cutoff at USD 3m assets); running variable; causal effect; regression equation; two validity checks with pictures"
+    "5-6": "Q4 IV and board quotas (46 pts): exclusion restriction; compliers; LATE vs OLS; alternative design (DiD); relevance (first stage 0.320, F 284; second stage -0.20); interpretation; board-size discontinuity (4-7 directors)"
+    "7": "Q5 staggered DiD (10 pts): TWFE equation; dynamic effect at t = 1; clean comparison units for the last-treated unit"
+
+- file: "readings/W3 Huntington-Klein - The Effect, Ch17 Event Studies.pdf"
+  type: reading
+  title: "Huntington-Klein, The Effect ch.17: Event studies"
+  lecture: 3
+  sha256: 34089acc54a5293e580d6b89fb8bdba2a5a918be74754b81e2394d4789be54c3
+  page_count: 31
+  pages:
+    1-3: "17.1.1 An event as old as time: before/after logic, causal diagram with Time back door"
+    4-7: "17.1.2 Prediction and deviation: predict the counterfactual, three approaches, short horizon"
+    7-8: "17.1.3 Terminology: statistical process control, interrupted time series, event study with control"
+    9-11: "17.2.1 Event studies in the stock market: estimation/observation period, means-adjusted, market-adjusted, market model, abnormal return"
+    12-16: "Google/Alphabet example, returns vs prices, t-test on AR (.054/.021=2.571)"
+    16-17: "Average/cumulative AR, cross-sectional test, Patell-type tests"
+    17-21: "17.2.2 Regression event study: segmented regression, autocorrelation and HAC, Taljaard ambulance example, Table 17.1"
+    21-26: "17.3.1 Multiple affected groups: averaging, per-group, stacked regression, period fixed effects, pre-event check"
+    26-30: "17.3.2 Time series forecasting: AR, MA, ARMA, ARIMA"
+    30-31: "17.3.3 Joint-test problem and placebo testing"
+
+- file: "readings/W4 Huntington-Klein - The Effect, Ch19 Instrumental Variables.pdf"
+  type: reading
+  title: "Huntington-Klein, The Effect ch.19: Instrumental variables"
+  lecture: 4
+  sha256: ce6b4d1db817eda287cf182a2cdf3e24deb4251944582ffd4951034f9cb5a4ec
+  page_count: 41
+  pages:
+    1-5: "19.1.1 Isolating variation: statue/mold analogy, IV mimics randomization, five-step recipe, binary-instrument walkthrough (Fig 19.2)"
+    6: "Figure 19.2 (image only)"
+    7-9: "19.1.2 Assumptions: relevance (Cov(Z,Y)/Cov(Z,X), weak instruments), validity (path analysis of Fig 19.3)"
+    10-12: "Validity is hard: Acemoglu-Johnson vs Bloom-Canning-Fink, rainfall (Miguel et al., Sarsons); good instruments, randomized-experiment compliance"
+    13-14: "Intent-to-treat vs IV; canonical designs: judge assignment, draft, compulsory schooling, Bartik, others"
+    15-16: "19.2.1 2SLS: first and second stage equations, ratio-of-effects intuition, pros and cons"
+    17-18: "GMM and moment conditions, overidentification, 2SLS vs GMM; Cai-De Janvry-Sadoulet insurance study set-up"
+    19-22: "Worked example: instrument FirstRoundDefault, code in R/Stata/Python, Table 19.1 (first stage 0.118, second stage 0.791), GMM/LIML/panel IV"
+    23-27: "19.2.2 IV and treatment effects: LATE weights (Jakeila, Kyle, Li, Macy), compliers/always-takers/never-takers/defiers, monotonicity, Angrist-Evans"
+    27-29: "19.2.3 Checking assumptions: weak instruments, first-stage F, Stock-Yogo cutoffs, pre-testing critique"
+    30-32: "Testing validity: instrument-as-control (collider bias), Durbin-Wu-Hausman, Sargan/Hansen overidentification tests and their limits"
+    33-34: "19.3.1 Fixing weak instruments: Anderson-Rubin intervals, valid t-ratio, LIML, Fuller's alpha"
+    35: "19.3.2 Beyond LATE: Heckman-Vytlacil, correlated random effects"
+    36-38: "19.3.3 Nonlinear IV: forbidden regression, linear probability, control function, bivariate probit"
+    39-41: "19.3.4 Small validity violations: partial identification (Conley-Hansen-Rossi, Nevo-Rosen), many instruments, LASSO"
+
+- file: "readings/W4 Cunningham - The Remix, Ch7 Instrumental Variables.pdf"
+  type: reading
+  title: "Cunningham, The Remix ch.7: Instrumental variables"
+  lecture: 4
+  sha256: fb0c96481278d9cdbc3406df78a2e28161470dd111d82bfa3b2fff0c824512d4
+  page_count: 78
+  pages:
+    1-7: "Intro; strangeness principle (same-sex siblings, jury duty, Gordon Ramsay); DAG view"
+    8-9: "DAG, OLS bias formula (ability and schooling)"
+    10-13: "Wald estimator as ratio of covariances; reduced form, first stage; exclusion vs independence; untestability"
+    13-17: "Two stage least squares; Wald = 2SLS (Table 7.1)"
+    17-22: "Weak instruments; Angrist-Krueger quarter of birth first stage and reduced form (Tables 7.2-7.3)"
+    23-28: "Many weak instruments, Bound-Jaeger-Baker, bias formula, F thresholds, effective F, Anderson-Rubin intervals"
+    28-31: "LATE prologue: draft lottery, Heckman identification at infinity"
+    31-37: "Potential treatment status; five LATE assumptions; LATE formula; compliers, defiers, never-takers, always-takers"
+    37-39: "College in the county (Card): 2SLS exercise, Table 7.6"
+    40-44: "Lottery design; Oregon Medicaid, ITT vs LATE (Tables 7.7-7.11)"
+    44-54: "Judge fixed effects design; Stevenson bail study; JIVE (Table 7.12)"
+    54-57: "Bartik (shift-share) instruments"
+    57-60: "Fuzzy RDD as IV"
+    60-66: "Elasticity of demand; Graddy fish market (Table 7.14); LATE reading of elasticities"
+    67-76: "Presenting IV results; meth and foster care (Table 7.15); concluding remarks"
+    76-78: "Footnotes"
+
+- file: "readings/W5 Huntington-Klein - The Effect, Ch18 Difference-in-Differences.pdf"
+  type: reading
+  title: "Huntington-Klein, The Effect ch.18: Difference-in-differences"
+  lecture: 5
+  sha256: 61687fa8f09dd98e85536880f55d62670126dfdbbe1d86ccb23103727566e970
+  page_count: 42
+  pages:
+    1-3: 18.1 How does it work - within variation, before/after with a comparison group
+    4-8: 18.1.2 DiD and dirty water (Snow, Lambeth); 18.1.3 active-choice organ donation example
+    9-14: 18.1.4 Untreated groups and parallel trends
+    15-18: 18.2.1 Two-way fixed effects estimation, code, organ donation result
+    19-22: 18.2.3 Supporting parallel trends (prior trends, placebo tests)
+    23-26: 18.2.4 Long-term effects (dynamic/event-study DiD)
+    27-30: 18.2.5 Control variables in DiD
+    31-34: 18.2.6 Rollout designs, multiple treatment periods; 18.3.1 doing staggered DiD right
+    35-37: 18.3.2 Picking an untreated group with matching
+    38-42: 18.3.3 The unfurling logic of DiD (triple differences, synthetic-control-style extensions)
+  notes: "Indexed from section headings only (lecture 5 not yet built); refine when lecture 5 slides are ingested."
+
+- file: "readings/W5 Cunningham - The Remix, Ch9 Difference-in-Differences Fundamentals.pdf"
+  type: reading
+  title: "Cunningham, The Remix ch.9: Difference-in-differences fundamentals"
+  lecture: 5
+  sha256: a9eed6896034e52306e6c2420b0183cfd22caa78b7c0297d44eee300bc573723
+  page_count: 58
+  pages:
+    1-4: Introduction; Semmelweis and Snow (history)
+    5-13: 9.2 Four averages and three subtractions - table and regression illustrations, interaction OLS, Ashenfelter
+    14-27: 9.3 Potential outcomes and identification - switching equation, non-parallel trends bias, avoid already-treated controls
+    28-32: 9.4 DiD and the minimum wage (Card-Krueger NJ vs PA); imputing counterfactuals with regression
+    33-36: 9.5 Indirect evidence for parallel trends - event studies
+    37-40: 9.6 Falsifications (alternative groups, alternative outcomes); inference
+    41-47: 9.7 DiD in the courtroom; Medicaid and mortality
+    48-55: 9.8 Treatment assignment mechanisms and parallel trends (selection on baseline)
+    56-58: 9.9 Concluding remarks
+  notes: "Indexed from section headings only; refine when lecture 5 is built."
+
+- file: "readings/2008 Angrist Pischke MostlyHarmlessEconometrics.pdf"
+  type: reading
+  title: "Angrist & Pischke (2009), Mostly Harmless Econometrics (whole book)"
+  sha256: 5ca3bb85322359ad2a64700ace3cb2e9b1fd13eea927426246b75a7dc8386981
+  page_count: 290
+  pages:
+    1-18: Front matter, contents, preface
+    19-24: Ch.1 Questions about questions
+    25-36: Ch.2 The experimental ideal
+    37-98: Ch.3 Making regression make sense
+    99-180: Ch.4 Instrumental variables in action
+    181-204: Ch.5 Parallel worlds - fixed effects, differences-in-differences, panel data
+    205-218: Ch.6 Regression discontinuity designs
+    219-236: Ch.7 Quantile regression
+    237-290: Ch.8 Nonstandard standard error issues; references
+  notes: "Optional book (not assigned per lecture). Duplicate uploads ending in '(2)' for the W3-W5 chapters are byte-identical copies and are not indexed."
