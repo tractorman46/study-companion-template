@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Focus · Study Companion{% endblock %}
+{% block content %}
+<h1>Focus: the 80/20 lessons</h1>
+<p class="muted">For each course, the few lessons expected to earn about 80% of the exam points,
+  judged from the past papers and practice questions (and, where no paper exists, from the lecturer's
+  exam signals and how hard the topic is). Learn these first; the rest of the course comes after.
+  The lessons are listed in lecture order, so their prerequisites come first.</p>
+
+{% for f in summaries %}{% set cs = f.cs %}
+  {% set n_done = f.rows | selectattr("concept.id", "in", done) | list | length %}
+  <h2><a href="/c/{{ cs.key }}?core=1">{{ cs.course.title }}</a></h2>
+  <p class="small muted">
+    {% if cs.course.exam.date %}Exam {{ cs.course.exam.date }} · {% endif %}
+    {{ f.rows | length }} of {{ f.total_concepts }} lessons ·
+    ~{{ (f.core_minutes / 60) | round(1) }} h of ~{{ (f.total_minutes / 60) | round(1) }} h lesson time ·
+    {{ n_done }} of {{ f.rows | length }} done</p>
+  <p class="small">{{ cs.focus.basis }}</p>
+  <ul class="concept-list">
+    {% for r in f.rows %}{% set c = r.concept %}
+      <li class="concept-row">
+        <div>
+          {% if r.lesson_url %}<a href="{{ r.lesson_url }}?focus=1" class="concept-title">{{ c.title }}</a>
+          {% else %}<span class="concept-title">{{ c.title }}</span> <span class="small muted">(no lesson yet)</span>{% endif %}
+          <div class="small muted">Lecture {{ c.lecture if c.lecture is not none else "–" }} · {{ c.kind }} · ~{{ c.est_minutes }} min</div>
+          <div class="small core-reason">{{ r.core_reason }}</div>
+        </div>
+        <span class="focus-done">{% if c.id in done %}done{% else %}<span class="muted">to do</span>{% endif %}</span>
+        <span class="weight weight-{{ c.exam_weight }}" title="Exam weight {{ c.exam_weight }} of 3">{{ "●" * c.exam_weight }}{{ "○" * (3 - c.exam_weight) }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No course has a focus list yet.</p>
+{% endfor %}
+
+{% if missing %}
+  <p class="small muted">No focus list yet for: {% for cs in missing %}{{ cs.course.title }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% endif %}
+{% endblock %}

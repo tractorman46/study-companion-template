@@ -1,0 +1,23 @@
+<div id="sync-box" class="sync-box">
+  <form method="post" action="/sync" hx-post="/sync" hx-target="#sync-box" hx-swap="outerHTML"
+        hx-disabled-elt="find button" hx-indicator="#sync-box">
+    <button type="submit" class="btn">Sync</button>
+    <span class="spinner" aria-hidden="true">Syncing…</span>
+  </form>
+  <div class="sync-status small">
+    {% if result is defined and result %}
+      <div class="{{ 'ok-text' if result.ok else 'error-text' }}">
+        {{ ('Synced: ' ~ result.message) if result.ok else result.message }}
+      </div>
+    {% endif %}
+    {% if not sync.is_repo %}
+      <span class="error-text">This folder is not a git repository.</span>
+    {% else %}
+      Last synced: <strong>{{ sync.last_sync | dt }}</strong>
+      {% if not sync.has_remote %} · <span class="error-text">no git remote</span>{% endif %}
+      {% if sync.unpushed %} · {{ sync.unpushed }} unpushed commit{{ "s" if sync.unpushed != 1 }}{% endif %}
+      {% if sync.uncommitted %} · {{ sync.uncommitted }} unsynced change{{ "s" if sync.uncommitted != 1 }}{% endif %}
+      {% if sync.unpushed == 0 and not sync.uncommitted %} · <span class="ok-text">everything pushed</span>{% endif %}
+    {% endif %}
+  </div>
+</div>

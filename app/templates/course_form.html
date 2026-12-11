@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ "New course" if mode == "new" else "Edit " ~ form.id }} · Study Companion{% endblock %}
+{% macro tri(name) %}
+  <select name="{{ name }}">
+    <option value="" {% if not form[name] %}selected{% endif %}>unknown</option>
+    <option value="yes" {% if form[name] == "yes" %}selected{% endif %}>yes</option>
+    <option value="no" {% if form[name] == "no" %}selected{% endif %}>no</option>
+  </select>
+{% endmacro %}
+{% block content %}
+<section class="card narrow">
+  <h1>{{ "New course" if mode == "new" else "Edit " ~ form.id }}</h1>
+  {% if errors %}<div class="banner error">Please fix: {{ errors }}</div>{% endif %}
+  <form method="post" class="stack">
+    {% if mode == "new" %}
+      <label>Short id (folder name)
+        <input name="id" value="{{ form.id or '' }}" required pattern="[a-z0-9][a-z0-9\-]{0,39}" placeholder="e.g. econometrics">
+        <span class="hint">Lowercase letters, digits, dashes. Cannot be changed later.</span>
+      </label>
+      <label>Concept prefix
+        <input name="prefix" value="{{ form.prefix or '' }}" required pattern="[a-z][a-z0-9]{0,9}" placeholder="e.g. ect">
+        <span class="hint">Short and unique, used in concept ids like <code>ect:ols</code>. Cannot be changed later.</span>
+      </label>
+    {% else %}
+      <p class="small muted">Id <code>{{ form.id }}</code> · prefix <code>{{ form.prefix }}</code> (fixed)</p>
+      <label>Status
+        <select name="status">
+          {% for s in ["active", "archived", "done"] %}<option {% if form.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+      </label>
+    {% endif %}
+    <label>Title <input name="title" value="{{ form.title or '' }}" required></label>
+    <div class="row">
+      <label>Course code <input name="code" value="{{ form.code or '' }}"></label>
+      <label>Lecturer <input name="lecturer" value="{{ form.lecturer or '' }}"></label>
+    </div>
+    <fieldset>
+      <legend>Exam</legend>
+      <div class="row">
+        <label>Exam date <input type="date" name="exam_date" value="{{ form.exam_date or '' }}"></label>
+        <label>Resit date <input type="date" name="resit_date" value="{{ form.resit_date or '' }}"></label>
+      </div>
+      <div class="row">
+        <label>Format <input name="exam_format" value="{{ form.exam_format if form.exam_format is defined else 'written' }}"></label>
+        <label>Closed book {{ tri("closed_book") }}</label>
+        <label>Formula sheet {{ tri("formula_sheet") }}</label>
+      </div>
+    </fieldset>
+    <label>Lectures recorded
+      <select name="recordings">
+        {% for r in ["unknown", "yes", "no"] %}<option {% if (form.recordings or "unknown") == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Spine (optional one-line organizing idea)
+      <textarea name="spine" rows="2">{{ form.spine or '' }}</textarea>
+    </label>
+    {% if mode == "edit" %}
+      <p class="small muted">Signals, readings and task mix are kept as they are; Claude Code maintains them.
+        Saving rewrites course.yaml, so any <code># comments</code> in that file are removed.</p>
+    {% endif %}
+    <div class="actions">
+      <button class="btn primary" type="submit">{{ "Create course" if mode == "new" else "Save" }}</button>
+      <a class="btn" href="/courses">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

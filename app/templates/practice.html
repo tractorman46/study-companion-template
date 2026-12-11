@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Practice · Study Companion{% endblock %}
+{% block content %}
+<p class="small muted"><a href="/c/{{ key }}">Course</a> › <a href="/lessons/{{ key }}/{{ slug }}">Lesson</a></p>
+<h1>Practice: {{ concept.title if concept else slug }}</h1>
+<p class="small">Mastery: <strong>{{ (mastery * 100) | round | int }}%</strong>
+  {% if rows | selectattr("item.type", "equalto", "calc") | list %} · calculation stage: <strong>{{ stage }}</strong> ({{ streak }}/2 successes toward the next){% endif %}</p>
+{% if not lesson_done %}<div class="banner warn small">You have not marked this lesson done yet. You can still practise, but the Review page only offers items from finished lessons.</div>{% endif %}
+{% if not rows %}<p class="muted">No items for this concept yet. Run <code>/build-items</code> in Claude Code.</p>{% endif %}
+<ul class="concept-list">
+  {% for r in rows %}
+    <li class="concept-row">
+      <div><a class="concept-title" href="{{ r.url }}?next=/practice/{{ key }}/{{ slug }}">{{ r.item.prompt | truncate(100) }}</a>
+        <div class="small muted"><code>{{ r.item.id }}</code> · {{ r.item.type }}{% if r.item.stage %} · {{ r.item.stage }}{% endif %}
+          · {{ r.reviews }} attempt{{ "s" if r.reviews != 1 }}{% if r.card %} · due {{ r.card.due | due(now) }}{% endif %}</div></div>
+      <a class="btn small-btn" href="{{ r.url }}?next=/practice/{{ key }}/{{ slug }}">Start</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

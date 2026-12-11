@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% set c = v.concept %}
+{% block title %}{{ (v.rendered.doc.meta.title if v.rendered and v.rendered.doc.meta else (c.title if c else v.slug)) }} · Study Companion{% endblock %}
+{% block content %}
+<article class="lesson">
+  <p class="small muted"><a href="/c/{{ v.cs.key }}">{{ course_title }}</a> ›{% if c and c.lecture %} Lecture {{ c.lecture }}{% endif %}</p>
+  <h1>{{ v.rendered.doc.meta.title if v.rendered and v.rendered.doc.meta else (c.title if c else v.slug) }}</h1>
+  {% if c %}
+    <div class="lesson-meta small">
+      <span class="weight weight-{{ c.exam_weight }}" title="Exam weight {{ c.exam_weight }} of 3">{{ "●" * c.exam_weight }}{{ "○" * (3 - c.exam_weight) }}</span>
+      {{ c.kind }} · ~{{ (v.rendered.doc.meta.est_minutes if v.rendered and v.rendered.doc.meta and v.rendered.doc.meta.est_minutes else c.est_minutes) }} min
+      {% if c.weight_reason %}<span class="muted">· {{ c.weight_reason }}</span>{% endif %}
+    </div>
+    {% if v.prereqs %}
+      <div class="prereqs small">Builds on:
+        {% for p in v.prereqs %}
+          {% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}<span class="muted" title="{{ p.id }}">{{ p.title }}</span>{% endif %}{{ ", " if not loop.last }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+
+  {% if session %}<div class="banner ok small">Part of your session. When you finish, click <strong>Done · next step →</strong> at the bottom to go straight on. <a href="/session/{{ session }}">Session overview</a></div>{% endif %}
+  {% if focus_next %}<div class="banner ok small">Focus lesson {{ focus_next[1] }} of {{ focus_next[2] }}. <a href="{{ focus_next[0] }}">Skip to next →</a> · <a href="/focus">Focus list</a></div>{% endif %}
+  {% set meta = v.rendered.doc.meta if v.rendered else none %}
+  {% if meta and meta.revised %}
+    <div class="banner ok small">Updated {{ meta.revised | date }}{% if meta.revision_note %}: {{ meta.revision_note }}{% endif %}</div>
+  {% endif %}
+  {% if meta and meta.pending_sources %}
+    <div class="banner warn small">Written before these assigned readings were available, so some blocks rely on the slides or general knowledge:
+      {{ meta.pending_sources | join("; ") }}. It will be revised once you upload them.</div>
+  {% endif %}
+
+  {% if v.error %}
+    <div class="card {{ 'error-card' if v.rendered is none and 'no lesson yet' not in v.error else '' }}">{{ v.error }}</div>
+  {% endif %}
+  {% if v.rendered and v.rendered.doc.errors %}
+    <div class="card error-card">
+      <strong>This lesson has problems</strong> (shown as best as possible below):
+      <ul class="small">{% for e in v.rendered.doc.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+
+  {% if v.rendered %}
+    <div class="lesson-body" id="lesson-body">{{ v.rendered.html | safe }}</div>
+
+    <section class="card lesson-done-card" id="lesson-done">
+      {% if lesson_done %}
+        <p><strong>Done</strong> on {{ lesson_done.ts | dt }} · checks {{ lesson_done.check_correct }}/{{ lesson_done.check_total }}.
+          You can redo the checks and mark it again.</p>
+      {% endif %}
+      <form method="post" action="/lessons/{{ v.cs.key }}/{{ v.slug }}/done" class="actions" id="lesson-done-form">
+        <input type="hidden" name="check_correct" value="0">
+        <input type="hidden" name="check_total" value="0">
+        <input type="hidden" name="duration_s" value="0">
+        {% if session %}<input type="hidden" name="next" value="/session/{{ session }}/next">
+        {% elif focus_next %}<input type="hidden" name="next" value="{{ focus_next[0] }}">{% endif %}
+        <span class="small" id="check-progress"></span>
+        <button class="btn primary" type="submit" id="lesson-done-btn">{{ "Done · next step →" if session else ("Done · next focus lesson →" if focus_next else "Lesson done") }}</button>
+        {% if focus_next %}<a class="btn" href="{{ focus_next[0] }}">Skip to next →</a>{% endif %}
+        {% if n_items %}<a class="btn" href="{{ practice_url }}">Practice ({{ n_items }} items)</a>{% endif %}
+      </form>
+    </section>
+    {% if v.all_sources_html %}
+      <section class="block block-sources all-sources">
+        <header class="block-head"><span class="block-label">All sources for this lesson</span></header>
+        <div class="block-body small">{{ v.all_sources_html | safe }}</div>
+      </section>
+    {% endif %}
+  {% endif %}
+</article>
+{% endblock %}

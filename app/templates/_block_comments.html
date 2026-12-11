@@ -1,0 +1,20 @@
+<div class="block-comments" data-block="{{ block }}">
+  <div class="comment-list" id="comments-{{ block }}">
+    {% for c in comments %}
+      {% set back = "/lessons/" ~ course ~ "/" ~ lesson.split(":", 1)[1] ~ "#" ~ block %}
+      {% include "_comment.html" %}
+    {% endfor %}
+  </div>
+  <form class="comment-form" method="post" action="/comments" hidden
+        hx-post="/comments" hx-target="#comments-{{ block }}" hx-swap="beforeend"
+        hx-on::after-request="if (event.detail.successful) { this.reset(); this.hidden = true; }">
+    <input type="hidden" name="course" value="{{ course }}">
+    <input type="hidden" name="lesson" value="{{ lesson }}">
+    <input type="hidden" name="block" value="{{ block }}">
+    <textarea name="text" rows="3" required placeholder="What is unclear, missing or wrong in this block?"></textarea>
+    <div class="actions">
+      <button class="btn primary small-btn" type="submit">Save comment</button>
+      <button class="btn small-btn" type="button" data-cancel-comment>Cancel</button>
+    </div>
+  </form>
+</div>

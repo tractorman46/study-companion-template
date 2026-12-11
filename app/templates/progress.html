@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Progress · Study Companion{% endblock %}
+{% macro h(m) %}{% if m >= 90 %}{{ "%.1f" | format(m / 60) }} h{% else %}{{ m | round | int }} min{% endif %}{% endmacro %}
+{% block content %}
+<div class="page-head"><h1>Progress and pace</h1></div>
+<p class="small muted">Estimates, recomputed every time you open this page. "Needed" counts every lesson (also the
+  ones not written yet and lectures not built yet), drills, reviews until the exam, and the practice exams and
+  problems you do in the last {{ d.prep_days }} day{{ "s" if d.prep_days != 1 }} before each exam
+  (change these on <a href="/settings">Settings</a>).</p>
+
+<section class="card">
+  <h2>All courses together</h2>
+  <p>You have about <strong>{{ d.available_per_day | round | int }} min/day</strong> available.
+    {% if d.needed_per_day is not none %}Everything left needs about <strong>{{ d.needed_per_day | round | int }} min</strong> per study day until the last exam.{% endif %}</p>
+  <div class="table-wrap">
+  <table class="pace-table">
+    <tr><th>By</th><th>Exam</th><th>Needed (this and earlier exams)</th><th>Available</th><th>Verdict</th></tr>
+    {% for dl in d.deadlines %}
+      <tr>
+        <td>{{ dl.date | date }}</td>
+        <td>{{ dl.titles | join(", ") }}</td>
+        <td>{{ h(dl.needed) }}</td>
+        <td>{{ h(dl.available) }}</td>
+        <td>{% if dl.short > 0 %}<span class="pill pill-error">✕ Short by {{ h(dl.short) }}</span>{% else %}<span class="pill pill-ok">✓ Fits ({{ h(dl.available - dl.needed) }} spare)</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  </div>
+  {% if d.deadlines | selectattr("short") | list %}
+    <p class="small warn-text">When time is short the planner leaves out low-weight concepts and shortens weight-2
+      lessons (see Home). More study minutes per day on Settings also help.</p>
+  {% endif %}
+</section>
+
+{% for c in d.courses %}
+<section class="card progress-card">
+  <div class="progress-head">
+    <h2><a href="/c/{{ c.key }}">{{ c.title }}</a></h2>
+    <div>
+      {% if c.status == "passed" %}<span class="pill">Exam passed</span>
+      {% elif c.status == "short" %}<span class="pill pill-error">✕ No study days left before exam prep</span>
+      {% elif c.too_slow %}<span class="pill pill-error">✕ At your recent pace, not done before the exam</span>
+      {% elif c.status == "behind" %}<span class="pill pill-warn">! Behind: done {{ c.finish | date }}, {{ c.days_late }} day{{ "s" if c.days_late != 1 }} late</span>
+      {% elif c.status == "idle" %}<span class="pill pill-warn">! No study in the last 7 days</span>
+      {% else %}<span class="pill pill-ok">✓ On track{% if c.finish %}: done {{ c.finish | date }}{% endif %}</span>{% endif %}
+    </div>
+  </div>
+  <p class="small muted">Exam {{ c.exam | date if c.exam else "date not set" }}{% if c.days_left >= 0 %} · {{ c.days_left }} day{{ "s" if c.days_left != 1 }} left{% endif %}
+    · exam prep from {{ c.prep_start | date }}</p>
+
+  {% if c.status != "passed" %}
+  <div class="meter" title="Lesson material learned: {{ (c.fraction * 100) | round | int }}%{% if c.expected_fraction is not none %}; a steady pace would be at {{ (c.expected_fraction * 100) | round | int }}% today{% endif %}">
+    <span class="meter-fill" style="width: {{ (c.fraction * 100) | round(1) }}%"></span>
+    {% if c.expected_fraction is not none %}<span class="meter-mark" style="left: {{ (c.expected_fraction * 100) | round(1) }}%"></span>{% endif %}
+  </div>
+  <p class="small"><strong>{{ (c.fraction * 100) | round | int }}%</strong> of the lesson material learned
+    ({{ c.learned }} of {{ c.total }} concepts{% if c.future_lectures %}, plus {{ c.future_lectures }} lecture{{ "s" if c.future_lectures != 1 }} not built yet{% endif %}).
+    {% if c.expected_fraction is not none %}<span class="muted">The line marks where a steady pace from your first study day would put you today: {{ (c.expected_fraction * 100) | round | int }}%.</span>{% endif %}</p>
+
+  <div class="pace-grid">
+    <div>
+      <h3>Still to do</h3>
+      <table class="pace-table">
+        <tr><td>Lessons ready to study</td><td>{{ h(c.lessons_ready) }}</td></tr>
+        <tr><td>Lessons not written yet / lectures not built</td><td>{{ h(c.lessons_unwritten) }}</td></tr>
+        <tr><td>Drills (problems per concept)</td><td>{{ h(c.drills) }}</td></tr>
+        <tr><td>Reviews until the exam</td><td>{{ h(c.reviews) }}</td></tr>
+        <tr><td>Practice exams and problems{% if not c.prep_from_settings %} <span class="muted">(default)</span>{% endif %}</td><td>{{ h(c.prep) }}</td></tr>
+        <tr class="total"><td>Total</td><td>{{ h(c.remaining) }}</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Pace</h3>
+      <table class="pace-table">
+        <tr><td>Needed until {{ c.prep_start | date }}</td>
+          <td>{% if c.material_per_day is not none %}<strong>{{ c.material_per_day | round | int }} min/day</strong> <span class="muted">({{ c.material_days }} study days)</span>{% elif c.material > 0 %}<span class="warn-text">no days left</span>{% else %}done{% endif %}</td></tr>
+        <tr><td>Then, exam prep until the exam</td>
+          <td>{% if c.prep_per_day is not none %}{{ c.prep_per_day | round | int }} min/day <span class="muted">({{ c.prep_days }} days)</span>{% else %}<span class="warn-text">no days left</span>{% endif %}</td></tr>
+        <tr><td>Your pace, last 7 days</td><td>{{ c.recent_per_day | round | int }} min/day</td></tr>
+        <tr><td>Planner forecast before the exam</td>
+          <td>{{ h(c.forecast_minutes) }}{% if c.forecast_cover is not none %} <span class="muted">({{ (c.forecast_cover * 100) | round | int }}% of what is left)</span>{% endif %}</td></tr>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+  {% for n in c.notes %}<p class="small muted">{{ n }}</p>{% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

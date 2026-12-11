@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ mock.title }} (in progress) · Exam Centre{% endblock %}
+{% block content %}
+<div class="exam-timer" id="exam-timer" data-minutes="{{ mock.minutes }}" data-key="exam:{{ cs.key }}/{{ slug }}">
+  <span class="small muted">{{ mock.title }}</span>
+  <strong id="timer-display">{{ mock.minutes }}:00</strong>
+  <button type="button" class="btn small-btn" id="restart-exam" title="Clear your answers and restart the timer">Restart</button>
+</div>
+
+<form method="post" action="/exams/{{ cs.key }}/{{ slug }}/submit" id="exam-form" class="exam-form">
+  <input type="hidden" name="started" id="exam-started">
+  <input type="hidden" name="timed_out" id="exam-timed-out" value="0">
+
+  {% if html.formula_sheet %}
+    <details class="card formula-sheet"><summary><strong>Formula sheet</strong> <span class="small muted">(provided in the real exam)</span></summary>
+      {{ html.formula_sheet | safe }}</details>
+  {% endif %}
+
+  {% for q in mock.questions %}
+    <section class="card exam-question">
+      <h2>{{ q.id }}. {{ q.title }} <span class="flag">{{ pts(q.points) }} points</span></h2>
+      {{ html[q.id] | safe }}
+      {% for p in q.parts %}
+        {% set k = q.id ~ p.id %}
+        <div class="exam-part">
+          <div class="exam-part-prompt"><strong>{{ p.id }})</strong> {{ html[k] | safe }} <span class="small muted">({{ pts(p.points) }} points)</span></div>
+          <textarea name="ans_{{ k }}" data-part="{{ k }}" rows="{{ 3 if p.points <= 5 else 6 }}" placeholder="Your answer"></textarea>
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+
+  <div class="actions">
+    <button class="btn primary" type="submit" id="submit-exam">Hand in</button>
+    <span class="small muted">When the timer reaches zero, the exam is handed in automatically.</span>
+  </div>
+</form>
+
+<script>
+(function () {
+  var box = document.getElementById("exam-timer"), form = document.getElementById("exam-form");
+  var key = box.dataset.key, limit = Number(box.dataset.minutes) * 60 * 1000;
+  var display = document.getElementById("timer-display");
+  function load() { try { return JSON.parse(localStorage.getItem(key)) || null; } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {} }
+  function clear() { try { localStorage.removeItem(key); } catch (e) {} }
+
+  var s = load();
+  // A draft from an earlier sitting that is long over (2x the time) starts fresh.
+  if (!s || Date.now() - s.start > 2 * limit) { s = { start: Date.now(), answers: {} }; save(s); }
+  document.getElementById("exam-started").value = new Date(s.start).toISOString();
+  form.querySelectorAll("textarea[data-part]").forEach(function (t) {
+    if (s.answers[t.dataset.part]) t.value = s.answers[t.dataset.part];
+    t.addEventListener("input", function () { s.answers[t.dataset.part] = t.value; save(s); });
+  });
+
+  var submitted = false;
+  form.addEventListener("submit", function () { submitted = true; clear(); });
+  window.addEventListener("beforeunload", function (e) { if (!submitted) { e.preventDefault(); e.returnValue = ""; } });
+  document.getElementById("restart-exam").addEventListener("click", function () {
+    if (this.dataset.armed) { clear(); submitted = true; location.reload(); return; }
+    this.dataset.armed = "1"; this.textContent = "Click again to clear answers"; this.classList.add("danger");
+  });
+
+  function tick() {
+    var left = limit - (Date.now() - s.start);
+    if (left <= 0) {
+      display.textContent = "0:00";
+      if (!submitted) { document.getElementById("exam-timed-out").value = "1"; submitted = true; clear(); form.submit(); }
+      return;
+    }
+    var m = Math.floor(left / 60000), sec = Math.floor((left % 60000) / 1000);
+    display.textContent = m + ":" + (sec < 10 ? "0" : "") + sec;
+    box.classList.toggle("timer-warn", left <= 10 * 60000 && left > 5 * 60000);
+    box.classList.toggle("timer-urgent", left <= 5 * 60000);
+    setTimeout(tick, 500);
+  }
+  tick();
+})();
+</script>
+{% endblock %}

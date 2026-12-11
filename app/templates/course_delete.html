@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ entry.folder }} · Study Companion{% endblock %}
+{% block content %}
+<section class="card narrow danger-zone">
+  <h1>Delete course “{{ entry.course.title if entry.course else entry.folder }}”?</h1>
+  <p>This permanently deletes the folder <code>courses/{{ entry.folder }}/</code>, including
+     <strong>{{ files }} source file{{ "s" if files != 1 }}</strong> and all lessons and items.
+     After the next Sync it is also removed from your other computer. (Git history still holds a copy.)</p>
+  {% if error %}<div class="banner error">{{ error }}</div>{% endif %}
+  <form method="post" class="stack">
+    <label>Type <code>{{ entry.folder }}</code> to confirm
+      <input name="confirm" autocomplete="off" required autofocus>
+    </label>
+    <div class="actions">
+      <button class="btn danger" type="submit">Delete permanently</button>
+      <a class="btn" href="/courses">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

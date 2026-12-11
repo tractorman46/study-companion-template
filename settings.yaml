@@ -1,0 +1,15 @@
+# Synced between devices. Edit here or on the Settings page.
+availability_minutes:
+  mon: 180
+  tue: 180
+  wed: 180
+  thu: 180
+  fri: 180
+  sat: 240
+  sun: 180
+default_session_minutes: 50
+lenience_days: 2
+final_mode_days: 4
+desired_retention: 0.9
+final_mode_retention: 0.95
+course_difficulty: {}  # optional, per course id: 1 (easy) to 5 (hard)

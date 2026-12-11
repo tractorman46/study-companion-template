@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ mock.title }} · Exam Centre{% endblock %}
+{% block content %}
+<p class="small muted"><a href="/exams">Exam Centre</a> › {{ cs.course.title }}</p>
+<h1>{{ mock.title }}</h1>
+<p><span class="pill">{{ mock.minutes }} minutes</span> <span class="pill">{{ pts(mock.points) }} points</span>
+  <span class="pill">{{ mock.questions | length }} questions</span>
+  {% if mock.fictional %}<span class="pill pill-warn">Fictional scenarios and numbers</span>{% endif %}</p>
+
+<section class="card">
+  {{ html.instructions | safe }}
+  {% if mock.based_on %}<p class="small muted">Modelled on: {{ mock.based_on | join("; ") }}</p>{% endif %}
+</section>
+
+{% if html.coverage_note %}
+  <div class="banner warn small"><strong>Coverage.</strong> {{ html.coverage_note | safe }}</div>
+{% endif %}
+
+<div class="actions exam-start">
+  <a class="btn primary" href="/exams/{{ cs.key }}/{{ slug }}/take" id="start-exam">Start the {{ mock.minutes }}-minute timer</a>
+  <span class="small muted">The timer starts on the next page. Answers are kept in this browser while you write, so a page reload does not lose them.</span>
+</div>
+
+<h2>Your attempts</h2>
+{% if not attempts %}<p class="muted small">None yet.</p>{% endif %}
+<ul class="concept-list">
+  {% for a in attempts %}
+    <li class="concept-row"><div>
+      <a class="concept-title" href="/exams/attempt/{{ a.attempt.id }}">{{ a.attempt.ts | dt }}</a>
+      <div class="small muted">{{ a.minutes_used }} of {{ mock.minutes }} min used{% if a.attempt.timed_out %} · ran out of time{% endif %}</div></div>
+      {% if a.grade %}<span class="pill pill-ok">{{ pts(a.score) }} / {{ pts(mock.points) }}</span>
+      {% else %}<a class="btn small-btn" href="/exams/attempt/{{ a.attempt.id }}">Mark it</a>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

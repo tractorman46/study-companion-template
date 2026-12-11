@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Background check · Study Companion{% endblock %}
+{% block content %}
+<h1>Background check</h1>
+<p>These background concepts are used in your course. For each one, read the key terms and be honest: do you know it
+  well enough to use it without help? "I know this" lets lessons build on it straight away; "Recap please" schedules a short recap lesson.</p>
+
+<form method="post" class="stack">
+  {% for c in concepts %}
+    <fieldset class="diag-concept">
+      <legend><strong>{{ c.concept.title }}</strong></legend>
+      {% if c.terms %}
+        <ul class="small">{% for t in c.terms %}<li><strong>{{ t.term }}</strong>: {{ t.short }}</li>{% endfor %}</ul>
+      {% endif %}
+      <label class="choice"><input type="radio" name="c::{{ c.concept.id }}" value="know" {{ "checked" if c.answer == true }} required> I know this well</label>
+      <label class="choice"><input type="radio" name="c::{{ c.concept.id }}" value="recap" {{ "checked" if c.answer == false }}> Recap please{% if not c.has_lesson %} <span class="muted small">(the recap lesson still has to be written: run /build-lessons in Claude Code)</span>{% endif %}</label>
+    </fieldset>
+  {% endfor %}
+  <div class="actions">
+    <button class="btn primary" type="submit">Save</button>
+    <a class="btn" href="/session/{{ sid }}">Back to the session</a>
+  </div>
+</form>
+{% endblock %}

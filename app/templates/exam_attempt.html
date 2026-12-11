@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Marking · {{ mock.title }}{% endblock %}
+{% block content %}
+<p class="small muted"><a href="/exams">Exam Centre</a> › <a href="/exams/{{ cs.key }}/{{ view.attempt.exam }}">{{ mock.title }}</a> › attempt of {{ view.attempt.ts | dt }}</p>
+<h1>{{ mock.title }}: marking</h1>
+
+<section class="card" id="score">
+  <p><span class="pill">{{ view.minutes_used }} of {{ mock.minutes }} min used</span>
+    {% if view.attempt.timed_out %}<span class="pill pill-warn">Ran out of time</span>{% endif %}
+    {% if view.grade %}<span class="pill pill-ok">Score {{ pts(view.score) }} / {{ pts(mock.points) }} ({{ (100 * view.score / mock.points) | round | int }}%)</span>
+    {% else %}<span class="pill pill-warn">Not marked yet</span>{% endif %}</p>
+  {% if view.grade %}
+    <p class="small">{% for q in mock.questions %}{{ q.id }} {{ q.title }}: <strong>{{ pts(q_scores[q.id]) }} / {{ pts(q.points) }}</strong>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% else %}
+    <p class="small muted">For each part, read the model answer and marking points, then give yourself points. Be strict: in the real exam a true/false answer without a correct explanation scores 0. Save at the bottom.</p>
+  {% endif %}
+</section>
+
+<form method="post" action="/exams/attempt/{{ view.attempt.id }}/grade">
+  {% for q in mock.questions %}
+    <section class="card exam-question">
+      <h2>{{ q.id }}. {{ q.title }} <span class="flag">{{ pts(q.points) }} points</span></h2>
+      {{ html[q.id] | safe }}
+      {% for p in q.parts %}
+        {% set k = q.id ~ p.id %}
+        <div class="exam-part">
+          <div class="exam-part-prompt"><strong>{{ p.id }})</strong> {{ html[k] | safe }}</div>
+          <div class="exam-compare">
+            <div class="exam-yours"><div class="block-label">Your answer</div>
+              {% if view.attempt.answers.get(k) %}<div class="exam-answer-text">{{ view.attempt.answers[k] }}</div>
+              {% else %}<p class="muted small">(left blank)</p>{% endif %}</div>
+            <div class="exam-model"><div class="block-label">Model answer</div>
+              {{ html[k ~ ":answer"] | safe }}
+              {% if html[k ~ ":rubric"] %}<div class="small"><strong>Marking points</strong><ul>
+                {% for r in html[k ~ ":rubric"] %}<li>{{ r | safe }}</li>{% endfor %}</ul></div>{% endif %}
+              {% if html[k ~ ":sources"] %}<footer class="block-src">Source: {{ html[k ~ ":sources"] | safe }}</footer>{% endif %}
+            </div>
+          </div>
+          <label class="exam-score">Your points for {{ k }}
+            <input type="number" name="score_{{ k }}" min="0" max="{{ p.points }}" step="0.5"
+                   value="{{ pts(view.grade.scores.get(k, 0)) if view.grade else '' }}" required> / {{ pts(p.points) }}</label>
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+  <div class="actions"><button class="btn primary" type="submit">{% if view.grade %}Update marks{% else %}Save marks{% endif %}</button></div>
+</form>
+{% endblock %}

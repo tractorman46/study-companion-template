@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Papers · {{ title }} · Study Companion{% endblock %}
+{% block content %}
+<article class="lesson">
+  <p class="small muted"><a href="/courses">Courses</a> › <a href="/c/{{ cs.key }}">{{ title }}</a> ›</p>
+  <h1>Papers: main findings by week</h1>
+  <p class="small muted">Each paper's question, method, findings, mechanism and critique, taken from its lesson. Open the lesson for the full explanation and practice.</p>
+  {% if error %}
+    <div class="card error-card">{{ error }}</div>
+  {% else %}
+    {% if toc %}<p class="small">{% for h in toc %}<a href="#sec-{{ loop.index0 }}">{{ h | safe }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    <div class="lesson-body">{{ html | safe }}</div>
+  {% endif %}
+</article>
+{% endblock %}

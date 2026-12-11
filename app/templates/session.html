@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Session · Study Companion{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Session</h1>
+  <div class="small muted">started {{ v.start.ts | dt }} · <span id="session-timer" data-start="{{ v.start.ts.isoformat() }}">{{ elapsed | round | int }} min</span> elapsed</div>
+</div>
+
+{% if v.current and v.current.url %}
+  <p class="actions"><a class="btn primary big-btn" href="/session/{{ v.session_id }}/next">{{ "Next step →" if v.steps | selectattr("status", "ne", "todo") | list else "Start →" }}</a></p>
+{% endif %}
+
+<ol class="plan-steps">
+  {% for s in v.steps %}
+    <li class="plan-step kind-{{ s.step.kind }} status-{{ s.status }}{{ ' current' if v.current and v.current.index == s.index }}">
+      <div class="step-main">
+        <span class="step-status">{{ {"done": "✓", "skipped": "–", "todo": "○"}[s.status] }}</span>
+        <strong>{{ s.step.title }}</strong> <span class="muted small">· {{ s.step.minutes | round | int }} min
+          {% if s.step.items %} · {{ s.done_items | length }}/{{ s.step.items | length }} done{% endif %}</span>
+      </div>
+      <div class="step-reason small">{{ s.step.reason }}</div>
+      {% if v.current and v.current.index == s.index %}
+        <div class="actions step-actions">
+          {% if s.url %}<a class="btn primary" href="{{ s.url }}">{{ "Continue" if s.done_items else "Go" }}</a>{% endif %}
+          <form method="post" action="/session/{{ v.session_id }}/skip" class="actions">
+            <input type="hidden" name="step" value="{{ s.index }}">
+            <select name="reason">
+              {% for k, label in skip_reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+            </select>
+            <button class="btn small-btn" type="submit">Skip this step</button>
+          </form>
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>
+
+<form method="post" action="/session/{{ v.session_id }}/end">
+  {% if v.finished %}
+    <button class="btn primary big-btn" type="submit">Finish and see the summary</button>
+  {% else %}
+    <button class="btn small-btn" type="submit">End the session now</button>
+  {% endif %}
+</form>
+{% endblock %}

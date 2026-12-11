@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Settings · Study Companion{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Settings</h1>
+  {% if error %}<div class="banner error">{{ error }}</div>{% endif %}
+  <p class="small muted">Stored in settings.yaml and shared between your computers after Sync.</p>
+  <form method="post" class="stack">
+    <fieldset>
+      <legend>Study minutes available per weekday</legend>
+      <div class="row">
+        {% for d in weekdays %}
+          <label>{{ d | capitalize }} <input type="number" name="avail_{{ d }}" min="0" max="1440" step="5" value="{{ s.availability_minutes[d] }}"></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="row">
+      <label>Default session length (min) <input type="number" name="default_session_minutes" min="5" max="240" value="{{ s.default_session_minutes }}"></label>
+      <label>Lenience (days a review may wait) <input type="number" name="lenience_days" min="0" max="14" value="{{ s.lenience_days }}"></label>
+      <label>Final mode (days before the exam) <input type="number" name="final_mode_days" min="0" max="30" value="{{ s.final_mode_days }}"></label>
+    </div>
+    <div class="row">
+      <label>Target recall rate <input type="number" name="desired_retention" min="0.7" max="0.99" step="0.01" value="{{ s.desired_retention }}"></label>
+      <label>Target recall in final mode <input type="number" name="final_mode_retention" min="0.7" max="0.99" step="0.01" value="{{ s.final_mode_retention }}"></label>
+    </div>
+    <fieldset>
+      <legend>Exam preparation (practice exams and problems)</legend>
+      <p class="hint">Used on the Progress page. The last days before each exam are kept for practice exams and
+        problem sets; lessons, drills and reviews must be finished before then. Leave the hours empty to use the
+        default: 3 h per practice exam on file (at least 2, at most 3) plus 3 h of problems.</p>
+      <label>Days before each exam kept for exam preparation <input type="number" name="exam_prep_days" min="0" max="21" value="{{ s.exam_prep_days }}"></label>
+      {% for c in courses %}
+        <label>{{ c.title }}: hours
+          <input type="number" name="prep_{{ c.key }}" min="0" max="200" step="0.5" value="{{ s.exam_prep_hours.get(c.key, '') }}" placeholder="{{ c.prep_default | round(1) }} (default)">
+          <span class="hint">{{ c.papers }} practice exam file{{ "s" if c.papers != 1 }} uploaded.</span>
+        </label>
+      {% endfor %}
+    </fieldset>
+    {% if courses %}
+    <fieldset>
+      <legend>How hard each course is for you</legend>
+      <p class="hint">1 = easy … 5 = very hard. This scales the time the planner budgets for the course
+        (x{{ factors[1] }} … x{{ factors[5] }}), so harder courses get a bigger share of your study time,
+        and it sets how much depth new lessons get. Once you have finished 2 timed lessons in a course,
+        your measured reading speed there replaces the setting for lesson time.</p>
+      {% for c in courses %}
+        <label>{{ c.title }}{% if c.status != "active" %} <span class="badge">{{ c.status }}</span>{% endif %}
+          <select name="diff_{{ c.key }}">
+            <option value="">{% if c.estimate %}Use Claude's estimate ({{ c.estimate }}, {{ labels[c.estimate] }}){% else %}Not set (average){% endif %}</option>
+            {% for lvl in factors %}
+              <option value="{{ lvl }}" {{ "selected" if s.course_difficulty.get(c.key) == lvl }}>{{ lvl }}: {{ labels[lvl] }} (time x{{ factors[lvl] }})</option>
+            {% endfor %}
+          </select>
+          {% if c.reason %}<span class="hint">Claude's estimate {{ c.estimate }}/5: {{ c.reason }}</span>{% endif %}
+        </label>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</section>
+{% endblock %}

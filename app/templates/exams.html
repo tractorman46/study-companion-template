@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Exam Centre · Study Companion{% endblock %}
+{% block content %}
+<h1>Exam Centre</h1>
+<p class="muted small">Timed mock exams, modelled on each course's sample exam and lectures. Take one under exam conditions, then mark it yourself against the model answers.</p>
+
+{% for cs, mocks, errors in groups %}
+  <section class="card exam-course">
+    <h2>{{ cs.course.title }}
+      {% if cs.course.exam.date %}<span class="flag">exam {{ cs.course.exam.date | date }}</span>{% endif %}</h2>
+    {% for where, message in errors %}
+      <div class="banner error small"><code>{{ where }}</code>: {{ message }}</div>
+    {% endfor %}
+    {% if not mocks %}
+      <p class="muted small">No mock exams yet. Ask Claude Code: <code>/build-mock {{ cs.key }}</code></p>
+    {% endif %}
+    <ul class="concept-list">
+      {% for slug, mock, attempts in mocks %}
+        <li class="concept-row"><div>
+          <a class="concept-title" href="/exams/{{ cs.key }}/{{ slug }}">{{ mock.title }}</a>
+          <div class="small muted">{{ mock.minutes }} min · {{ pts(mock.points) }} points · {{ mock.questions | length }} questions
+            {% if attempts %} · last attempt {{ attempts[0].attempt.ts | dt }}:
+              {% if attempts[0].grade %}<strong>{{ pts(attempts[0].score) }} / {{ pts(mock.points) }}</strong>
+              {% else %}<a href="/exams/attempt/{{ attempts[0].attempt.id }}">not marked yet</a>{% endif %}
+            {% endif %}</div></div>
+          <a class="btn {% if not attempts %}primary {% endif %}small-btn" href="/exams/{{ cs.key }}/{{ slug }}">Open</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% else %}
+  <p class="muted">No active courses.</p>
+{% endfor %}
+{% endblock %}

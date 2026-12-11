@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Welcome · Study Companion{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Welcome</h1>
+  <p>Give this computer a short name, for example <code>laptop</code> or <code>desktop</code>.
+     Your progress on this computer is saved under that name, so your two computers never
+     overwrite each other. Each computer needs a different name.</p>
+  {% if error %}<div class="banner error">{{ error }}</div>{% endif %}
+  <form method="post" action="/setup" class="stack">
+    <label>Device name
+      <input name="name" value="{{ name }}" required autofocus maxlength="40" placeholder="laptop">
+    </label>
+    {% if existing %}
+      <p class="small muted">Names already used: {{ existing | join(", ") }}</p>
+      <label class="check"><input type="checkbox" name="same_device" value="yes">
+        This is the same computer (I'm reinstalling), reuse the existing name</label>
+    {% endif %}
+    <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</section>
+{% endblock %}

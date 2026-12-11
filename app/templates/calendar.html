@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Calendar · Study Companion{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Until your exams</h1>
+  <div class="actions">
+    <form method="post" action="/calendar/export"><button class="btn" type="submit">Save exports/plan.ics</button></form>
+    <a class="btn primary" href="/calendar.ics">Download .ics</a>
+  </div>
+</div>
+<p class="small muted">"Planned" is sessions with lessons and questions that exist now; "Reserved" is time kept for lessons and questions Claude has not written yet and, in the last days before each exam, practice exams and problems. A forecast, not a commitment: it assumes you complete every planned session with "Good" answers, and it is recomputed each time you open this page. {{ total | round | int }} minutes planned and {{ reserved | round | int }} reserved in total.</p>
+{% if short %}
+  <div class="banner error small"><strong>Does not fit before the exams:</strong>
+    {% for t, m in short %}{{ t }} {{ "%.1f" | format(m / 60) }} h{{ ", " if not loop.last }}{% endfor %}.
+    See <a href="/progress">Progress</a> for what makes up each course's work, or add study time on <a href="/settings">Settings</a>.</div>
+{% endif %}
+{% if pending or future %}
+  <div class="banner warn small">Later days look lighter than they will be:
+    {% if pending %}{{ pending }} concept{{ "s" if pending != 1 }} still need lessons{% endif %}{% if pending and future %} and {% endif %}{% if future %}{{ future }} lecture{{ "s" if future != 1 }} are not built yet{% endif %}.
+    The "Reserved" column keeps estimated time for it before each exam; whatever does not fit is the shortfall (see Progress).</div>
+{% endif %}
+
+<table class="calendar">
+  <tr><th>Day</th><th>Planned</th><th>Reserved</th><th>Available</th><th>Main targets</th></tr>
+  {% for d in days %}
+    <tr class="{{ 'weekend' if d.date.weekday() >= 5 }}">
+      <td>{{ d.date | date }}</td>
+      <td><div class="cal-bar"><span style="width: {{ ((d.minutes / d.available * 100) if d.available else 0) | round | int }}%"></span></div>{{ d.minutes | round | int }} min</td>
+      <td class="muted">{% if d.reserved >= 1 %}{{ d.reserved | round | int }} min
+        {% for l in d.reserved_labels %}<div class="small">{{ l }}</div>{% endfor %}{% endif %}</td>
+      <td>{{ d.available | round | int }} min</td>
+      <td class="small">{{ d.targets | join(" · ") }}
+        {% for a in d.arrivals %}<div class="warn-text">{{ a }}</div>{% endfor %}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

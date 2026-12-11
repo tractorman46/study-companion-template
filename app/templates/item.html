@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Practice · Study Companion{% endblock %}
+{% block content %}
+<article class="item-view" id="item-view">
+  <p class="small muted"><a href="/review">Review</a> › <code>{{ item.id }}</code> · {{ item.type }}{% if item.stage %} · {{ item.stage }}{% endif %}
+    {% if card %} · in review (due {{ card.due | due }}){% else %} · new{% endif %}</p>
+
+  {% if rendered.error %}<div class="banner error">This item's generator failed: {{ rendered.error }}. Showing the plain item.</div>{% endif %}
+  {% if item.type == "novel_paper" %}<div class="banner warn small">Fictional study, for practice.</div>{% endif %}
+
+  <section class="block block-check item-prompt">
+    <header class="block-head"><span class="block-label">Question</span>
+      {% if item.minutes %}<span class="flag">{{ item.minutes }} min</span>{% endif %}</header>
+    <div class="block-body">{{ prompt_html | safe }}
+      {% if item.origin %}<p class="small muted">Origin: {{ item.origin }}</p>{% endif %}
+    </div>
+  </section>
+
+  <form method="post" action="{{ post_url }}" class="item-form" id="item-form">
+    <input type="hidden" name="duration_s" value="0">
+    <input type="hidden" name="next" value="{{ next }}">
+    {% if rendered.seed %}<input type="hidden" name="seed" value="{{ rendered.seed }}">{% endif %}
+
+    {% if attempt_box %}
+      <label class="stack-label">Your attempt (write it out before you look)
+        <textarea name="attempt" rows="5" placeholder="Write your answer or working here."></textarea>
+      </label>
+    {% endif %}
+
+    <fieldset class="confidence">
+      <legend>Step 1: how sure are you of your answer?</legend>
+      {% for v, label in confidence_labels.items() %}
+        <label class="choice"><input type="radio" name="confidence" value="{{ v }}" required> {{ v }} · {{ label }}</label>
+      {% endfor %}
+    </fieldset>
+
+    <button type="button" class="btn primary" id="reveal-btn" disabled>Step 2: reveal the answer</button>
+
+    <div id="reveal-area" hidden>
+      <section class="block block-summary item-answer">
+        <header class="block-head"><span class="block-label">Answer</span></header>
+        <div class="block-body">{{ answer_html | safe }}
+          {% if source_html %}<footer class="block-src">Source: {{ source_html | safe }}</footer>{% endif %}
+        </div>
+      </section>
+
+      {% if rubric_graded %}
+        <fieldset class="rubric">
+          <legend>Step 3: tick every point your answer contained</legend>
+          {% for r in rubric_html %}
+            <label class="choice"><input type="checkbox" name="rubric" value="{{ loop.index0 }}"> {{ r | safe }}</label>
+          {% endfor %}
+          <p class="small muted">Your rating follows from the share ticked: under half = Again, half or more = Hard, all = Good (Easy if also confident and quick).</p>
+          <button class="btn primary" type="submit">Save</button>
+        </fieldset>
+      {% else %}
+        <fieldset class="rating">
+          <legend>Step 3: how well did you do?</legend>
+          <div class="actions">
+            {% for v, label in rating_labels.items() %}
+              <button class="btn rating-btn rating-{{ v }}" name="rating" value="{{ v }}" type="submit">{{ label }}</button>
+            {% endfor %}
+          </div>
+          <p class="small muted">Again = wrong or blank · Hard = right with real difficulty · Good = right · Easy = right, instantly.</p>
+        </fieldset>
+      {% endif %}
+    </div>
+  </form>
+</article>
+{% endblock %}

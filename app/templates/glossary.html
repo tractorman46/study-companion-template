@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Glossary · {{ title }} · Study Companion{% endblock %}
+{% block content %}
+<article class="lesson">
+  <p class="small muted"><a href="/courses">Courses</a> › <a href="/c/{{ cs.key }}">{{ title }}</a> ›</p>
+  <h1>Glossary{% if not show_all %}: key terms to memorize{% endif %}</h1>
+  <p class="small muted">
+    {% if show_all %}All {{ n_all }} terms; key terms are marked. <a href="/c/{{ cs.key }}/glossary">Key terms only ({{ n_key }})</a>
+    {% else %}The {{ n_key }} terms taught in exam-critical (weight 3) lessons. <a href="/c/{{ cs.key }}/glossary?all=1">Show all {{ n_all }} terms</a>{% endif %}
+    · Test yourself: <label><input type="checkbox" id="hide-defs"> hide definitions</label> (click a term to reveal it)
+  </p>
+  {% if groups %}<p class="small">{% for label in groups %}<a href="#sec-{{ loop.index0 }}">{{ label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% for label, terms in groups.items() %}
+    <h2 id="sec-{{ loop.index0 }}">{{ label }}</h2>
+    <dl class="glossary">
+      {% for t in terms %}
+        <dt onclick="this.nextElementSibling.classList.toggle('shown')"><strong>{{ t.term }}</strong>{% if show_all and t.key %} <span class="badge badge-core">key</span>{% endif %}</dt>
+        <dd>{{ t.short | safe }} <span class="small muted">({% if t.url %}<a href="{{ t.url }}">{{ t.concept }}</a>{% else %}{{ t.concept }}{% endif %})</span></dd>
+      {% endfor %}
+    </dl>
+  {% else %}
+    <p class="muted">No glossary terms yet.</p>
+  {% endfor %}
+</article>
+<style>
+  .glossary dt { margin-top: .7em; cursor: pointer; }
+  .glossary dd { margin-left: 1em; }
+  body.hide-defs .glossary dd:not(.shown) { visibility: hidden; }
+</style>
+<script>
+  document.getElementById("hide-defs").addEventListener("change", e => document.body.classList.toggle("hide-defs", e.target.checked));
+</script>
+{% endblock %}

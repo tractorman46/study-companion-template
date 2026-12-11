@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Session summary · Study Companion{% endblock %}
+{% block content %}
+<h1>Session summary</h1>
+<p>{{ minutes | round | int }} minutes{% if studied %} ({{ studied | round | int }} min of recorded study time){% endif %} ·
+  {{ v.steps | selectattr("status", "equalto", "done") | list | length }} of {{ v.steps | length }} steps done.</p>
+
+<div class="card">
+  <h2>What you did</h2>
+  <ul>
+    {% for s in v.steps %}
+      <li>{{ {"done": "✓", "skipped": "–", "todo": "○"}[s.status] }} {{ s.step.title }}
+        {% if s.status == "skipped" %}<span class="muted small">(skipped)</span>{% elif s.status == "todo" %}<span class="muted small">(not done)</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="card">
+  <h2>What changed</h2>
+  <ul>
+    {% if learned %}<li>Lessons finished: {% for c in learned %}{{ titles.get(c, c) }}{{ ", " if not loop.last }}{% endfor %}.</li>{% endif %}
+    {% if diag %}<li>Background check: {{ diag | selectattr("known") | list | length }} known, {{ diag | rejectattr("known") | list | length }} to recap.</li>{% endif %}
+    <li>{{ reviews | length }} question{{ "s" if reviews | length != 1 }} answered{% if introduced %}, of which {{ introduced | length }} new to your review schedule{% endif %}.</li>
+  </ul>
+</div>
+
+<p><a class="btn primary" href="/">Back to Home</a> <a class="btn" href="/calendar">Calendar</a></p>
+<p class="small muted">Before switching computers, press Sync on Home.</p>
+{% endblock %}

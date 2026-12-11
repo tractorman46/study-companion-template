@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Study map · Study Companion{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Study map</h1></div>
+<p class="small muted">How each course's lectures build on each other. The planner teaches lectures in this order, and
+  inside a lecture it teaches prerequisites first. A <strong>solid arrow</strong> means a later lecture uses concepts from
+  an earlier one. A <strong>dotted arrow</strong> just means "next in the planned order". <strong>Rounded boxes</strong> are
+  shared background used across courses. Colours: green done, orange started, blue ready to study, grey dashed not built yet.</p>
+{% for m in maps %}
+<section class="card">
+  <h2><a href="/c/{{ m.key }}">{{ m.title }}</a></h2>
+  <div class="map-wrap"><pre class="mermaid">{{ m.mermaid }}</pre></div>
+  <p class="small">Planned order: {% for n in m.order %}L{{ n }}{{ " → " if not loop.last }}{% endfor %}.
+    {% if m.links %}Prerequisite links: {% for a, b in m.links %}L{{ b }} builds on L{{ a }}{{ ", " if not loop.last }}{% endfor %}.
+    {% else %}No links between lectures found yet (only {{ m.lectures.values() | selectattr("total") | list | length }} lecture{{ "s" if (m.lectures.values() | selectattr("total") | list | length) != 1 }} built); they appear as Claude builds more lectures.{% endif %}</p>
+  {% if m.shared_with %}<p class="small muted">Shared background with {% for t, names in m.shared_with.items() %}{{ t }} ({{ names | join(", ") }}){{ "; " if not loop.last }}{% endfor %}.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

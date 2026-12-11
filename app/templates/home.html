@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+{% if open_session %}
+  <div class="banner ok">You have a session in progress. <a class="btn small-btn primary" href="/session/{{ open_session }}">Continue it</a></div>
+{% endif %}
+
+<section class="hero">
+  <div class="eyebrow">01 — Today</div>
+  {# The parts with an id are swapped in place when you pick another length (app.js). #}
+  <div id="hero-head">
+    <div class="hero-top">
+      <h1>Next session{% if plan.steps %}<span class="h1-sub"> · {{ plan.minutes | round | int }} min</span>{% endif %}</h1>
+      <div class="length-pick">
+        <span>Length —</span>
+        <a href="/" aria-current="{{ 'true' if not length else 'false' }}">auto ({{ plan.length | round | int if not length else default_length }})</a>
+        {% for L in lengths %}<span class="sep" aria-hidden="true">/</span><a href="/?length={{ L }}" aria-current="{{ 'true' if length == L else 'false' }}">{{ L }}</a>{% endfor %}
+      </div>
+    </div>
+    {% if plan.rest_day %}
+      <p class="hero-note">No study time is planned for today on the <a href="/settings">Settings</a> page. Pick a length above to study anyway.</p>
+    {% elif not plan.steps %}
+      <p class="hero-note">Nothing to do right now: no reviews are due and no lesson is available. See the notes below.</p>
+    {% endif %}
+  </div>
+
+  {# The star: app.js draws a ray to every course and to every lesson this session touches. #}
+  <div class="radial" id="radial">
+    <svg aria-hidden="true" focusable="false"></svg>
+    <div id="radial-center" class="radial-center">
+      {% if plan.steps %}
+        <form method="post" action="/session/start">
+          <input type="hidden" name="length" value="{{ length or '' }}">
+          <button class="start-circle" type="submit">Start<span>{{ plan.minutes | round | int }} min</span></button>
+        </form>
+      {% else %}
+        <span class="radial-core" aria-hidden="true"></span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div id="hero-body">
+    <script type="application/json" id="star-data">{{ star | tojson }}</script>
+    {% if plan.steps %}
+      <form class="start-plain" method="post" action="/session/start">
+        <input type="hidden" name="length" value="{{ length or '' }}">
+        <button class="btn primary big-btn" type="submit">Start</button>
+      </form>
+      <ol class="plan-steps">
+        {% for s in plan.steps %}
+          <li class="plan-step kind-{{ s.kind }}">
+            <div class="step-main"><span class="step-kind">{{ {"review": "Warm-up", "diagnostic": "Check", "learn": "Learn", "drill": "Drill", "exam_sim": "Exam", "close": "Close"}[s.kind] }}</span>
+              <strong>{{ s.title }}</strong> <span class="step-min">{{ s.minutes | round | int }} min</span></div>
+            <div class="step-reason small">{{ s.reason }}</div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  </div>
+</section>
+
+<div id="plan-notes">
+{% if plan.notes %}
+  <details class="card notes small">
+    <summary>Planner notes ({{ plan.notes | length }})</summary>
+    <ul>{% for n in plan.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+  </details>
+{% endif %}
+</div>
+
+<section>
+  <div class="section-title"><h2>Courses</h2><span class="eyebrow">02 — Exams</span></div>
+  <div class="index-head course-row-head">
+    <span>N.</span><span>Course</span><span>Progress</span><span class="r">Exam in</span>
+  </div>
+  <ul class="course-rows">
+    {% for c in courses %}
+      {% set soon = c.days_to_exam is not none and 0 <= c.days_to_exam <= 7 %}
+      <li class="course-row">
+        <span class="idx">{{ "%03d" | format(loop.index) }}</span>
+        <div>
+          <div class="course-title"><a href="/c/{{ c.key }}">{{ c.title }}</a></div>
+          <div class="small muted">exam {{ c.exam | date }} · progress {{ (c.progress * 100) | round | int }}% (weight-adjusted)
+            · pressure {{ "%.2f" | format(c.pressure) }}{% if c.final_mode %} · <strong>final mode</strong>{% endif %}</div>
+        </div>
+        <div class="course-progress"><div class="meter"><span class="meter-fill" style="width: {{ (c.progress * 100) | round(1) }}%"></span></div>{{ (c.progress * 100) | round | int }}%</div>
+        <div class="countdown{% if soon %} soon{% endif %}">
+          {% if c.days_to_exam is none %}Exam date not set{% elif c.days_to_exam > 1 %}{{ c.days_to_exam }} days{% elif c.days_to_exam == 1 %}Tomorrow{% elif c.days_to_exam == 0 %}Today{% else %}Exam passed{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  {% for k in broken %}
+    <div class="card error-card small"><strong>courses/{{ k }}/course.yaml has a problem.</strong> See the <a href="/courses">Courses</a> page.</div>
+  {% endfor %}
+</section>
+
+<section>
+  <div class="section-title"><h2>Sync {% if unread %}<a class="badge badge-accent" href="/comments">{{ unread }} answered comment{{ "s" if unread != 1 }}</a>{% endif %}</h2><span class="eyebrow">03 — Devices</span></div>
+  {% include "_sync.html" %}
+</section>
+{% endblock %}

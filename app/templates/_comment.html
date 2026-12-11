@@ -1,0 +1,19 @@
+<div class="comment status-{{ c.status }}" id="comment-{{ c.event.id }}">
+  <div class="comment-head small">
+    <span class="comment-badge">{{ {"open": "awaiting answer", "answered_unread": "answered", "closed": "read"}[c.status] }}</span>
+    <span class="muted">{{ c.event.ts | dt }} · {{ c.event.device }}</span>
+  </div>
+  <div class="comment-text">{{ c.event.text }}</div>
+  {% if c.answer %}
+    <div class="comment-answer">
+      <div class="answer-label">Answer{% if c.answer.meta.action != "answered" %} · {{ {"lesson_improved": "lesson improved", "prerequisite_added": "prerequisite added"}[c.answer.meta.action] }}{% endif %}</div>
+      {{ c.answer_html | safe }}
+      {% if c.status == "answered_unread" %}
+        <form method="post" action="/comments/{{ c.event.id }}/close">
+          <input type="hidden" name="back" value="{{ back or '' }}">
+          <button class="btn small-btn">Mark as read</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

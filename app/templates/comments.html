@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Comments · Study Companion{% endblock %}
+{% block content %}
+<h1>Comments</h1>
+<p class="muted small">Comments you write on lesson blocks are answered by Claude Code: run <code>/answer-comments</code>, then press Sync.</p>
+
+{% set titles = {"answered_unread": "Answered, not read yet", "open": "Waiting for an answer", "closed": "Read"} %}
+{% for status in ["answered_unread", "open", "closed"] %}
+  {% set list = groups[status] %}
+  <h2>{{ titles[status] }} <span class="badge">{{ list | length }}</span></h2>
+  {% if not list %}<p class="muted small">None.</p>{% endif %}
+  {% for c in list %}
+    {% set url = lesson_url(c.event.lesson, c.event.block) %}
+    <div class="card">
+      <div class="small muted">
+        {% if url %}<a href="{{ url }}">{{ c.event.lesson }}</a>{% else %}{{ c.event.lesson }}{% endif %} · block <code>{{ c.event.block }}</code>
+      </div>
+      {% set back = "/comments" %}
+      {% if status == "closed" %}
+        <details><summary>{{ c.event.text | truncate(90) }}</summary>{% include "_comment.html" %}</details>
+      {% else %}
+        {% include "_comment.html" %}
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endfor %}
+{% endblock %}

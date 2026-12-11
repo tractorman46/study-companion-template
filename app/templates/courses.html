@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Courses · Study Companion{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Courses</h1>
+  <div class="actions">
+    <a class="btn" href="/c/shared">Shared prerequisites</a>
+    <a class="btn primary" href="/courses/new">New course</a>
+  </div>
+</div>
+{% if status_error %}<div class="banner error">Could not compute content status: {{ status_error }}</div>{% endif %}
+{% if shared_findings %}
+  <div class="card {{ 'error-card' if shared_findings | selectattr('level', 'equalto', 'error') | list else '' }}">
+    <strong>shared/ content:</strong>
+    <ul class="small findings">{% for f in shared_findings %}<li><code>{{ f.where }}</code>: {{ f.message }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+{% for e in entries %}
+  {% if not e.ok %}
+    <section class="card error-card" id="course-{{ e.folder }}">
+      <h2>{{ e.folder }}</h2>
+      <p><strong>courses/{{ e.folder }}/course.yaml has a problem:</strong></p>
+      <p class="small">{{ e.error }}</p>
+      <p class="small muted">Fix the file (or ask Claude Code to), then reload this page.</p>
+      <a class="btn danger" href="/courses/{{ e.folder }}/delete">Delete…</a>
+    </section>
+  {% else %}{% set c = e.course %}{% set src = sources[e.folder] %}
+    <section class="card course-card status-{{ c.status }}" id="course-{{ c.id }}">
+      <div class="course-card-head">
+        <div>
+          <h2>{{ c.title }} <span class="badge">{{ c.status }}</span></h2>
+          <div class="small muted">
+            <code>{{ c.id }}</code> · prefix <code>{{ c.prefix }}</code>
+            {% if c.code %} · {{ c.code }}{% endif %}
+            {% if c.lecturer %} · {{ c.lecturer }}{% endif %}
+          </div>
+          <div class="small">Exam: {{ c.exam.date | date }}{% if c.exam.date %} ({{ countdown(c) }}){% endif %}
+            {% if c.exam.resit_date %} · resit {{ c.exam.resit_date | date }}{% endif %}</div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/c/{{ c.id }}">Content</a>
+          <a class="btn" href="/courses/{{ c.id }}/edit">Edit</a>
+          <form method="post" action="/courses/{{ c.id }}/status">
+            {% if c.status == "active" %}
+              <button class="btn" name="status" value="archived">Archive</button>
+            {% else %}
+              <button class="btn" name="status" value="active">Make active</button>
+            {% endif %}
+          </form>
+          <a class="btn danger" href="/courses/{{ c.id }}/delete">Delete…</a>
+        </div>
+      </div>
+
+      {% set st = status.get(c.id) %}
+      {% if st %}
+        <div class="status-panel">
+          <div class="status-title">Content status</div>
+          <div class="status-grid small">
+            <span>PDFs indexed</span><strong>{{ st.indexed }} / {{ st.sources | length }}</strong>
+            <span>PDFs extracted (this computer)</span><strong>{{ st.extracted }} / {{ st.sources | length }}</strong>
+            <span>Concepts</span><strong>{{ st.concepts }}</strong>
+            <span>Lessons</span><strong>{{ st.lessons }} / {{ st.concepts }}</strong>
+            <span>Practice items</span><strong>{{ st.items }}</strong>
+            {% if st.readings_total %}<span>Assigned readings uploaded</span><strong>{{ st.readings_available }} / {{ st.readings_total }}</strong>{% endif %}
+            <span>Validator</span>
+            <strong class="{{ 'error-text' if st.errors else 'ok-text' }}">
+              {{ st.errors | length }} error{{ "s" if st.errors | length != 1 }}{% if st.warnings %}, {{ st.warnings | length }} warning{{ "s" if st.warnings | length != 1 }}{% endif %}
+            </strong>
+          </div>
+          {% if st.errors or st.warnings %}
+            <details class="small">
+              <summary>Show validator messages</summary>
+              <ul class="findings">
+                {% for f in st.errors %}<li class="error-text"><code>{{ f.where }}</code>: {{ f.message }}</li>{% endfor %}
+                {% for f in st.warnings %}<li class="muted"><code>{{ f.where }}</code>: {{ f.message }}</li>{% endfor %}
+              </ul>
+            </details>
+          {% endif %}
+          {% if st.lectures %}
+            <details class="small">
+              <summary>Lectures: {{ st.lectures | selectattr("has_slides") | list | length }} of {{ st.lectures | length }} have slides</summary>
+              <table class="lecture-table">
+                <tr><th>#</th><th>Date</th><th>Topic</th><th>Slides</th><th>Concepts</th><th>Lessons</th></tr>
+                {% for l in st.lectures %}
+                  <tr><td>{{ l.n }}</td><td>{{ l.date | date if l.date else "" }}</td><td>{{ l.title or "" }}</td>
+                    <td>{{ "yes" if l.has_slides else "not yet" }}</td><td>{{ l.concepts }}</td><td>{{ l.lessons }}</td></tr>
+                {% endfor %}
+              </table>
+            </details>
+          {% endif %}
+          {% set revisable = st.pending | selectattr("now_available") | list %}
+          {% if revisable %}
+            <div class="small warn-text">{{ revisable | length }} lesson{{ "s" if revisable | length != 1 }} can be improved with readings you uploaded: run <code>/refresh {{ c.id }}</code> in Claude Code.</div>
+          {% endif %}
+          {% if st.pending %}
+            <details class="small">
+              <summary>{{ st.pending | length }} lesson{{ "s" if st.pending | length != 1 }} written before all readings were available</summary>
+              <ul>{% for p in st.pending %}<li>{{ p.title }}{% if p.now_available %} <strong>(now available: {{ p.now_available | join("; ") }})</strong>{% endif %}{% if p.waiting_for %} <span class="muted">(waiting for: {{ p.waiting_for | join("; ") }})</span>{% endif %}</li>{% endfor %}</ul>
+            </details>
+          {% endif %}
+          {% set not_indexed = st.sources | rejectattr("indexed") | list %}
+          {% if not_indexed %}
+            <details class="small">
+              <summary>{{ not_indexed | length }} PDF{{ "s" if not_indexed | length != 1 }} not yet indexed: run <code>/ingest {{ c.id }}</code> in Claude Code</summary>
+              <ul>{% for s in not_indexed %}<li>{{ s.rel }}</li>{% endfor %}</ul>
+            </details>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <details class="sources">
+        <summary>Sources ({{ src.values() | map("length") | sum }} files)</summary>
+        <ul class="small">
+          {% for sub in SOURCE_SUBFOLDERS %}
+            <li><strong>{{ sub }}/</strong>
+              {% if src[sub] %}
+                <ul>{% for f in src[sub] %}<li><a href="/sources/{{ c.id }}/{{ sub }}/{{ f | urlencode }}" target="_blank">{{ f }}</a></li>{% endfor %}</ul>
+              {% else %}<span class="muted">empty</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+
+      <form class="upload" method="post" action="/courses/{{ c.id }}/upload" enctype="multipart/form-data">
+        <label>Upload PDFs to
+          <select name="subfolder">
+            {% for sub in SOURCE_SUBFOLDERS %}<option value="{{ sub }}">{{ sub }}</option>{% endfor %}
+          </select>
+        </label>
+        <input type="file" name="files" accept=".pdf,application/pdf" multiple required>
+        <button class="btn" type="submit">Upload</button>
+      </form>
+    </section>
+  {% endif %}
+{% endfor %}
+{% endblock %}

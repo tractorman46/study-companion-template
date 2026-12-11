@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Review · Study Companion{% endblock %}
+{% block content %}
+<h1>Review</h1>
+<p class="muted small">Temporary page until the session planner exists: everything that is due, plus items you can start.</p>
+{% if problems %}<div class="banner warn small">{{ problems | length }} unreadable event line(s) were skipped; run <code>uv run python scripts/doctor.py</code>.</div>{% endif %}
+
+<h2>Due now <span class="badge">{{ due | length }}</span></h2>
+{% if not due %}<p class="muted small">Nothing due. </p>{% endif %}
+<ul class="concept-list">
+  {% for d in due %}
+    {% set url = item_url(d.ref.cs.key, d.ref.item.id) ~ "?next=/review" %}
+    <li class="concept-row"><div><a href="{{ url }}" class="concept-title">{{ d.ref.item.prompt | truncate(90) }}</a>
+      <div class="small muted"><code>{{ d.ref.item.id }}</code> · {{ d.ref.item.type }} · due {{ d.card.due | due(now) }}</div></div>
+      <a class="btn primary small-btn" href="{{ url }}">Start</a></li>
+  {% endfor %}
+</ul>
+
+<h2>New items from lessons you finished <span class="badge">{{ new | length }}</span></h2>
+{% if not new %}<p class="muted small">None. Finish a lesson (the "Lesson done" button at its end) to unlock its items.</p>{% endif %}
+<ul class="concept-list">
+  {% for d in new %}
+    {% set url = item_url(d.ref.cs.key, d.ref.item.id) ~ "?next=/review" %}
+    <li class="concept-row"><div><a href="{{ url }}" class="concept-title">{{ d.ref.item.prompt | truncate(90) }}</a>
+      <div class="small muted"><code>{{ d.ref.item.id }}</code> · {{ d.ref.item.type }}{% if d.ref.item.stage %} · {{ d.ref.item.stage }}{% endif %}</div></div>
+      <a class="btn small-btn" href="{{ url }}">Start</a></li>
+  {% endfor %}
+</ul>
+
+{% if drills %}
+<h2>Calculation drills <span class="badge">{{ drills | length }}</span></h2>
+<p class="muted small">Worked and faded calculations are practice, not reviews: two successes in a row at a stage move you to the next stage.</p>
+<ul class="concept-list">
+  {% for d in drills %}
+    {% set url = item_url(d.ref.cs.key, d.ref.item.id) ~ "?next=/review" %}
+    <li class="concept-row"><div><a href="{{ url }}" class="concept-title">{{ d.ref.item.prompt | truncate(90) }}</a>
+      <div class="small muted"><code>{{ d.ref.item.id }}</code> · {{ d.ref.item.stage }}</div></div>
+      <a class="btn small-btn" href="{{ url }}">Drill</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if upcoming %}
+<h2>Coming up</h2>
+<ul class="small">
+  {% for item_id, card in upcoming %}<li><code>{{ item_id }}</code>: {{ card.due | due(now) }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

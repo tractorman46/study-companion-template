@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Study Companion{% endblock %}
+{% block content %}
+<p class="small muted"><a href="/courses">Courses</a> ›</p>
+<h1>{{ title }}</h1>
+<p>{% if cs.papers_file %}<a href="/c/{{ cs.key }}/papers">Papers: main findings by week →</a> · {% endif %}<a href="/c/{{ cs.key }}/glossary">Glossary: key terms to memorize →</a></p>
+
+{% if load_errors %}
+  <div class="card error-card">
+    <strong>Some content files have problems</strong> (run <code>uv run python scripts/validate.py</code> for the full list):
+    <ul class="small">{% for where, msg in load_errors %}<li><code>{{ where }}</code>: {{ msg }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+{% if focus %}
+  <div class="card focus-card">
+    <p><span class="badge badge-core">Core 80/20</span>
+      <strong>{{ focus.rows | length }} of {{ focus.total_concepts }} lessons</strong> are expected to earn about 80% of the exam points
+      (~{{ (focus.core_minutes / 60) | round(1) }} h of ~{{ (focus.total_minutes / 60) | round(1) }} h lesson time).
+      They are marked below.</p>
+    <p class="small muted">{{ focus.cs.focus.basis }} Assessed {{ focus.cs.focus.assessed }}.</p>
+    <p class="small">{% if core_only %}<a href="/c/{{ cs.key }}">Show all lessons</a>{% else %}<a href="/c/{{ cs.key }}?core=1">Show core lessons only</a>{% endif %}
+      · <a href="/focus">All courses</a></p>
+  </div>
+{% endif %}
+
+{% if not groups %}
+  <p class="muted">No concepts yet. In Claude Code, run <code>/ingest {{ cs.key }}</code>, then
+    <code>/build-graph {{ cs.key }} 1</code> and <code>/build-lessons {{ cs.key }} 1</code>.</p>
+{% endif %}
+
+{% for g in groups %}
+  <h2>{{ g.label }}</h2>
+  {% if g.note %}<p class="small muted">{{ g.note }}</p>{% endif %}
+  <ul class="concept-list">
+    {% for r in g.rows %}{% set c = r.concept %}
+      <li class="concept-row{% if r.core_reason %} core{% endif %}">
+        <div>
+          {% if r.lesson_url %}<a href="{{ r.lesson_url }}{% if r.core_reason %}?focus={{ cs.key | urlencode }}{% endif %}" class="concept-title">{{ c.title }}</a>
+          {% else %}<span class="concept-title">{{ c.title }}</span> <span class="small muted">(no lesson yet)</span>{% endif %}
+          {% if r.core_reason %}<span class="badge badge-core" title="Core 80/20: {{ r.core_reason }}">Core</span>{% endif %}
+          <div class="small muted"><code>{{ c.id }}</code> · {{ c.kind }} · ~{{ c.est_minutes }} min{% if c.diagnostic %} · may already be known{% endif %}
+            {% if r.items %} · <a href="/practice/{{ cs.key }}/{{ c.slug }}">practice {{ r.items }} items</a>{% endif %}</div>
+          {% if r.core_reason %}<div class="small core-reason">{{ r.core_reason }}</div>{% endif %}
+        </div>
+        <span class="mastery small" title="Mastery: lesson done, then recall of its items">
+          {% if c.id in done %}{{ (mastery[c.id] * 100) | round | int }}%{% else %}<span class="muted">not started</span>{% endif %}
+        </span>
+        <span class="weight weight-{{ c.exam_weight }}" title="Exam weight {{ c.exam_weight }} of 3: {{ c.weight_reason or '' }}">{{ "●" * c.exam_weight }}{{ "○" * (3 - c.exam_weight) }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}
+{% endblock %}
